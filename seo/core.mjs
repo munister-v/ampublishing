@@ -38,15 +38,15 @@ export const ROUTE_SEO = {
   '/': {
     fullTitle: true,
     changefreq: 'weekly', priority: '1.0',
-    ru: { title: 'AM Publishing Berlin — независимое литературное издательство', description: 'AM Publishing Berlin — независимое издательство современной литературной прозы из Берлина. Психологическая проза, русскоязычные книги, доставка по всему миру.' },
-    en: { title: 'AM Publishing Berlin | Independent Literary Publisher', description: 'AM Publishing Berlin is an independent publisher of contemporary literary prose, psychological fiction, and Russian-language books with worldwide delivery.' },
-    de: { title: 'AM Publishing Berlin | Unabhängiger Literaturverlag', description: 'AM Publishing Berlin ist ein unabhängiger Verlag für zeitgenössische literarische Prosa, psychologische Romane und russischsprachige Bücher – mit weltweitem Versand.' },
+    ru: { title: 'AM Publishing Berlin — независимое литературное издательство', description: 'AM Publishing Berlin — независимое издательство современной литературной прозы из Берлина и сообщество читателей в Европе. Книги, встречи, авторы.' },
+    en: { title: 'AM Publishing Berlin | Independent Literary Publisher', description: 'AM Publishing Berlin is an independent publisher of contemporary literary prose and a community of readers across Europe: books, meetups, authors.' },
+    de: { title: 'AM Publishing Berlin | Unabhängiger Literaturverlag', description: 'AM Publishing Berlin ist ein unabhängiger Verlag für zeitgenössische literarische Prosa und eine Gemeinschaft von Leserinnen und Lesern in Europa: Bücher, Treffen, Autor:innen.' },
   },
   '/catalog': {
     changefreq: 'weekly', priority: '0.9',
-    ru: { title: 'Каталог книг', description: 'Все книги AM Publishing Berlin: современная литературная проза, психологические романы, новинки и предзаказы с доставкой по Европе и миру.' },
-    en: { title: 'Book Catalog', description: 'Browse AM Publishing books: literary prose, psychological fiction, new releases and pre-orders with delivery across Europe and worldwide.' },
-    de: { title: 'Bücherkatalog', description: 'Alle Bücher von AM Publishing Berlin: literarische Prosa, psychologische Romane, Neuerscheinungen und Vorbestellungen mit Versand in Europa und weltweit.' },
+    ru: { title: 'Каталог книг', description: 'Все книги AM Publishing Berlin: современная литературная проза, психологические романы, новинки и предзаказы.' },
+    en: { title: 'Book Catalog', description: 'Browse AM Publishing books: literary prose, psychological fiction, new releases and pre-orders.' },
+    de: { title: 'Bücherkatalog', description: 'Alle Bücher von AM Publishing Berlin: literarische Prosa, psychologische Romane, Neuerscheinungen und Vorbestellungen.' },
   },
   '/our-authors': {
     changefreq: 'monthly', priority: '0.8',
@@ -62,15 +62,15 @@ export const ROUTE_SEO = {
   },
   '/about': {
     changefreq: 'monthly', priority: '0.7',
-    ru: { title: 'Об издательстве', description: 'AM Publishing Berlin — независимое издательство: редакционная работа, внимание к тексту и красивые книги как объект.' },
-    en: { title: 'About Us', description: 'AM Publishing Berlin is an independent literary publisher focused on contemporary prose, editorial care and beautiful book objects.' },
-    de: { title: 'Über uns', description: 'AM Publishing Berlin ist ein unabhängiger Literaturverlag mit Fokus auf zeitgenössische Prosa, sorgfältiges Lektorat und schöne Buchobjekte.' },
+    ru: { title: 'Об издательстве', description: 'AM Publishing Berlin — независимое издательство и сообщество читателей: внимание к тексту, красивые книги, встречи и разговоры о прочитанном.' },
+    en: { title: 'About Us', description: 'AM Publishing Berlin is an independent literary publisher and a community of readers: contemporary prose, editorial care, beautiful books and conversations about what we read.' },
+    de: { title: 'Über uns', description: 'AM Publishing Berlin ist ein unabhängiger Literaturverlag und eine Gemeinschaft von Leserinnen und Lesern: zeitgenössische Prosa, sorgfältiges Lektorat, schöne Bücher und Gespräche über Gelesenes.' },
   },
   '/media': {
     changefreq: 'weekly', priority: '0.7',
-    ru: { title: 'Мероприятия издательства', description: 'Презентации, чтения, встречи с авторами и новости AM Publishing Berlin.' },
-    en: { title: 'Events & News', description: 'Book launches, readings, author meetings and news from AM Publishing Berlin.' },
-    de: { title: 'Veranstaltungen & News', description: 'Buchpremieren, Lesungen, Autorengespräche und Neuigkeiten von AM Publishing Berlin.' },
+    ru: { title: 'Встречи', description: 'Литературные пикники, презентации, чтения, встречи с авторами и новости AM Publishing Berlin.' },
+    en: { title: 'Meetups & News', description: 'Literary picnics, book launches, readings, author meetings and news from AM Publishing Berlin.' },
+    de: { title: 'Treffen & News', description: 'Literaturpicknicks, Buchpremieren, Lesungen, Autorengespräche und Neuigkeiten von AM Publishing Berlin.' },
   },
   '/radio': {
     changefreq: 'weekly', priority: '0.6',
