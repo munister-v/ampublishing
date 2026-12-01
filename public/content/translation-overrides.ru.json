@@ -105,7 +105,7 @@
   "home.global_reach": "Без границ",
   "home.global_desc": "Мы доставляем книги по всему миру.",
   "home.stats_delivery": "партнёр",
-  "home.stats_countries_value": "книжное",
+  "home.stats_countries_value": "",
   "home.stats_delivery_value": "DHL",
   "home.feature_image": "https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/upload-1787670362217.webp",
   "home.stats_countries": "Европа",
