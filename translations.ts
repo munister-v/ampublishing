@@ -62,7 +62,7 @@ export const translations: Record<Language, TranslationTree> = {
       hero_title_1: "Книги с собой",
       hero_title_2: "",
       established: "Основано в 2026 году в Берлине",
-      hero_subtitle: "Мы издаём современную литературную прозу с глубиной и психологической тонкостью - книги, которые легко взять с собой и невозможно забыть.",
+      hero_subtitle: "Независимое русскоязычное издательство из Берлина, основанное Марией Сурконт. \nЯ издаю книги, которые сама хочу читать, и собираю вокруг них людей: читателей, авторов, всех, кто любит говорить о прочитанном.",
       hero_cta: "Перейти в каталог",
       shop_cta: "Купить книги",
       new_arrivals: "Новинки",
@@ -72,7 +72,6 @@ export const translations: Record<Language, TranslationTree> = {
       view_all: "Смотреть все",
       journal: "Журнал",
       read_more: "Читать",
-      marquee_v: "Новые издания • Доставка по всему миру • Малый тираж • ",
       marquee_h: "The Art of Publishing • Depth of Thought • Psychological Insight • Humanity • ",
       global_reach: "Книги, которые",
       global_desc: "сближают",
@@ -475,7 +474,7 @@ export const translations: Record<Language, TranslationTree> = {
         }
       },
       footer: {
-        desc: "Независимое русскоязычное издательство из Берлина. Наши истории созданы для дороги - для поездок, перелётов, утреннего метро и тихих домашних вечеров.",
+        desc: "Независимое русскоязычное издательство из Берлина.\nИздаём современную литературу и объединяем людей через книги.",
         sections: {
           catalog: "Каталог",
           info: "Информация",
@@ -763,7 +762,7 @@ export const translations: Record<Language, TranslationTree> = {
       hero_title_1: "Prose that slows time",
       hero_title_2: "",
       established: "Founded in Berlin in 2026",
-      hero_subtitle: "We bring out books for those who want more than a gripping story - readers who appreciate depth, psychological richness, and a distinctive atmosphere.",
+      hero_subtitle: "An independent Russian-language publisher from Berlin, founded by Maryia Surkant. \nI publish books I want to read myself and bring together the people around them: readers, authors, anyone who likes to talk about what they've read.",
       hero_cta: "Go to Catalog",
       shop_cta: "Buy books",
       new_arrivals: "New Arrivals",
@@ -778,7 +777,6 @@ export const translations: Record<Language, TranslationTree> = {
       newsletter_placeholder: "Your Email",
       subscribe: "Subscribe",
       coming_soon: "Coming Soon",
-      marquee_v: "New Editions • Worldwide Shipping • Limited Print Run • ",
       marquee_h: "The Art of Publishing • Depth of Thought • Psychological Insight • Humanity • ",
       global_reach: "Books that",
       global_desc: "connect",
@@ -819,7 +817,7 @@ export const translations: Record<Language, TranslationTree> = {
       map_alt: "Map of Europe",
     },
     footer: {
-      desc: "Independent Russian-language publishing house in Berlin. We promote literature that broadens perspectives and enriches the inner world.",
+      desc: "An independent Russian-language publisher from Berlin.\nWe publish contemporary literature and bring people together through books.",
       sections: {
         catalog: "Catalog",
         info: "Information",
@@ -1323,7 +1321,7 @@ export const translations: Record<Language, TranslationTree> = {
       hero_title_1: "Bücher für unterwegs",
       hero_title_2: "",
       established: "2026 in Berlin gegründet",
-      hero_subtitle: "Wir veröffentlichen moderne literarische Prosa mit Tiefe und psychologischem Feingefühl - Bücher, die man leicht mitnehmen kann und unmöglich vergisst.",
+      hero_subtitle: "Ein unabhängiger russischsprachiger Verlag aus Berlin, gegründet von Maryia Surkant. \nIch verlege Bücher, die ich selbst lesen möchte, und bringe Menschen um sie zusammen: Leserinnen, Leser, Autor:innen, alle, die gern über Gelesenes sprechen.",
       hero_cta: "Zum Katalog",
       shop_cta: "Bücher kaufen",
       new_arrivals: "Neuheiten",
@@ -1338,7 +1336,6 @@ export const translations: Record<Language, TranslationTree> = {
       newsletter_placeholder: "Ihre E-Mail",
       subscribe: "Abonnieren",
       coming_soon: "Demnächst",
-      marquee_v: "Neue Ausgaben • Weltweiter Versand • Kleine Auflage • ",
       marquee_h: "The Art of Publishing • Depth of Thought • Psychological Insight • Humanity • ",
       global_reach: "Bücher, die",
       global_desc: "verbinden",
@@ -1379,7 +1376,7 @@ export const translations: Record<Language, TranslationTree> = {
       map_alt: "Karte von Europa",
     },
     footer: {
-      desc: "Ein unabhängiger russischsprachiger Verlag aus Berlin. Unsere Geschichten sind für unterwegs - für Reisen, Flüge, die morgendliche U-Bahn und ruhige Abende zu Hause.",
+      desc: "Ein unabhängiger russischsprachiger Verlag aus Berlin.\nWir verlegen zeitgenössische Literatur und bringen Menschen durch Bücher zusammen.",
       sections: {
         catalog: "Katalog",
         info: "Information",

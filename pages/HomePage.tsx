@@ -51,8 +51,6 @@ export const HomePage: React.FC = () => {
   const reachWords = String(t('home.global_reach') ?? '').trim().split(/\s+/).filter(Boolean);
   const reachAccent = String(t('home.global_desc') ?? '').trim();
 
-  // Marquee content repeated to ensure seamless loop
-  const marqueeContent = Array(20).fill(t('home.marquee_v'));
 
   // Полоса прогресса прокрутки и параллакс телефонов: обновляем CSS-переменные
   // в requestAnimationFrame, без перерисовок React. При reduced-motion всё стоит на месте.
@@ -157,14 +155,6 @@ export const HomePage: React.FC = () => {
               )}
               {/* Новогодний снег: только в сезон, только на тёмной панели */}
               <Snow />
-              {/* Vertical Marquee */}
-              <div className="absolute inset-y-0 right-0 w-12 border-l border-white/20 overflow-hidden flex justify-center py-4 bg-black/20 backdrop-blur-sm">
-                 <div className="writing-vertical text-[13px] font-mono text-white motion-safe:animate-marquee uppercase tracking-widest whitespace-nowrap gpu-accelerated" style={{ height: '200%' }}>
-                    {marqueeContent.join('')}
-                 </div>
-                 <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-black/40 to-transparent"></div>
-                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/40 to-transparent"></div>
-              </div>
            </div>
         </div>
       </section>
