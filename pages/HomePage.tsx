@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
-import { DHLBadge } from '../components/BrandGlyphs';
 import { EuropeMap } from '../components/EuropeMap';
 import { PhoneFrame } from '../components/PhoneFrame';
 import { Reveal } from '../components/Reveal';
@@ -48,12 +47,9 @@ export const HomePage: React.FC = () => {
   const heroLine2 = t('home.hero_title_2');
   const heroImageUrl = t('home.hero_image') as string;
 
-  // Плитки региона и партнёра по доставке задаются через переопределения в
-  // админке (сейчас RU/EN/DE читают «Европа» и «DHL»). Когда там стоит именно
-  // такое значение, вместо жирного текста показываем знак: логотип DHL.
-  const countriesValue = String(t('home.stats_countries_value') ?? '').trim();
-  const deliveryValue = String(t('home.stats_delivery_value') ?? '').trim();
-  const isDHLTile = /^dhl$/i.test(deliveryValue);
+  // Блок с картой: «Книги, которые» + крупное слово («сближают»), оба из админки.
+  const reachWords = String(t('home.global_reach') ?? '').trim().split(/\s+/).filter(Boolean);
+  const reachAccent = String(t('home.global_desc') ?? '').trim();
 
   // Marquee content repeated to ensure seamless loop
   const marqueeContent = Array(20).fill(t('home.marquee_v'));
@@ -341,35 +337,21 @@ export const HomePage: React.FC = () => {
          </div>
       </section>
 
-      {/* 6. БЕЗ ГРАНИЦ: карта Европы с маршрутами из Берлина */}
+      {/* 6. СООБЩЕСТВО: карта Европы */}
       <section className="relative overflow-hidden border-b border-primary bg-primary text-white" aria-labelledby="home-borders-title">
          <Snow density={0.5} />
          <Garland />
          <div className="grid grid-cols-1 lg:grid-cols-12">
             <Reveal className="relative z-10 flex flex-col justify-center px-5 py-14 sm:px-12 md:py-20 lg:col-span-5 xl:pl-20">
                <p className="mb-5 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">{t('home.borders_from')}</p>
-               <h2 id="home-borders-title" className="font-serif text-6xl leading-[0.88] md:text-8xl">
-                  {t('home.global_reach').split(' ')[0]} <br /> {t('home.global_reach').split(' ')[1]}
+               <h2 id="home-borders-title" className="font-serif leading-[0.92]">
+                  <span className="block text-5xl md:text-7xl">
+                     {reachWords.map((w, i) => <React.Fragment key={i}>{i > 0 && <br />}{w}</React.Fragment>)}
+                  </span>
+                  {reachAccent && (
+                     <span className="mt-2 block text-[3.75rem] leading-[0.95] text-accent sm:text-[6rem] lg:text-[5.5rem] xl:text-[7rem]">{reachAccent}</span>
+                  )}
                </h2>
-               <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-white/75">{t('home.global_desc')}</p>
-
-               <div className="mt-10 grid grid-cols-2 gap-px border border-white/15 bg-white/15">
-                  <div className="flex flex-col items-center justify-center gap-3 bg-primary px-4 py-6 text-center">
-                     <EuropeMap mini label="" className="h-16 w-20" />
-                     <span className="block font-serif text-3xl leading-none">{countriesValue}</span>
-                     <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/65">{t('home.stats_countries')}</span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center gap-3 bg-primary px-4 py-6 text-center">
-                     {isDHLTile ? <DHLBadge className="h-12 w-auto" /> : <span className="block font-serif text-3xl leading-none">{deliveryValue}</span>}
-                     <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/65">{t('home.stats_delivery')}</span>
-                  </div>
-               </div>
-
-               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[12px] uppercase tracking-[0.12em] text-white/75">
-                  <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 bg-accent" />{t('home.borders_eu')}</li>
-                  <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 bg-[#f4e2b0] shadow-[0_0_10px_rgba(244,226,176,.7)]" />{t('home.borders_by')}</li>
-                  <li className="flex items-center gap-2"><span aria-hidden className="h-3 w-3 border border-white/30 bg-white/10" />{t('home.borders_other')}</li>
-               </ul>
             </Reveal>
 
             <div className="relative min-h-[440px] sm:min-h-[540px] lg:col-span-7 lg:min-h-[660px]">

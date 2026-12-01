@@ -104,11 +104,7 @@
   "home.feature_title": "этой недели",
   "home.global_reach": "Книги, которые",
   "home.global_desc": "сближают",
-  "home.stats_delivery": "партнёр",
-  "home.stats_countries_value": "",
-  "home.stats_delivery_value": "DHL",
   "home.feature_image": "https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/upload-1787670362217.webp",
-  "home.stats_countries": "Европа",
   "static.about.cta_title": "",
   "static.about.cta_text": "",
   "static.about.eyebrow": "",
@@ -131,5 +127,7 @@
   "static.authors.ready": "Готовы отправить рукопись?",
   "static.authors.format_note": "* Принимаем файлы в формате PDF или Word",
   "static.authors.step3_d": "Мы отвечаем в течение 8 месяцев. Из-за большого потока заявок мы не рецензируем отклонённые тексты.",
-  "static.about.mission_image": "https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/upload-1795383219002.webp"
+  "static.about.mission_image": "https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/upload-1795383219002.webp",
+  "nav.media": "Встречи",
+  "static.media.title": "Встречи"
 }

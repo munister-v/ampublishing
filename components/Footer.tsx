@@ -57,10 +57,8 @@ export const Footer: React.FC = () => {
               ['/catalog', t('nav.catalog')],
               ['/our-authors', t('nav.our_authors')],
               ['/authors', t('nav.authors')],
-              ['/services', t('nav.services')],
               ['/about', t('nav.about')],
               ['/media', t('nav.media')],
-              ['/radio', t('nav.radio')],
               ['/tracking', t('tracking.title')],
             ] as [string, string][]).map(([to, label]) => (
               <li key={to}>
@@ -134,11 +132,9 @@ export const Footer: React.FC = () => {
             <li><Link to="/catalog" className="hover:text-accent transition-all">{t('nav.catalog')}</Link></li>
             <li><Link to="/our-authors" className="hover:text-accent transition-all">{t('nav.our_authors')}</Link></li>
             <li><Link to="/authors" className="hover:text-accent transition-all">{t('nav.authors')}</Link></li>
-            <li><Link to="/services" className="hover:text-accent transition-all">{t('nav.services')}</Link></li>
             <li><Link to="/tracking" className="hover:text-accent transition-all">{t('tracking.title')}</Link></li>
             <li><Link to="/about" className="hover:text-accent transition-all">{t('nav.about')}</Link></li>
             <li><Link to="/media" className="hover:text-accent transition-all">{t('nav.media')}</Link></li>
-            <li><Link to="/radio" className="hover:text-accent transition-all">{t('nav.radio')}</Link></li>
           </ul>
         </div>
 

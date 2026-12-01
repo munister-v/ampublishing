@@ -32,7 +32,7 @@
       "path": "/authors"
     },
     {
-      "enabled": true,
+      "enabled": false,
       "id": "h-services",
       "labelKey": "nav.services",
       "path": "/services"
@@ -50,7 +50,7 @@
       "path": "/media"
     },
     {
-      "enabled": true,
+      "enabled": false,
       "id": "h-radio",
       "labelKey": "nav.radio",
       "path": "/radio"
@@ -76,7 +76,7 @@
       "path": "/authors"
     },
     {
-      "enabled": true,
+      "enabled": false,
       "id": "f-services",
       "labelKey": "nav.services",
       "path": "/services"
@@ -94,7 +94,7 @@
       "path": "/media"
     },
     {
-      "enabled": true,
+      "enabled": false,
       "id": "f-radio",
       "labelKey": "nav.radio",
       "path": "/radio"
