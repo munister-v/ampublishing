@@ -13,6 +13,7 @@ import { useApp } from '../AppContext';
 import { formatNewsDate } from '../utils/newsDate';
 import { getAuthorShowcaseContent } from '../services/authorShowcase';
 import { HeroBooks } from '../components/HeroBooks';
+import { Snow, Garland } from '../components/Festive';
 import { rotate, useBookRotation } from '../utils/useBookRotation';
 
 const APP_STORE_URL = 'https://apps.apple.com/us/app/am-publishing/id6820372256?itscg=30200&itsct=apps_box_link&mttnsubad=6820372256';
@@ -158,6 +159,8 @@ export const HomePage: React.FC = () => {
                 />
               </div>
               )}
+              {/* Новогодний снег: только в сезон, только на тёмной панели */}
+              <Snow />
               {/* Vertical Marquee */}
               <div className="absolute inset-y-0 right-0 w-12 border-l border-white/20 overflow-hidden flex justify-center py-4 bg-black/20 backdrop-blur-sm">
                  <div className="writing-vertical text-[13px] font-mono text-white motion-safe:animate-marquee uppercase tracking-widest whitespace-nowrap gpu-accelerated" style={{ height: '200%' }}>
@@ -271,6 +274,8 @@ export const HomePage: React.FC = () => {
         onBlurCapture={() => { appHold.current = false; }}
       >
          <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(circle at 76% 50%, rgba(34,66,120,.6) 0%, rgba(10,27,54,0) 60%)' }} />
+         <Snow density={0.5} />
+         <Garland />
          <div className="relative grid grid-cols-1 lg:grid-cols-12">
             <Reveal className="lg:col-span-6 px-5 py-14 sm:px-12 md:py-20 lg:pl-12 lg:pr-8 xl:pl-20">
                <p className="mb-5 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">{t('home.app_kicker')}</p>
@@ -324,7 +329,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. АВТОРАМ */}
-      <section className="grid grid-cols-1 border-b border-primary bg-secondary text-white md:grid-cols-12" aria-labelledby="home-manuscript-title">
+      <section className="relative grid grid-cols-1 overflow-hidden border-b border-primary bg-secondary text-white md:grid-cols-12" aria-labelledby="home-manuscript-title">
+         <Snow density={0.5} />
          <Reveal className="md:col-span-8 px-5 py-14 sm:px-12 md:py-20 xl:pl-20">
             <p className="mb-5 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">{t('home.manuscript_kicker')}</p>
             <h2 id="home-manuscript-title" className="font-serif text-5xl leading-[1] md:text-7xl text-balance">{t('home.manuscript_title')}</h2>
@@ -337,6 +343,8 @@ export const HomePage: React.FC = () => {
 
       {/* 6. БЕЗ ГРАНИЦ: карта Европы с маршрутами из Берлина */}
       <section className="relative overflow-hidden border-b border-primary bg-primary text-white" aria-labelledby="home-borders-title">
+         <Snow density={0.5} />
+         <Garland />
          <div className="grid grid-cols-1 lg:grid-cols-12">
             <Reveal className="relative z-10 flex flex-col justify-center px-5 py-14 sm:px-12 md:py-20 lg:col-span-5 xl:pl-20">
                <p className="mb-5 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">{t('home.borders_from')}</p>

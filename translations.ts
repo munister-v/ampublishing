@@ -7,6 +7,9 @@ type TranslationTree = {
 
 export const translations: Record<Language, TranslationTree> = {
   ru: {
+    festive: {
+      greeting: "С Новым годом, 2027",
+    },
     tracking: {
       title: "Отследить посылку",
       subtitle: "Введите номер, который мы прислали вам после отправки заказа — откроется страница отслеживания DHL.",
@@ -566,6 +569,9 @@ export const translations: Record<Language, TranslationTree> = {
     }
   },
   en: {
+    festive: {
+      greeting: "Happy New Year, 2027",
+    },
     tracking: {
       title: "Track your parcel",
       subtitle: "Enter the number we sent you when your order was dispatched — the DHL tracking page will open.",
@@ -1130,6 +1136,9 @@ export const translations: Record<Language, TranslationTree> = {
     }
   },
   de: {
+    festive: {
+      greeting: "Frohes neues Jahr 2027",
+    },
     tracking: {
       title: "Sendung verfolgen",
       subtitle: "Geben Sie die Nummer ein, die wir Ihnen beim Versand geschickt haben — die DHL-Sendungsverfolgung öffnet sich.",

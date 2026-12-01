@@ -5,6 +5,7 @@ import { useApp } from '../AppContext';
 import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { PhoneFrame } from './PhoneFrame';
 import { AndroidBadge } from './AndroidBadge';
+import { FestiveGreeting } from './Festive';
 
 /* Официальный бейдж Apple (public/app/app-store-badge-white.svg), без изменений.
    Параметры itscg/itsct – метка перехода с сайта в App Store Connect. */
@@ -96,6 +97,7 @@ export const Footer: React.FC = () => {
             Instagram
             <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden />
           </a>
+          <FestiveGreeting className="mb-4 block text-center" />
           <span className="block pb-5 text-center">© 2026 AM Publishing · Berlin</span>
           <div className="grid border-y border-white/10 text-center">
             <Link to="/impressum" className="flex min-h-11 items-center justify-center border-b border-white/10 transition-colors hover:text-white">{t('footer.links.impressum')}</Link>
@@ -200,6 +202,7 @@ export const Footer: React.FC = () => {
       {/* COPYRIGHT STRIP — desktop only (mobile has its own above) */}
       <div className="hidden sm:flex border-t border-white/20 px-8 py-5 md:px-10 flex-col sm:flex-row sm:flex-wrap justify-between items-start sm:items-center text-[12px] uppercase tracking-widest font-mono opacity-80 gap-3 sm:gap-x-8">
         <span className="whitespace-nowrap">© 2026 AM Publishing Berlin</span>
+        <FestiveGreeting />
         <div className="flex flex-wrap gap-x-4 gap-y-2">
           <Link to="/impressum" className="hover:text-white hover:opacity-100 transition-opacity">{t('footer.links.impressum')}</Link>
           <Link to="/privacy" className="hover:text-white hover:opacity-100 transition-opacity">{t('footer.links.privacy')}</Link>

@@ -307,3 +307,14 @@
     display: block !important;
   }
 }
+
+
+/* Новогодняя гирлянда: тонкая золотая нить и огоньки, которые мигают по очереди.
+   Включается только в сезон (см. components/Festive.tsx), при reduced-motion стоит. */
+.garland { pointer-events: none; position: absolute; inset: 0 0 auto 0; height: 28px; z-index: 1; }
+.garland > i { position: absolute; inset: 0; background-repeat: repeat-x; background-position: center top; }
+.garland-wire { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 2 Q60 24 120 2' fill='none' stroke='%23C9A66B' stroke-opacity='.55' stroke-width='1'/%3E%3C/svg%3E"); }
+.garland-a { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Ccircle cx='30' cy='13.2' r='6' fill='%23F3E3BE' fill-opacity='.18'/%3E%3Ccircle cx='30' cy='13.2' r='2.2' fill='%23F3E3BE'/%3E%3Cpath d='M30 10.2 v2' stroke='%23C9A66B' stroke-opacity='.7'/%3E%3Ccircle cx='90' cy='13.2' r='6' fill='%23F3E3BE' fill-opacity='.18'/%3E%3Ccircle cx='90' cy='13.2' r='2.2' fill='%23F3E3BE'/%3E%3Cpath d='M90 10.2 v2' stroke='%23C9A66B' stroke-opacity='.7'/%3E%3C/svg%3E"); animation: garland-twinkle 3.6s ease-in-out infinite alternate; }
+.garland-b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Ccircle cx='60' cy='16' r='6' fill='%23F3E3BE' fill-opacity='.18'/%3E%3Ccircle cx='60' cy='16' r='2.2' fill='%23F3E3BE'/%3E%3Cpath d='M60 13 v2' stroke='%23C9A66B' stroke-opacity='.7'/%3E%3C/svg%3E"); animation: garland-twinkle 3.6s ease-in-out -1.8s infinite alternate; }
+@keyframes garland-twinkle { from { opacity: .3; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .garland-a, .garland-b { animation: none; opacity: .85; } }

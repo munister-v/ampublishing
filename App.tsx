@@ -3,7 +3,6 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { Preloader } from './components/Preloader';
 import { ToastContainer } from './components/Toast';
 import { CookieConsent, RegionModal, AgeGateModal } from './components/Modals';
 import { DevTools } from './components/DevTools';
@@ -66,7 +65,6 @@ const AppContent: React.FC = () => {
   return (
     <div className="flex flex-col min-h-dvh font-sans text-primary">
       <SEO />
-      {!isAdminRoute && <Preloader />}
       {!isAdminRoute && <Header />}
       
       <main key={location.pathname} className="flex-1 relative z-10 page-enter">
