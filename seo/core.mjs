@@ -72,6 +72,12 @@ export const ROUTE_SEO = {
     en: { title: 'Meetups & News', description: 'Literary picnics, book launches, readings, author meetings and news from AM Publishing Berlin.' },
     de: { title: 'Treffen & News', description: 'Literaturpicknicks, Buchpremieren, Lesungen, Autorengespräche und Neuigkeiten von AM Publishing Berlin.' },
   },
+  '/communities': {
+    changefreq: 'monthly', priority: '0.6',
+    ru: { title: 'Карта русскоязычных сообществ Евросоюза', description: 'Русскоязычные книжные, клубы по интересам, школы, театры, афиши и чаты в странах ЕС: поиск по стране, региону и городу, ссылки на Instagram, Telegram и Facebook.' },
+    en: { title: 'Map of Russian-speaking Communities in the EU', description: 'Russian-language bookshops, interest clubs, schools, theatres, event guides and chats across the EU, with Instagram, Telegram and Facebook links.' },
+    de: { title: 'Karte russischsprachiger Gemeinschaften in der EU', description: 'Russischsprachige Buchläden, Interessenklubs, Schulen, Theater, Veranstaltungsguides und Chats in der EU, mit Links zu Instagram, Telegram und Facebook.' },
+  },
   '/radio': {
     changefreq: 'weekly', priority: '0.6',
     ru: { title: 'Радио AM Publishing', description: 'Радио AM Publishing: прямые эфиры, подкасты и разговоры о литературе, авторах и книгах.' },

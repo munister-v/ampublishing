@@ -25,6 +25,7 @@ const LoginPage = lazy(() => import('./pages/LoginPage').then(m => ({ default: m
 const AdminPage = lazy(() => import('./pages/AdminPage').then(m => ({ default: m.AdminPage })));
 const RadioPage = lazy(() => import('./pages/RadioPage').then(m => ({ default: m.RadioPage })));
 const RadioAdminPage = lazy(() => import('./pages/RadioAdminPage').then(m => ({ default: m.RadioAdminPage })));
+const CommunitiesPage = lazy(() => import('./pages/CommunitiesPage').then(m => ({ default: m.CommunitiesPage })));
 
 const RouteFallback: React.FC = () => (
   <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-label="Loading">
@@ -89,6 +90,7 @@ const AppContent: React.FC = () => {
           <Route path="/our-authors" element={<OurAuthorsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/media" element={<MediaPage />} />
+          <Route path="/communities" element={<CommunitiesPage />} />
           <Route path="/news/:id" element={<NewsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/impressum" element={<ImpressumPage />} />
