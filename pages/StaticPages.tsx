@@ -634,7 +634,7 @@ export const AboutPage: React.FC = () => {
 
 // --- Media Page ---
 export const MediaPage: React.FC = () => {
-  const { t, news } = useApp();
+  const { t, news, language } = useApp();
 
   return (
     <div className="bg-bg pt-[58px] md:pt-[76px]">
@@ -645,21 +645,25 @@ export const MediaPage: React.FC = () => {
       <div className="container mx-auto px-4 py-16 md:py-24">
         <div className="max-w-4xl mx-auto">
           {news.length > 0 ? (
-            <div className="space-y-12 md:space-y-16">
+            <ul className="divide-y divide-primary/15 border-y border-primary/15">
               {news.map((item) => (
-                <article key={item.id} className="border-b border-primary/15 pb-12 last:border-b-0">
-                  {item.imageUrl ? (
-                    <img src={item.imageUrl} alt={item.imageAlt || item.title} loading="lazy" className="mb-7 aspect-[16/8] w-full border border-primary/10 object-cover" />
-                  ) : null}
-                  <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent mb-4">{item.date}</p>
-                  <h2 className="text-3xl md:text-5xl font-serif text-primary leading-tight mb-5">{item.title}</h2>
-                  <Prose
-                    text={item.body && item.body.trim() ? item.body : item.preview}
-                    className="text-lg text-gray-600 leading-relaxed font-light"
-                  />
-                </article>
+                <li key={item.id}>
+                  <Link
+                    to={`/news/${item.id}`}
+                    className="group flex gap-4 py-5 md:gap-8 md:py-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {item.imageUrl ? (
+                      <img src={item.imageUrl} alt={item.imageAlt || ''} loading="lazy" className="h-24 w-24 shrink-0 border border-primary/10 object-cover md:h-auto md:w-60 md:aspect-[4/3]" />
+                    ) : null}
+                    <div className="min-w-0 flex-1">
+                      <time dateTime={item.date} className="font-mono text-[12px] uppercase tracking-[0.18em] text-accent">{formatNewsDate(item.date, language)}</time>
+                      <h2 className="mt-1.5 line-clamp-4 font-serif text-[1.2rem] leading-snug text-primary break-words transition-colors group-hover:text-accent md:line-clamp-none md:text-3xl md:leading-tight">{item.title}</h2>
+                      {item.preview ? <p className="mt-2 hidden line-clamp-3 text-[16px] md:block leading-relaxed text-primary/70">{item.preview}</p> : null}
+                    </div>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           ) : (
             <p className="text-center text-gray-400 font-mono uppercase tracking-widest py-24">
               {t('static.media.empty')}
@@ -689,9 +693,9 @@ export const NewsPage: React.FC = () => {
   const item = news.find(n => n.id === id);
 
   const L = {
-    ru: { back: 'На главную', notFound: 'Материал не найден' },
-    en: { back: 'Back to home', notFound: 'Article not found' },
-    de: { back: 'Zur Startseite', notFound: 'Beitrag nicht gefunden' },
+    ru: { back: 'Все встречи', notFound: 'Материал не найден' },
+    en: { back: 'All meetups', notFound: 'Article not found' },
+    de: { back: 'Alle Treffen', notFound: 'Beitrag nicht gefunden' },
   }[language] ?? { back: 'Back to home', notFound: 'Article not found' };
 
   if (!item) {
@@ -699,7 +703,7 @@ export const NewsPage: React.FC = () => {
       <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px] min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
         <p className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-6">404</p>
         <h1 className="font-serif text-3xl md:text-4xl text-primary mb-8">{L.notFound}</h1>
-        <Link to="/" className="inline-flex items-center gap-2 border border-primary px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-primary hover:text-white transition-colors">
+        <Link to="/media" className="inline-flex items-center gap-2 border border-primary px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-primary hover:text-white transition-colors">
           <ArrowLeft size={16} /> {L.back}
         </Link>
       </div>
@@ -711,7 +715,7 @@ export const NewsPage: React.FC = () => {
   return (
     <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
       <article className="container mx-auto px-6 py-16 md:py-24 max-w-3xl">
-        <Link to="/" className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-accent transition-colors mb-10">
+        <Link to="/media" className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-accent transition-colors mb-6">
           <ArrowLeft size={14} /> {L.back}
         </Link>
         <time
