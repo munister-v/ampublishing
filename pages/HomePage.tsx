@@ -356,10 +356,10 @@ export const HomePage: React.FC = () => {
 
       {/* 7. НОВОСТИ */}
       {news.length > 0 && <section className="bg-white" aria-labelledby="home-news-title">
-         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-primary px-5 pb-6 pt-12 md:px-12 md:pt-16">
+         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-primary px-5 pb-5 pt-8 md:px-12 md:pb-6 md:pt-16">
             <div>
                <p className="mb-3 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">AM Publishing</p>
-               <h2 id="home-news-title" className="font-serif text-5xl leading-none md:text-7xl">{t('nav.media')}</h2>
+               <h2 id="home-news-title" className="font-serif text-4xl leading-none md:text-7xl">{t('nav.media')}</h2>
             </div>
             <Link to="/media" className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-primary/70 hover:text-accent md:text-[13px]">
                {t('home.view_all')} <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
@@ -378,8 +378,9 @@ export const HomePage: React.FC = () => {
                  этом лежала в данных, но не выводилась, и читатель не понимал,
                  о чём новость, пока не откроет её.
                */}
-               <div className="border-b border-primary px-5 py-8 md:px-12 md:py-12 flex flex-col md:flex-row md:items-start gap-4 md:gap-10 transition-colors duration-500 ease-out group-hover:bg-primary/[0.03]">
-                  <div className="md:w-40 shrink-0 flex items-center gap-3 md:block">
+               <div className="border-b border-primary px-5 py-5 md:px-12 md:py-12 flex flex-row md:items-start gap-4 md:gap-10 transition-colors duration-500 ease-out group-hover:bg-primary/[0.03]">
+                  {n.imageUrl ? <img src={n.imageUrl} alt="" loading="lazy" className="h-20 w-20 shrink-0 border border-primary/10 object-cover md:hidden" /> : null}
+                  <div className="hidden md:block md:w-40 shrink-0">
                      <span className="font-mono text-[12px] tabular-nums text-primary/40">{String(idx + 1).padStart(2, '0')}</span>
                      <time
                         dateTime={n.date}
@@ -390,16 +391,19 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   <div className="flex-1 min-w-0">
+                     <time dateTime={n.date} className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.14em] text-accent md:hidden">
+                        {formatNewsDate(n.date, language)}
+                     </time>
                      {n.category ? (
-                        <span className="inline-block mb-3 font-mono text-[12px] uppercase tracking-[0.18em] text-accent">
+                        <span className="hidden md:inline-block mb-3 font-mono text-[12px] uppercase tracking-[0.18em] text-accent">
                            {n.category}
                         </span>
                      ) : null}
-                     <h3 className="font-serif text-[1.75rem] md:text-[2.6rem] leading-[1.12] text-balance transition-transform duration-300 group-hover:translate-x-1">
+                     <h3 className="line-clamp-3 font-serif text-[1.2rem] leading-snug md:line-clamp-none md:text-[2.6rem] md:leading-[1.12] text-balance transition-transform duration-300 group-hover:translate-x-1">
                         {n.title}
                      </h3>
                      {n.preview ? (
-                        <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-primary/70 line-clamp-2">
+                        <p className="mt-3 hidden max-w-2xl text-[16px] leading-relaxed text-primary/70 line-clamp-2 md:block">
                            {n.preview}
                         </p>
                      ) : null}

@@ -43,26 +43,30 @@ export const CookieConsent: React.FC = () => {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-primary p-4 md:p-6 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] animate-slide-in-right">
-      <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div
+      role="region"
+      aria-label={t('modal.accept')}
+      className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-primary px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-6 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] animate-slide-in-right"
+    >
+      <div className="container mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 md:gap-4">
         <div className="flex items-start gap-4">
             <div className="hidden md:block p-2 bg-primary text-white rounded-full">
                 <Globe size={16} />
             </div>
-            <p className="text-xs md:text-sm text-primary font-mono max-w-2xl">
+            <p className="text-[12px] leading-snug md:text-sm text-primary font-mono max-w-2xl">
               {t('modal.cookies')}
             </p>
         </div>
-        <div className="flex gap-3 shrink-0">
+        <div className="grid grid-cols-[1fr_auto] gap-2 md:flex md:gap-3 shrink-0">
           <button
             onClick={handleDecline}
-            className="border border-primary px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-primary hover:text-white transition-colors whitespace-nowrap"
+            className="min-h-[44px] border border-primary px-2 md:px-6 py-2 md:py-3 text-[12px] md:text-xs font-bold uppercase tracking-[0.04em] md:tracking-[0.2em] hover:bg-primary hover:text-white transition-colors md:whitespace-nowrap"
           >
             {t('modal.decline')}
           </button>
           <button
             onClick={handleAccept}
-            className="bg-primary text-white px-8 py-3 text-xs font-bold uppercase tracking-[0.2em] hover:bg-accent transition-colors whitespace-nowrap"
+            className="min-h-[44px] bg-primary text-white px-6 md:px-8 py-2 md:py-3 text-[12px] md:text-xs font-bold uppercase tracking-[0.04em] md:tracking-[0.2em] hover:bg-accent transition-colors md:whitespace-nowrap"
           >
             {t('modal.accept')}
           </button>

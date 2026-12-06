@@ -131,7 +131,7 @@ export const Header: React.FC = () => {
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
-                    `flex-1 flex items-center justify-center text-[12px] uppercase tracking-[0.25em] font-bold relative group overflow-hidden ${
+                    `flex-1 flex items-center justify-center whitespace-nowrap px-1 text-[12px] uppercase tracking-[0.1em] xl:tracking-[0.25em] font-bold relative group overflow-hidden ${
                       isActive ? 'text-white' : 'text-primary'
                     }`
                   }
