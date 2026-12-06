@@ -239,9 +239,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     } else if (savedLang && ['ru', 'en', 'de'].includes(savedLang)) {
       setLanguageState(savedLang);
     } else {
-      const browserLang = navigator.language.slice(0, 2);
-      if (browserLang === 'ru' || browserLang === 'de') setLanguageState(browserLang as Language);
-      else setLanguageState('en');
+      setLanguageState('ru');
     }
   }, []);
 
