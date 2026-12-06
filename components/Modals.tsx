@@ -161,7 +161,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({ isOpen, onClose, onSel
                 {t('modal.choose_other')}
               </button>
             </div>
-            <button onClick={onClose} className="mt-6 text-[9px] text-gray-400 underline uppercase tracking-widest hover:text-primary transition-colors">
+            <button onClick={onClose} className="mt-6 text-[12px] text-gray-400 underline uppercase tracking-widest hover:text-primary transition-colors">
               {t('modal.continue_anyway')}
             </button>
           </div>
@@ -171,7 +171,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({ isOpen, onClose, onSel
           <div className="animate-fade-in text-left">
             <div className="flex justify-between items-center mb-8 border-b border-primary/20 pb-4">
               <h3 className="text-xl font-serif">{t('modal.choose_region')}</h3>
-              <button onClick={() => setStep('confirm')} className="text-gray-400 hover:text-primary text-[10px] uppercase tracking-widest">{t('modal.back')}</button>
+              <button onClick={() => setStep('confirm')} className="text-gray-400 hover:text-primary text-[12px] uppercase tracking-widest">{t('modal.back')}</button>
             </div>
             <div className="space-y-2">
               {REGIONS.map(r => (

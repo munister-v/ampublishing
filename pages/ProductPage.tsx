@@ -11,6 +11,8 @@ import { analytics } from '../services/analytics';
 import { toGenitiveRu } from '../utils/declension';
 import { findBookByRouteId, getBookPath, isAliasRoute } from '../utils/bookRoutes';
 import { BookSpread } from '../components/BookSpread';
+import { CollapsibleOnPhone } from '../components/CollapsibleOnPhone';
+import { StickyBuyBar } from '../components/StickyBuyBar';
 import { getPrimaryBookVariant } from '../utils/bookVariants';
 
 export const ProductPage: React.FC = () => {
@@ -69,13 +71,21 @@ export const ProductPage: React.FC = () => {
 
   return (
     <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
-      
+      {shopifyLink && (
+        <StickyBuyBar
+          targetId="buy-box"
+          href={shopifyLink.url}
+          label={actionLabel}
+          price={hasLocalPrice ? `${book.price.toFixed(2)} ${region.currency}` : ''}
+          onClick={handleShopClick}
+        />
+      )}
       {/* HEADER NAV */}
       <div className="border-b border-primary px-4 py-2 flex justify-between items-center bg-white sticky top-[58px] md:top-[76px] z-20">
-         <Link to="/catalog" className="flex items-center gap-2 text-[10px] uppercase font-bold hover:text-accent">
+         <Link to="/catalog" className="flex items-center gap-2 text-[12px] uppercase font-bold hover:text-accent">
             <ArrowLeft size={12} /> {t('product.back_to_catalog')}
          </Link>
-         <span className="font-mono text-[10px]">{mainVariant?.isbn || ''}</span>
+         <span className="font-mono text-[12px]">{mainVariant?.isbn || ''}</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-primary">
@@ -101,17 +111,17 @@ export const ProductPage: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-3 mb-5">
                      <span className="text-accent font-mono text-xs uppercase tracking-widest">{book.genre[0]}</span>
                      {book.isPreorder ? (
-                       <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-accent">
+                       <span className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-widest text-accent">
                          <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" aria-hidden="true" />
                          {t('product.preorder')}
                        </span>
                      ) : shopifyLink ? (
-                       <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-primary/70">
+                       <span className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-widest text-primary/70">
                          <span className="w-1.5 h-1.5 rounded-full bg-green-700 inline-block" aria-hidden="true" />
                          {t('product.available_in_shop')}
                        </span>
                      ) : (
-                       <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-gray-400">
+                       <span className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-widest text-gray-400">
                          <span className="w-1.5 h-1.5 rounded-full bg-gray-400 inline-block" aria-hidden="true" />
                          {t('product.out_of_stock')}
                        </span>
@@ -126,11 +136,11 @@ export const ProductPage: React.FC = () => {
                </div>
 
                {/* Keep the only checkout action in the first information screen. */}
-               <div className="border border-primary bg-[#F4F4F0] p-5 md:p-6 mb-10">
+               <div id="buy-box" className="border border-primary bg-[#F4F4F0] p-5 md:p-6 mb-10">
                   <div className="flex flex-col gap-4">
                      <div className="flex justify-between items-baseline gap-4">
-                        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-primary/55">{t('product.purchase')}</span>
-                        <span className={`${hasLocalPrice ? 'text-4xl font-serif' : 'text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] leading-snug'} text-right text-primary`}>
+                        <span className="shrink-0 font-mono text-[12px] uppercase tracking-[0.18em] text-primary/55">{t('product.purchase')}</span>
+                        <span className={`${hasLocalPrice ? 'text-4xl font-serif' : 'text-[12px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] leading-snug'} text-right text-primary`}>
                           {hasLocalPrice ? `${book.price.toFixed(2)} ${region.currency}` : t('product.price_in_shop')}
                         </span>
                      </div>
@@ -145,7 +155,7 @@ export const ProductPage: React.FC = () => {
                            {actionLabel}
                            <ExternalLink size={17} aria-hidden="true" />
                          </a>
-                         <p className="text-center font-mono text-[10px] leading-relaxed uppercase tracking-[0.12em] text-primary/60">
+                         <p className="text-center font-mono text-[12px] leading-relaxed uppercase tracking-[0.12em] text-primary/60">
                            {t('product.shop_checkout_note')}
                          </p>
                        </>
@@ -173,7 +183,7 @@ export const ProductPage: React.FC = () => {
                  <dl className="grid grid-cols-2 sm:grid-cols-3 border-t border-l border-primary">
                     {specs.map((s, i) => (
                       <div key={i} className="border-r border-b border-primary p-5">
-                         <dt className="block text-[10px] uppercase text-gray-400 mb-2 tracking-widest">{s.label}</dt>
+                         <dt className="block text-[12px] uppercase text-gray-400 mb-2 tracking-widest">{s.label}</dt>
                          <dd className="font-mono text-base leading-tight">{s.value}</dd>
                       </div>
                     ))}
@@ -182,7 +192,7 @@ export const ProductPage: React.FC = () => {
 
                {secondaryPurchaseLinks.length > 0 ? (
                  <section id="buy-elsewhere" className="border-t border-primary py-8 md:py-10 scroll-mt-32">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent mb-4">
+                    <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-4">
                        {t('product.buy_elsewhere_title')}
                     </p>
                     <div className="flex flex-wrap gap-3">
@@ -202,7 +212,7 @@ export const ProductPage: React.FC = () => {
                ) : null}
 
                <section className="border-t border-primary py-8 md:py-10">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent mb-4">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-4">
                      {t('product.payment_info_title')}
                   </p>
                   <div className="border border-primary bg-[#F4F4F0] p-6 md:p-8">
@@ -246,7 +256,7 @@ export const ProductPage: React.FC = () => {
           {aboutParas.length > 0 ? (
             <div className="border-b border-primary">
               <div className="px-8 py-6 border-b border-primary">
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-gray-400">{t('product.about_book')}</h2>
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.about_book')}</h2>
               </div>
               {/* Строка была ~123 знака — вдвое шире нормы чтения. Сузили меру,
                   но колонку центрируем: прижатая влево, она оставляла полэкрана
@@ -290,7 +300,7 @@ export const ProductPage: React.FC = () => {
           {(book.story.themes?.length ?? 0) > 0 ? (
             <div className="border-b border-primary">
               <div className="px-8 py-6 border-b border-primary bg-primary text-white">
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">{t('product.themes')}</h2>
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-white/60">{t('product.themes')}</h2>
               </div>
               {/* Секция шла от края до края, пока соседние выровнены по общей
                   колонке, — держим те же поля и ту же меру, что у отрывка.
@@ -308,7 +318,7 @@ export const ProductPage: React.FC = () => {
                       key={i}
                       className="border-t border-white/15 pt-5 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0"
                     >
-                      <span className="block font-mono text-[10px] uppercase tracking-widest text-accent">
+                      <span className="block font-mono text-[12px] uppercase tracking-widest text-accent">
                         0{i + 1}
                       </span>
                       {/* Заголовки разной длины: сверху они выровнены по волоску,
@@ -332,8 +342,8 @@ export const ProductPage: React.FC = () => {
           {(book.story.excerpt?.length ?? 0) > 0 ? (
             <div className="border-b border-primary">
               <div className="px-8 py-6 border-b border-primary flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-gray-400">{t('product.excerpt')}</h2>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gray-300">
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.excerpt')}</h2>
+                <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-gray-300">
                   {book.title}
                 </span>
               </div>
@@ -351,36 +361,38 @@ export const ProductPage: React.FC = () => {
                 {/* На широком экране лист шире: две колонки должны держать
                     норму строки, в 52rem они выходили по ~35 знаков. */}
                 <div className="mx-auto max-w-[52rem] lg:max-w-[74rem] bg-white px-7 py-12 md:px-16 md:py-20 lg:px-20 ring-1 ring-primary/[0.06] shadow-[0_2px_4px_rgba(4,15,30,0.03),0_30px_70px_-40px_rgba(4,15,30,0.35)]">
-                  <BookSpread
-                    paragraphs={book.story.excerpt}
-                    labels={{
-                      prev: t('product.spread_prev'),
-                      next: t('product.spread_next'),
-                      of: t('product.spread_of'),
-                    }}
-                    paragraphClass={(i) =>
-                      "font-serif text-primary/90 " +
-                      "text-[1.15rem] leading-[1.8] md:text-[1.32rem] md:leading-[1.85] " +
-                      (i === 0
-                        ? "first-letter:float-left first-letter:mr-4 first-letter:mt-2 " +
-                          "first-letter:font-serif first-letter:text-[4.6rem] first-letter:leading-[0.76] " +
-                          "first-letter:text-accent md:first-letter:text-[5.6rem] " +
-                          // Первая строка капителью — классический зачин главы,
-                          // мягко вводит в текст без лишней графики.
-                          "first-line:tracking-[0.04em] first-line:text-primary"
-                        : "indent-8 md:indent-12")
-                    }
-                    footer={
-                      /* Отрывок обрывается на середине главы — читателю нужен знак,
-                         что текст закончился намеренно, а не «недогрузился». */
-                      <div className="mt-12 text-center">
-                        <span className="block font-serif text-2xl leading-none text-accent/70">❧</span>
-                        <span className="mt-4 block font-mono text-[10px] uppercase tracking-[0.24em] text-gray-400">
-                          {t('product.excerpt_end')}
-                        </span>
-                      </div>
-                    }
-                  />
+                  <CollapsibleOnPhone more={t('product.excerpt_more')} less={t('product.excerpt_less')} collapsedClass="max-h-[30rem]">
+                    <BookSpread
+                      paragraphs={book.story.excerpt}
+                      labels={{
+                        prev: t('product.spread_prev'),
+                        next: t('product.spread_next'),
+                        of: t('product.spread_of'),
+                      }}
+                      paragraphClass={(i) =>
+                        "font-serif text-primary/90 " +
+                        "text-[1.15rem] leading-[1.8] md:text-[1.32rem] md:leading-[1.85] " +
+                        (i === 0
+                          ? "first-letter:float-left first-letter:mr-4 first-letter:mt-2 " +
+                            "first-letter:font-serif first-letter:text-[4.6rem] first-letter:leading-[0.76] " +
+                            "first-letter:text-accent md:first-letter:text-[5.6rem] " +
+                            // Первая строка капителью — классический зачин главы,
+                            // мягко вводит в текст без лишней графики.
+                            "first-line:tracking-[0.04em] first-line:text-primary"
+                          : "indent-8 md:indent-12")
+                      }
+                      footer={
+                        /* Отрывок обрывается на середине главы — читателю нужен знак,
+                           что текст закончился намеренно, а не «недогрузился». */
+                        <div className="mt-12 text-center">
+                          <span className="block font-serif text-2xl leading-none text-accent/70">❧</span>
+                          <span className="mt-4 block font-mono text-[12px] uppercase tracking-[0.24em] text-gray-400">
+                            {t('product.excerpt_end')}
+                          </span>
+                        </div>
+                      }
+                    />
+                  </CollapsibleOnPhone>
                 </div>
               </div>
             </div>
@@ -390,7 +402,7 @@ export const ProductPage: React.FC = () => {
           {(book.story.authorBio?.length ?? 0) > 0 ? (
             <div className="border-b border-primary">
               <div className="px-8 py-6 border-b border-primary">
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-gray-400">{t('product.author_section')}</h2>
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.author_section')}</h2>
               </div>
               {/* Набрано как аннотация, а не как отрывок. Правило по странице
                   простое: белый лист — это проза автора, и он тут один, у
@@ -425,13 +437,13 @@ export const ProductPage: React.FC = () => {
               return (
                 <div className="border-b border-primary">
                   <div className="px-8 py-6 border-b border-primary">
-                    <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-gray-400">{t('product.reviews')}</h2>
+                    <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.reviews')}</h2>
                   </div>
                   {single ? (
                     <div className="p-8 md:p-16">
                       <div className="max-w-3xl mx-auto text-center">
                         <p className="text-2xl md:text-3xl font-serif italic leading-relaxed mb-6 text-primary">«{reviews[0].quote}»</p>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gray-400">— {reviews[0].author}</p>
+                        <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-gray-400">— {reviews[0].author}</p>
                       </div>
                     </div>
                   ) : (
@@ -439,7 +451,7 @@ export const ProductPage: React.FC = () => {
                       {reviews.map((review, i) => (
                         <div key={i} className="p-8 md:p-10 border-b sm:border-r border-primary last:border-r-0">
                           <p className="font-serif text-[1.15rem] leading-[1.7] italic mb-6 text-primary/85">«{review.quote}»</p>
-                          <p className="font-mono text-[10px] uppercase tracking-widest text-gray-400">— {review.author}</p>
+                          <p className="font-mono text-[12px] uppercase tracking-widest text-gray-400">— {review.author}</p>
                         </div>
                       ))}
                     </div>

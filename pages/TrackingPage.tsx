@@ -49,7 +49,7 @@ export const TrackingPage: React.FC = () => {
           className="bg-white border border-primary p-8 md:p-12 space-y-6"
         >
           <label className="block">
-            <span className="block text-[10px] uppercase tracking-widest text-gray-400 mb-3">
+            <span className="block text-[12px] uppercase tracking-widest text-gray-400 mb-3">
               {t('tracking.field')}
             </span>
             <input

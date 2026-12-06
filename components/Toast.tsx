@@ -46,7 +46,7 @@ const ToastItem: React.FC<{ toast: ToastMessage; onRemove: () => void }> = ({ to
        <div className="p-5 flex items-start gap-4">
           <div className="flex-1">
              <div className="flex items-center gap-2 mb-2">
-                <span className={`text-[10px] uppercase font-bold tracking-widest ${isError ? 'text-red-600' : 'text-primary'}`}>
+                <span className={`text-[12px] uppercase font-bold tracking-widest ${isError ? 'text-red-600' : 'text-primary'}`}>
                     {isError ? 'System Alert' : 'Notification'}
                 </span>
                 <span className="h-[1px] flex-1 bg-gray-200"></span>
@@ -62,7 +62,7 @@ const ToastItem: React.FC<{ toast: ToastMessage; onRemove: () => void }> = ({ to
        
        {/* Footer Deco */}
        <div className="px-5 pb-3 flex justify-between items-center opacity-40">
-          <span className="text-[8px] font-mono">{new Date().toLocaleTimeString()}</span>
+          <span className="text-[12px] font-mono">{new Date().toLocaleTimeString()}</span>
           <ArrowRight size={10} />
        </div>
     </div>

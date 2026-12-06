@@ -40,7 +40,7 @@ export const CatalogPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => (typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches ? 'list' : 'grid'));
   const [isFiltering, setIsFiltering] = useState(false);
   
   // Local state for Price Range Inputs (debounced effectively by Update button or Blur)
@@ -175,7 +175,7 @@ export const CatalogPage: React.FC = () => {
       {/* 1. CATALOG HEADER */}
       <div className="border-b border-primary px-5 py-8 sm:p-6 md:p-12 bg-white flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-20">
         <div>
-            <span className="font-mono text-[10px] uppercase tracking-widest text-gray-400 block mb-2">{t('catalog.archive_label')}</span>
+            <span className="font-mono text-[12px] uppercase tracking-widest text-gray-400 block mb-2">{t('catalog.archive_label')}</span>
             <h1 className="text-5xl md:text-8xl font-serif uppercase leading-[0.9] text-primary break-words">
                 {searchQuery ? t('catalog.title_search') : t('catalog.title_all')}
             </h1>
@@ -269,7 +269,7 @@ export const CatalogPage: React.FC = () => {
                        className="w-full bg-white border border-primary p-2 text-sm font-mono focus:bg-accent/10 outline-none"
                     />
                  </div>
-                 <button onClick={applyPriceFilter} className="w-full bg-primary text-white py-2 text-[10px] uppercase font-bold tracking-widest hover:bg-accent transition-colors">{t('catalog.filters.apply')}</button>
+                 <button onClick={applyPriceFilter} className="w-full bg-primary text-white py-2 text-[12px] uppercase font-bold tracking-widest hover:bg-accent transition-colors">{t('catalog.filters.apply')}</button>
               </FilterAccordion>
 
               {/* Availability */}

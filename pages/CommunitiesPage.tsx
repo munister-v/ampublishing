@@ -15,7 +15,7 @@ interface Data { checked: string; categories: Record<string, string>; countries:
 
 const PLATFORM: Record<Platform, string> = { ig: 'Instagram', tg: 'Telegram', fb: 'Facebook' };
 const PRIORITY: Record<number, string> = { 1: 'Книги и культура', 2: 'Клубы и семьи', 3: 'Афиши, чаты, медиа' };
-const PAGE = 48;
+const PAGE = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches ? 12 : 48;
 
 const nf = new Intl.NumberFormat('ru-RU');
 const pr = new Intl.PluralRules('ru-RU');
@@ -27,7 +27,7 @@ const selectClass = 'min-h-[44px] w-full appearance-none border border-primary b
 
 const Select: React.FC<{ label: string; value: string; onChange: (v: string) => void; disabled?: boolean; children: React.ReactNode }> = ({ label, value, onChange, disabled, children }) => (
   <label className="block">
-    <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-primary/55">{label}</span>
+    <span className="mb-1 block font-mono text-[12px] uppercase tracking-[0.18em] text-primary/55">{label}</span>
     <span className="relative block">
       <select className={selectClass} value={value} disabled={disabled} onChange={e => onChange(e.target.value)}>{children}</select>
       <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-primary/50" aria-hidden="true" />
@@ -137,11 +137,11 @@ export const CommunitiesPage: React.FC = () => {
         <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-white/75">
           Книжные, клубы по интересам, школы, театры, афиши и чаты в странах ЕС. Выберите страну на карте или найдите город и напишите сообществу в Instagram, Telegram или Facebook.
         </p>
-        <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 md:flex md:flex-wrap md:gap-x-10 md:gap-y-4">
           {stats.map(([n, label]) => (
             <div key={label}>
               <dt className="sr-only">{label}</dt>
-              <dd><span className="font-serif text-4xl text-accent">{nf.format(n)}</span> <span className="text-[13px] text-white/65" aria-hidden="true">{label}</span></dd>
+              <dd><span className="block font-serif text-4xl leading-none text-accent md:inline">{nf.format(n)}</span> <span className="mt-1 block text-[13px] text-white/65 md:mt-0 md:inline" aria-hidden="true">{label}</span></dd>
             </div>
           ))}
         </dl>
@@ -179,7 +179,7 @@ export const CommunitiesPage: React.FC = () => {
       <section className="border-b border-primary px-5 py-6 md:px-12" aria-label="Фильтры">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <label className="block lg:col-span-2">
-            <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-primary/55">Поиск</span>
+            <span className="mb-1 block font-mono text-[12px] uppercase tracking-[0.18em] text-primary/55">Поиск</span>
             <span className="relative block">
               <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary/50" aria-hidden="true" />
               <input type="search" value={q} onChange={e => set({ q: e.target.value })} placeholder="Город, название, @аккаунт" className="min-h-[44px] w-full border border-primary bg-white pl-9 pr-3 text-[16px] sm:text-[14px]" />
@@ -238,7 +238,7 @@ export const CommunitiesPage: React.FC = () => {
           <ul className="grid grid-cols-1 gap-px border border-primary/20 bg-primary/20 md:grid-cols-2 xl:grid-cols-3">
             {list.slice(0, shown).map(c => (
               <li key={c.id} className="flex min-w-0 flex-col bg-white p-5">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary/55">
+                <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-primary/55">
                   {[countryByCc[c.cc]?.name, c.city || 'вся страна'].join(' · ')}
                 </p>
                 <h3 className="mt-2 break-words font-serif text-[1.45rem] leading-tight">{c.name}</h3>
@@ -250,7 +250,7 @@ export const CommunitiesPage: React.FC = () => {
                         <span className="w-[74px] shrink-0 text-[12px] font-bold">{PLATFORM[l.p]}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[13px] group-hover:underline">{l.h.startsWith('groups/') ? l.h.replace('groups/', 'группа ') : `@${l.h}`}</span>
-                          <span className="block text-[11px] text-primary/50">
+                          <span className="block text-[12px] text-primary/50">
                             {[l.followers != null ? `${nf.format(l.followers)} ${l.group ? plural(l.followers, 'участник', 'участника', 'участников') : plural(l.followers, 'подписчик', 'подписчика', 'подписчиков')}` : '', l.closed ? 'закрытая группа' : '', l.last ? `пост ${date(l.last)}` : ''].filter(Boolean).join(' · ')}
                           </span>
                         </span>
@@ -280,7 +280,7 @@ export const CommunitiesPage: React.FC = () => {
                 <span className="font-serif text-xl">{c.name}</span>
                 <span className="font-mono text-[12px] text-primary/60">{counts.country[c.cc] || 0}</span>
               </summary>
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-primary/45">{c.unit}: {c.regions.length}</p>
+              <p className="mb-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/45">{c.unit}: {c.regions.length}</p>
               <ul className="mb-4">
                 {c.regions.map(r => {
                   const n = counts.reg[`${c.cc}|${r.name}`] || 0;
@@ -289,7 +289,7 @@ export const CommunitiesPage: React.FC = () => {
                     <li key={r.name} className="border-t border-primary/5 py-1.5 text-[13px]">
                       <button disabled={!n} className="flex w-full items-baseline justify-between gap-3 text-left enabled:hover:underline disabled:text-primary/45" onClick={() => { set({ country: c.cc, region: r.name, city: '' }); toList(); }}>
                         <span>{r.name}{r.city !== r.name && <span className="text-primary/45"> · {r.city}</span>}</span>
-                        <span className="font-mono text-[11px]">{n || '—'}</span>
+                        <span className="font-mono text-[12px]">{n || '—'}</span>
                       </button>
                       {towns.length > 0 && (
                         <span className="mt-0.5 flex flex-wrap gap-x-3 pl-3">

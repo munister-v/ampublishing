@@ -139,9 +139,9 @@ export const FestiveGreeting: React.FC<{ className?: string }> = ({ className })
   if (!isFestive()) return null;
   return (
     <span className={`font-serif text-[17px] normal-case italic tracking-normal text-accent ${className ?? ''}`}>
-      <span aria-hidden="true" className="mr-2 text-[11px] not-italic">✦</span>
+      <span aria-hidden="true" className="mr-2 text-[12px] not-italic">✦</span>
       {t('festive.greeting') as string}
-      <span aria-hidden="true" className="ml-2 text-[11px] not-italic">✦</span>
+      <span aria-hidden="true" className="ml-2 text-[12px] not-italic">✦</span>
     </span>
   );
 };

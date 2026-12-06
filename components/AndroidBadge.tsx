@@ -13,7 +13,7 @@ export const AndroidBadge: React.FC<{ className?: string }> = ({ className = '' 
     >
       <Download size={26} strokeWidth={1.6} aria-hidden />
       <span className="flex flex-col text-left">
-        <span className="text-[10px] tracking-wide">{t('footer.android_small')}</span>
+        <span className="text-[12px] tracking-wide">{t('footer.android_small')}</span>
         <span className="mt-0.5 text-[22px] font-semibold leading-none tracking-tight">Android</span>
       </span>
     </a>

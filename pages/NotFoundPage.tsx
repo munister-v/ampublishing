@@ -37,7 +37,7 @@ export const NotFoundPage: React.FC = () => {
         </div>
         
         <div className="absolute bottom-10 left-0 w-full text-center">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-30">System Error / Void Detected</span>
+            <span className="font-mono text-[12px] uppercase tracking-[0.3em] opacity-30">System Error / Void Detected</span>
         </div>
     </div>
   );

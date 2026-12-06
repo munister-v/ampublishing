@@ -196,12 +196,12 @@ export function BookSpread({
             type="button"
             onClick={() => turn(-1)}
             disabled={page === 0}
-            className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary/60 transition-colors hover:text-accent disabled:opacity-25 disabled:hover:text-primary/60"
+            className="font-mono text-[12px] uppercase tracking-[0.2em] text-primary/60 transition-colors hover:text-accent disabled:opacity-25 disabled:hover:text-primary/60"
           >
             ← {labels.prev}
           </button>
 
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 tabular-nums">
+          <span className="font-mono text-[12px] uppercase tracking-[0.2em] text-gray-400 tabular-nums">
             {page + 1} {labels.of} {pages}
           </span>
 
@@ -209,7 +209,7 @@ export function BookSpread({
             type="button"
             onClick={() => turn(1)}
             disabled={page >= pages - 1}
-            className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary/60 transition-colors hover:text-accent disabled:opacity-25 disabled:hover:text-primary/60"
+            className="font-mono text-[12px] uppercase tracking-[0.2em] text-primary/60 transition-colors hover:text-accent disabled:opacity-25 disabled:hover:text-primary/60"
           >
             {labels.next} →
           </button>

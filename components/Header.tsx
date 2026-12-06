@@ -45,7 +45,7 @@ const LanguageMenu: React.FC<{ language: 'ru' | 'en' | 'de'; onSelect: (lang: 'r
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Language: ${LANGUAGE_NAMES[language]}`}
-        className={`flex w-full items-center justify-center gap-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] transition-colors duration-300 ${open ? 'bg-primary text-white' : 'hover:bg-primary/[0.05]'}`}
+        className={`flex w-full items-center justify-center gap-1 font-mono text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-300 ${open ? 'bg-primary text-white' : 'hover:bg-primary/[0.05]'}`}
       >
         {language}
         <ChevronDown size={12} strokeWidth={1.5} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -61,7 +61,7 @@ const LanguageMenu: React.FC<{ language: 'ru' | 'en' | 'de'; onSelect: (lang: 'r
               className={`flex min-h-[44px] w-full items-center justify-between gap-3 border-b border-primary/10 px-4 text-left text-sm last:border-b-0 transition-colors ${language === lang ? 'font-semibold' : 'text-primary/70 hover:bg-white hover:text-primary'}`}
             >
               <span className="flex items-center gap-3">
-                <span className="w-6 font-mono text-[10px] uppercase tracking-[0.12em] text-primary/45">{lang}</span>
+                <span className="w-6 font-mono text-[12px] uppercase tracking-[0.12em] text-primary/45">{lang}</span>
                 {LANGUAGE_NAMES[lang]}
               </span>
               {language === lang ? <Check size={14} className="text-accent" aria-hidden="true" /> : null}
@@ -130,7 +130,7 @@ export const Header: React.FC = () => {
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
-                    `flex-1 flex items-center justify-center text-[10px] uppercase tracking-[0.25em] font-bold relative group overflow-hidden ${
+                    `flex-1 flex items-center justify-center text-[12px] uppercase tracking-[0.25em] font-bold relative group overflow-hidden ${
                       isActive ? 'text-white' : 'text-primary'
                     }`
                   }
@@ -154,7 +154,7 @@ export const Header: React.FC = () => {
           <div className="flex flex-1 items-stretch justify-end lg:flex-none">
              <button 
               onClick={() => setSearchOpen(!searchOpen)}
-              aria-label="Toggle Search"
+              aria-label={t('nav.search_open')}
               className={`w-[56px] md:w-[76px] md:border-l lg:border-l-0 border-r border-primary flex items-center justify-center transition-colors duration-500 relative group overflow-hidden ${searchOpen ? 'text-white' : ''}`}
             >
               <div className={`absolute inset-0 bg-primary transition-transform duration-500 ease-out-quart ${searchOpen ? 'translate-y-0' : 'translate-y-full group-hover:translate-y-0'}`}></div>
@@ -172,7 +172,7 @@ export const Header: React.FC = () => {
               className="flex-1 max-w-[180px] md:flex-none md:max-w-none md:w-[148px] min-h-[44px] flex items-center justify-center gap-2 relative group overflow-hidden border-primary bg-accent text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary"
             >
               <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
-              <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.18em] group-hover:text-white transition-colors duration-300">
+              <span className="relative z-10 text-[12px] font-bold uppercase tracking-[0.18em] group-hover:text-white transition-colors duration-300">
                 {t('nav.shop')}
               </span>
               <ArrowUpRight className="relative z-10 group-hover:text-white transition-colors duration-300" size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -180,7 +180,7 @@ export const Header: React.FC = () => {
 
              <button 
               onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open Menu"
+              aria-label={t('nav.menu_open')}
               className="lg:hidden w-[56px] border-l border-primary flex items-center justify-center bg-primary text-white"
             >
               <Menu size={20} />
@@ -264,7 +264,7 @@ export const Header: React.FC = () => {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 bg-primary text-white flex flex-col animate-fade-in gpu-accelerated">
            <div className="h-[58px] border-b border-white/20 flex justify-end items-center px-4">
-             <button onClick={() => setMobileMenuOpen(false)} aria-label="Close Menu" className="flex items-center gap-2 text-xs uppercase tracking-widest">
+             <button onClick={() => setMobileMenuOpen(false)} aria-label={t('nav.menu_close')} className="flex items-center gap-2 text-xs uppercase tracking-widest">
                 {t('common.close')} <X size={20} />
              </button>
            </div>

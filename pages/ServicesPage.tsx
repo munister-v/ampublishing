@@ -23,7 +23,7 @@ const ServiceBlock: React.FC<{
     {/* Левая колонка: номер + название */}
     <div className="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-primary/15 bg-[#F8F8F5] flex flex-col justify-between gap-8">
       <div>
-        <span className="block font-mono text-[10px] uppercase tracking-[0.28em] text-gray-400 mb-6">
+        <span className="block font-mono text-[12px] uppercase tracking-[0.28em] text-gray-400 mb-6">
           {String(index + 1).padStart(2, '0')}
         </span>
         <h2 className="font-serif text-3xl lg:text-4xl leading-tight">{item.title}</h2>
@@ -32,7 +32,7 @@ const ServiceBlock: React.FC<{
         ) : null}
       </div>
       {item.priceNote ? (
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary border-t border-primary/15 pt-4">
+        <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-primary border-t border-primary/15 pt-4">
           {item.priceNote}
         </p>
       ) : null}
@@ -59,7 +59,7 @@ const ServiceBlock: React.FC<{
         <a
           href={buildMailto(email, subjectTemplate, item.title)}
           onClick={() => analytics.serviceEnquiryClick(item.id, item.title)}
-          className="inline-flex items-center gap-3 border border-primary px-6 py-3 text-[10px] uppercase tracking-[0.22em] font-bold hover:bg-primary hover:text-white transition-colors group"
+          className="inline-flex items-center gap-3 border border-primary px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-primary hover:text-white transition-colors group"
         >
           {ctaLabel}
           <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -67,7 +67,7 @@ const ServiceBlock: React.FC<{
         <Link
           to={`/services/order?service=${encodeURIComponent(item.id)}`}
           onClick={() => analytics.serviceEnquiryClick(item.id, item.title)}
-          className="print-hide inline-flex items-center gap-2 px-4 py-3 text-[10px] uppercase tracking-[0.22em] text-gray-500 hover:text-primary transition-colors"
+          className="print-hide inline-flex items-center gap-2 px-4 py-3 text-[12px] uppercase tracking-[0.22em] text-gray-500 hover:text-primary transition-colors"
           title="Заполнить форму вместо письма"
         >
           <FileText size={13} /> {formLabel}
@@ -226,7 +226,7 @@ export const ServicesPage: React.FC = () => {
         {/* КАК ЗАКАЗАТЬ */}
         <section className="print-invert bg-primary text-white border border-primary grid grid-cols-1 lg:grid-cols-2">
           <div className="p-8 lg:p-14 border-b lg:border-b-0 lg:border-r border-white/15">
-            <span className="block font-mono text-[10px] uppercase tracking-[0.28em] text-accent mb-6">
+            <span className="block font-mono text-[12px] uppercase tracking-[0.28em] text-accent mb-6">
               {services.orderTitle}
             </span>
             {services.orderIntro ? (
@@ -237,7 +237,7 @@ export const ServicesPage: React.FC = () => {
               <ol className="space-y-4">
                 {checklist.map((line, i) => (
                   <li key={i} className="flex items-start gap-4 text-gray-200">
-                    <span className="w-6 h-6 border border-white/30 flex items-center justify-center text-[10px] font-mono shrink-0">
+                    <span className="w-6 h-6 border border-white/30 flex items-center justify-center text-[12px] font-mono shrink-0">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="leading-relaxed">{line}</span>
@@ -258,26 +258,26 @@ export const ServicesPage: React.FC = () => {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => window.print()}
-                className="print-hide inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[10px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
+                className="print-hide inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
               >
                 <Printer size={14} /> {t('services.print')}
               </button>
               <a
                 href={`mailto:${services.contactEmail}`}
-                className="inline-flex items-center gap-3 bg-accent text-primary px-6 py-3 text-[10px] uppercase tracking-[0.22em] font-bold hover:bg-white transition-colors"
+                className="inline-flex items-center gap-3 bg-accent text-primary px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white transition-colors"
               >
                 {services.ctaLabel}
                 <ArrowRight size={14} />
               </a>
               <Link
                 to="/services/order"
-                className="inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[10px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
+                className="inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
               >
                 <FileText size={14} /> {t('services.form_link')}
               </Link>
               <button
                 onClick={copyEmail}
-                className="inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[10px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
+                className="inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
                 {copied ? 'OK' : 'Copy'}

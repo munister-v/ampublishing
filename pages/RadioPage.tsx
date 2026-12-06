@@ -543,7 +543,7 @@ function GifPicker({ onPick, onClose }: { onPick: (url: string) => void; onClose
           onChange={e => setQuery(e.target.value)}
           autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
         />
-        <span className="font-mono text-[8px] uppercase tracking-widest text-primary/60">Tenor</span>
+        <span className="font-mono text-[12px] uppercase tracking-widest text-primary/60">Tenor</span>
         <button onClick={onClose} className="text-primary/60 hover:text-primary px-1">✕</button>
       </div>
       <div className="overflow-y-auto p-1 grid grid-cols-3 gap-1">
@@ -722,7 +722,7 @@ function DemoCard({ L }: { L: Record<string, string> }) {
       <div className="space-y-px">
         {[L.emptyHint1, L.emptyHint2, L.emptyHint3].map((h, i) => (
           <div key={i} className="flex items-center gap-3 py-3 border-t border-white/8">
-            <span className="font-mono text-[11px] text-accent/50 w-4 flex-shrink-0 tabular-nums">0{i + 1}</span>
+            <span className="font-mono text-[12px] text-accent/50 w-4 flex-shrink-0 tabular-nums">0{i + 1}</span>
             <span className="font-mono text-[12px] text-white/30 leading-snug">{h}</span>
           </div>
         ))}
@@ -751,7 +751,7 @@ function EmptyPanel({ tab, L }: { tab: 'ann' | 'pod' | 'pin'; L: Record<string, 
         {[L.emptyHint1, L.emptyHint2, L.emptyHint3].map((h, i) => (
           <div key={i} className="flex items-center gap-3 py-2.5 border-t border-white/8 text-left">
             <span className="font-mono text-[12px] text-accent/60 w-4 flex-shrink-0 tabular-nums">0{i + 1}</span>
-            <span className="font-mono text-[11px] text-white/35 leading-snug">{h}</span>
+            <span className="font-mono text-[12px] text-white/35 leading-snug">{h}</span>
           </div>
         ))}
       </div>
@@ -761,7 +761,7 @@ function EmptyPanel({ tab, L }: { tab: 'ann' | 'pod' | 'pin'; L: Record<string, 
 
 function Avatar({ nickname, color }: { nickname: string; color: string }) {
   return (
-    <div className="w-9 h-9 flex items-center justify-center text-[11px] font-bold uppercase tracking-widest text-white flex-shrink-0 rounded-full shadow-sm"
+    <div className="w-9 h-9 flex items-center justify-center text-[12px] font-bold uppercase tracking-widest text-white flex-shrink-0 rounded-full shadow-sm"
       style={{ backgroundColor: color || '#1a2840' }}>
       {nickname.slice(0, 2)}
     </div>
@@ -932,7 +932,7 @@ function PlayerBlock({ audio, L, onToggle, isActive }: {
           </select>
         )}
         {audio.micGranted === false && (
-          <p className="font-mono text-[11px] text-red-400/70 mt-2 leading-snug">{L.micGrant}</p>
+          <p className="font-mono text-[12px] text-red-400/70 mt-2 leading-snug">{L.micGrant}</p>
         )}
       </div>
 
@@ -1010,9 +1010,9 @@ function Composer({ onSend, onTyping, disabled, L, replyTo, onCancelReply }: {
         <div className="flex items-center gap-2 px-4 py-2 border-b border-white/8 bg-white/[0.03]">
           <svg viewBox="0 0 24 24" fill="none" className="w-3.5 h-3.5 text-accent flex-shrink-0"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 5 5v3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
           <div className="min-w-0 flex-1">
-            <span className="font-mono text-[8px] uppercase tracking-widest text-white/30">{L.replyingTo} </span>
-            <span className="text-[11px] font-bold" style={{ color: replyTo.color }}>{replyTo.nickname}</span>
-            <span className="text-[11px] text-white/30 truncate"> · {replyTo.text.slice(0, 60)}</span>
+            <span className="font-mono text-[12px] uppercase tracking-widest text-white/30">{L.replyingTo} </span>
+            <span className="text-[12px] font-bold" style={{ color: replyTo.color }}>{replyTo.nickname}</span>
+            <span className="text-[12px] text-white/30 truncate"> · {replyTo.text.slice(0, 60)}</span>
           </div>
           <button onClick={onCancelReply} className="text-white/30 hover:text-white flex-shrink-0">✕</button>
         </div>
@@ -1125,7 +1125,7 @@ function IdentityChip({ user, onEdit, L }: { user: RadioUser; onEdit: () => void
   return (
     <button onClick={onEdit} title={L.editName}
       className="group flex items-center gap-2 border border-white/15 hover:border-white/35 pl-1 pr-2.5 py-1 transition-colors">
-      <span className="w-6 h-6 flex items-center justify-center text-[11px] font-bold uppercase text-white flex-shrink-0" style={{ backgroundColor: user.color }}>
+      <span className="w-6 h-6 flex items-center justify-center text-[12px] font-bold uppercase text-white flex-shrink-0" style={{ backgroundColor: user.color }}>
         {user.nickname.slice(0, 2)}
       </span>
       <span className="text-xs font-medium max-w-[90px] truncate text-white/70 group-hover:text-white transition-colors">{user.nickname}</span>
@@ -1180,7 +1180,7 @@ function ChatMessageRow({ msg, isOwn, grouped, L, onReply, onReact, onEdit, onDe
           <div className="flex items-baseline gap-2 mb-1">
             <span className="font-semibold text-[13px]" style={{ color: isOwn ? '#C9A66B' : msg.color }}>{isOwn ? L.you : msg.nickname}</span>
             <span className="font-mono text-[12px] text-white/25">{formatTime(msg.created_at)}</span>
-            {msg.edited_at && <span className="font-mono text-[11px] text-white/20">({L.edited})</span>}
+            {msg.edited_at && <span className="font-mono text-[12px] text-white/20">({L.edited})</span>}
           </div>
         )}
 
@@ -1736,7 +1736,7 @@ export const RadioPage: React.FC = () => {
         <div className="lg:border-r border-primary/15 flex flex-col">
           <div className="flex items-center justify-between px-6 md:px-8 py-5 border-b border-primary/10">
             <p className="font-mono text-[12.5px] uppercase tracking-[0.25em]">{L.chatTitle}</p>
-            <span className="font-mono text-[11px] text-primary/60 flex items-center gap-2">
+            <span className="font-mono text-[12px] text-primary/60 flex items-center gap-2">
               {listenersCount} {L.listenersWord}
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             </span>
@@ -1754,20 +1754,20 @@ export const RadioPage: React.FC = () => {
               const reacted = m.reactions.some(r => r.reacted);
               return (
                 <div key={m.id} className="group flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-[11px] font-semibold text-white flex-shrink-0 uppercase"
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center text-[12px] font-semibold text-white flex-shrink-0 uppercase"
                     style={{ backgroundColor: m.color || '#1a2840' }}>{m.nickname.slice(0, 2)}</div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-2.5 mb-1">
                       <span className="font-semibold text-sm" style={{ color: isOwn ? '#C9A66B' : undefined }}>{isOwn ? L.you : m.nickname}</span>
                       <span className="font-mono text-[12px] text-primary/60">{formatTime(m.created_at)}</span>
-                      {m.edited_at && <span className="font-mono text-[11px] text-primary/60">({L.edited})</span>}
+                      {m.edited_at && <span className="font-mono text-[12px] text-primary/60">({L.edited})</span>}
                     </div>
                     <p className="text-sm text-primary/75 leading-relaxed break-words"><MsgContent text={m.text} /></p>
                   </div>
                   <button onClick={() => handleReact(m.id, '❤️')} title={L.react}
                     className={`flex items-center gap-1.5 flex-shrink-0 mt-0.5 transition-colors ${reacted ? 'text-accent' : 'text-primary/60 hover:text-accent'}`}>
                     <svg viewBox="0 0 24 24" fill={reacted ? 'currentColor' : 'none'} className="w-4 h-4"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.3 2 4.8 5.3 4.8c2 0 3.3 1.2 4.7 2.9 1.4-1.7 2.7-2.9 4.7-2.9 3.3 0 4.9 3.5 3.3 6.9C19.5 16.4 12 21 12 21Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
-                    {likes > 0 && <span className="font-mono text-[11px] tabular-nums">{likes}</span>}
+                    {likes > 0 && <span className="font-mono text-[12px] tabular-nums">{likes}</span>}
                   </button>
                 </div>
               );
@@ -1811,7 +1811,7 @@ export const RadioPage: React.FC = () => {
               <ul className="space-y-5">
                 {cfgSchedule.map((row, i) => (
                   <li key={i} className="flex gap-4">
-                    <span className="font-mono text-[11px] text-primary/60 tabular-nums pt-0.5 w-12 flex-shrink-0">{row.time || '—'}</span>
+                    <span className="font-mono text-[12px] text-primary/60 tabular-nums pt-0.5 w-12 flex-shrink-0">{row.time || '—'}</span>
                     <div className="min-w-0">
                       <p className="font-serif text-base leading-snug">{row.title}</p>
                       {row.host && <p className="text-xs text-primary/60 mt-0.5 line-clamp-1">{row.host}</p>}

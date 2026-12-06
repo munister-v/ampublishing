@@ -262,7 +262,7 @@ export const AuthorsPage: React.FC = () => {
               <Send size={16} /> {t('static.authors.go_to_form')}
             </a>
             
-            <p className="mt-10 text-[10px] text-gray-500 uppercase tracking-widest opacity-60">
+            <p className="mt-10 text-[12px] text-gray-500 uppercase tracking-widest opacity-60">
               {t('static.authors.format_note')}
             </p>
           </div>
@@ -307,10 +307,10 @@ export const OurAuthorsPage: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,15,30,0.08),rgba(4,15,30,0.76))]" />
                 <div className="absolute inset-x-0 top-0 flex items-center justify-between px-5 md:px-8 py-5">
-                  <span className="border border-white/20 bg-black/20 px-3 py-2 text-[10px] uppercase tracking-[0.18em] text-white/80">
+                  <span className="border border-white/20 bg-black/20 px-3 py-2 text-[12px] uppercase tracking-[0.18em] text-white/80">
                     {item.years}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/70">
+                  <span className="font-mono text-[12px] uppercase tracking-[0.24em] text-white/70">
                     0{index + 1}
                   </span>
                 </div>
@@ -324,7 +324,7 @@ export const OurAuthorsPage: React.FC = () => {
               <div className="bg-[#F7F1E6] p-8 md:p-12 xl:p-16 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-4 mb-8">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent whitespace-nowrap">
+                    <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent whitespace-nowrap">
                       {t('home.authors_kicker')}
                     </p>
                     <div className="h-px flex-1 bg-primary/15" />
@@ -340,7 +340,7 @@ export const OurAuthorsPage: React.FC = () => {
                   </div>
 
                   <div className="mt-10 grid grid-cols-1 md:grid-cols-[12rem_minmax(0,1fr)] gap-6 md:gap-10 items-start">
-                    <div className="text-[10px] uppercase tracking-[0.18em] text-accent font-mono leading-relaxed">
+                    <div className="text-[12px] uppercase tracking-[0.18em] text-accent font-mono leading-relaxed">
                       {item.knownFor}
                     </div>
                     <div className="max-w-[42rem] space-y-5 text-lg md:text-xl leading-relaxed text-primary/75">
@@ -351,7 +351,7 @@ export const OurAuthorsPage: React.FC = () => {
 
                 <div className="mt-10 flex max-w-[42rem] flex-wrap gap-2 md:ml-[calc(12rem+2.5rem)]">
                   {item.tags.map((tag) => (
-                    <span key={tag} className="border border-primary/15 bg-white/60 px-3 py-2 text-[10px] uppercase tracking-[0.18em] text-primary/75">
+                    <span key={tag} className="border border-primary/15 bg-white/60 px-3 py-2 text-[12px] uppercase tracking-[0.18em] text-primary/75">
                       {tag}
                     </span>
                   ))}
@@ -367,10 +367,10 @@ export const OurAuthorsPage: React.FC = () => {
             {catalogAuthors.map((author, index) => (
               <article key={author} className="border-r border-b border-primary p-8 md:p-10 bg-[#F7F1E6]">
                 <div className="flex items-start justify-between gap-4 mb-10">
-                  <span className="border border-primary/15 bg-white/60 px-3 py-2 text-[10px] uppercase tracking-[0.18em] text-primary/75">
+                  <span className="border border-primary/15 bg-white/60 px-3 py-2 text-[12px] uppercase tracking-[0.18em] text-primary/75">
                     {t('home.authors_card_label')}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-primary/35">
+                  <span className="font-mono text-[12px] uppercase tracking-[0.24em] text-primary/35">
                     {String(authorShowcase.length + index + 1).padStart(2, '0')}
                   </span>
                 </div>
@@ -379,7 +379,7 @@ export const OurAuthorsPage: React.FC = () => {
                 </h2>
                 <Link
                   to={`/catalog?author=${encodeURIComponent(author)}`}
-                  className="mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-accent hover:text-primary transition-colors"
+                  className="mt-8 inline-flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.2em] text-accent hover:text-primary transition-colors"
                 >
                   {t('home.discover_author')} <BookOpen size={14} />
                 </Link>
@@ -478,7 +478,7 @@ export const AboutPage: React.FC = () => {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/55 to-primary/10" />
         <div className="container mx-auto px-5 md:px-8 pb-16 md:pb-24 relative z-10">
-          <p className="font-mono text-[10px] md:text-xs uppercase tracking-[0.28em] text-accent mb-7">{copy('eyebrow', 'eyebrow')}</p>
+          <p className="font-mono text-[12px] md:text-xs uppercase tracking-[0.28em] text-accent mb-7">{copy('eyebrow', 'eyebrow')}</p>
           <h1 className="font-serif text-5xl sm:text-6xl md:text-8xl lg:text-[7.5rem] leading-[0.9] tracking-tight max-w-5xl">{t('static.about.title')}</h1>
           <p className="mt-8 md:mt-10 max-w-2xl text-base md:text-xl leading-relaxed text-white/75 font-light">{t('static.about.subtitle')}</p>
         </div>
@@ -489,7 +489,7 @@ export const AboutPage: React.FC = () => {
         <div className="container mx-auto px-5 md:px-8">
           <div className={`grid lg:grid-cols-12 gap-10 lg:gap-16 items-center ${layout.missionImageSide === 'left' ? '' : 'lg:[&>*:first-child]:order-2'}`}>
             <div className="lg:col-span-6">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent mb-5">AM Publishing · 01</p>
+              <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-5">AM Publishing · 01</p>
               <h2 className="font-serif text-4xl md:text-6xl leading-[1.03] text-primary mb-8">{t('static.about.mission')}</h2>
               <p className="text-primary/75 leading-relaxed text-lg md:text-xl font-light mb-6 drop-cap">{t('static.about.p1')}</p>
               <p className="text-primary/65 leading-relaxed text-base md:text-lg font-light">{t('static.about.p2')}</p>
@@ -532,7 +532,7 @@ export const AboutPage: React.FC = () => {
                         <span className="mt-2 block font-mono text-[12px] uppercase tracking-[0.12em] text-primary/65">{d.toLocaleDateString(ABOUT_LOCALE[language] ?? 'en-GB', { month: 'short' }).replace('.', '')}</span>
                       </div>
                       <div>
-                        {upcoming && <span className="mb-3 inline-block bg-accent px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{nums.soon}</span>}
+                        {upcoming && <span className="mb-3 inline-block bg-accent px-2.5 py-1 font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-primary">{nums.soon}</span>}
                         <h3 className="font-serif text-2xl leading-tight text-primary md:text-4xl">{m.title[language] ?? m.title.en}</h3>
                         <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-primary/70">{m.text[language] ?? m.text.en}</p>
                       </div>
@@ -550,7 +550,7 @@ export const AboutPage: React.FC = () => {
         <div className="container mx-auto px-5 md:px-8">
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent mb-5">AM Publishing · 02</p>
+              <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-5">AM Publishing · 02</p>
               <h2 className="font-serif text-4xl md:text-6xl leading-tight text-primary">{copy('principles', 'principles')}</h2>
               <p className="mt-8 font-serif text-2xl md:text-3xl italic text-primary/70 leading-snug">“{copy('quote', 'quote')}”</p>
             </div>
@@ -562,7 +562,7 @@ export const AboutPage: React.FC = () => {
                 ].map(([value, label]) => (
                   <div key={label} className="border-r border-b border-primary/15 p-7 md:p-10 min-h-40">
                     <strong className="block font-serif text-4xl md:text-5xl text-primary font-normal">{value}</strong>
-                    <span className="block mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-primary/45">{label}</span>
+                    <span className="block mt-4 font-mono text-[12px] uppercase tracking-[0.2em] text-primary/45">{label}</span>
                   </div>
                 ))}
               </div>
@@ -571,7 +571,7 @@ export const AboutPage: React.FC = () => {
                   <div key={item} className="flex sm:block gap-4 items-center border-t border-primary/15 pt-5">
                     <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent text-accent"><Check size={15} /></span>
                     <p className="sm:mt-5 font-serif text-xl text-primary">{copy(item, item)}</p>
-                    <span className="hidden sm:block mt-3 font-mono text-[9px] text-primary/35">0{index + 1}</span>
+                    <span className="hidden sm:block mt-3 font-mono text-[12px] text-primary/35">0{index + 1}</span>
                   </div>
                 ))}
               </div>
@@ -585,7 +585,7 @@ export const AboutPage: React.FC = () => {
         <div className="container mx-auto px-5 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent mb-5">AM Publishing · 03</p>
+              <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-5">AM Publishing · 03</p>
               <h2 className="font-serif text-4xl md:text-6xl text-primary">{t('static.about.team')}</h2>
             </div>
             <p className="max-w-sm text-primary/55 font-light leading-relaxed">{copy('quote', 'quote')}</p>
@@ -599,7 +599,7 @@ export const AboutPage: React.FC = () => {
                   <div className="aspect-[4/3] bg-primary flex items-center justify-center text-white/15 font-serif text-8xl" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
                 )}
                 <div className="p-7 md:p-9 mt-auto">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-accent mb-3">AM Publishing</p>
+                  <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-accent mb-3">AM Publishing</p>
                   <h3 className="font-serif text-2xl md:text-3xl text-primary">{t(`static.about.${member.id}`)}</h3>
                 </div>
               </article>
@@ -612,11 +612,11 @@ export const AboutPage: React.FC = () => {
       <section className="bg-primary text-white py-20 md:py-28">
         <div className="container mx-auto px-5 md:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-12">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent mb-6">AM Publishing · Berlin</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-6">AM Publishing · Berlin</p>
             <h2 className="font-serif text-4xl md:text-7xl leading-[1.02]">{copy('cta_title', 'cta_title')}</h2>
             <p className="mt-7 text-white/60 text-lg leading-relaxed max-w-2xl">{copy('cta_text', 'cta_text')}</p>
           </div>
-          <Link to="/services" className="min-h-12 inline-flex items-center justify-center gap-4 border border-white/30 px-7 py-4 font-mono text-[10px] uppercase tracking-[0.2em] hover:bg-white hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors">
+          <Link to="/services" className="min-h-12 inline-flex items-center justify-center gap-4 border border-white/30 px-7 py-4 font-mono text-[12px] uppercase tracking-[0.2em] hover:bg-white hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors">
             {copy('cta_button', 'cta_button')} <ArrowRight size={16} />
           </Link>
         </div>
@@ -680,7 +680,7 @@ const NewsBlocks: React.FC<{ blocks: NewsBlock[] }> = ({ blocks }) => (
     {blocks.map(block => {
       if (block.type === 'heading') return <h2 key={block.id} className="pt-4 text-3xl md:text-4xl leading-tight text-primary">{block.content}</h2>;
       if (block.type === 'quote') return <blockquote key={block.id} className="border-l-2 border-accent py-1 pl-5 text-2xl italic leading-relaxed text-primary">{block.content}</blockquote>;
-      if (block.type === 'image') return block.content ? <figure key={block.id}><img src={block.content} alt={block.caption || ''} className="w-full border border-primary/10" />{block.caption ? <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-500">{block.caption}</figcaption> : null}</figure> : null;
+      if (block.type === 'image') return block.content ? <figure key={block.id}><img src={block.content} alt={block.caption || ''} className="w-full border border-primary/10" />{block.caption ? <figcaption className="mt-2 font-mono text-[12px] uppercase tracking-widest text-gray-500">{block.caption}</figcaption> : null}</figure> : null;
       return <Prose key={block.id} text={block.content} />;
     })}
   </div>
@@ -728,7 +728,7 @@ export const NewsPage: React.FC = () => {
         {item.imageUrl ? (
           <figure className="mb-10">
             <img src={item.imageUrl} alt={item.imageAlt || item.title} className="aspect-[16/9] w-full border border-primary/10 object-cover" />
-            {item.imageAlt ? <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-500">{item.imageAlt}</figcaption> : null}
+            {item.imageAlt ? <figcaption className="mt-2 font-mono text-[12px] uppercase tracking-widest text-gray-500">{item.imageAlt}</figcaption> : null}
           </figure>
         ) : null}
         {item.blocks?.length ? <NewsBlocks blocks={item.blocks} /> : <Prose text={body} className="font-serif text-lg md:text-xl leading-[1.65] text-primary/90" />}

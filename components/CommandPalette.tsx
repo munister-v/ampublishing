@@ -108,7 +108,7 @@ export const CommandPalette: React.FC<{
             aria-controls="command-results"
             aria-activedescendant={results[active] ? `cmd-${results[active].id}` : undefined}
           />
-          <kbd className="border border-gray-200 px-1.5 py-0.5 font-mono text-[10px] text-gray-400">esc</kbd>
+          <kbd className="border border-gray-200 px-1.5 py-0.5 font-mono text-[12px] text-gray-400">esc</kbd>
         </div>
         <div ref={listRef} id="command-results" role="listbox" className="max-h-[52vh] overflow-y-auto py-2">
           {results.length === 0 ? <p className="px-5 py-8 text-center text-sm text-gray-400">Ничего не найдено</p> : null}
@@ -117,7 +117,7 @@ export const CommandPalette: React.FC<{
             lastGroup = command.group;
             return (
               <React.Fragment key={command.id}>
-                {header ? <p className="px-5 pb-1 pt-3 font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-gray-400">{header}</p> : null}
+                {header ? <p className="px-5 pb-1 pt-3 font-mono text-[12px] font-bold uppercase tracking-[0.22em] text-gray-400">{header}</p> : null}
                 <button
                   id={`cmd-${command.id}`}
                   data-index={index}
@@ -132,14 +132,14 @@ export const CommandPalette: React.FC<{
                     <span className="block truncate text-sm font-medium">{command.label}</span>
                     {command.hint ? <span className="block truncate text-xs text-gray-400">{command.hint}</span> : null}
                   </span>
-                  {command.shortcut ? <kbd className="border border-gray-200 px-1.5 py-0.5 font-mono text-[10px] text-gray-400">{command.shortcut}</kbd> : null}
+                  {command.shortcut ? <kbd className="border border-gray-200 px-1.5 py-0.5 font-mono text-[12px] text-gray-400">{command.shortcut}</kbd> : null}
                   {index === active ? <CornerDownLeft size={14} className="text-gray-400" /> : null}
                 </button>
               </React.Fragment>
             );
           })}
         </div>
-        <div className="flex items-center gap-4 border-t border-primary/10 bg-[#FAFAF7] px-5 py-2 font-mono text-[10px] text-gray-400">
+        <div className="flex items-center gap-4 border-t border-primary/10 bg-[#FAFAF7] px-5 py-2 font-mono text-[12px] text-gray-400">
           <span>↑↓ выбрать</span><span>↵ открыть</span><span className="ml-auto">⌘K / Ctrl+K</span>
         </div>
       </div>

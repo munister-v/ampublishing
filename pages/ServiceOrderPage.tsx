@@ -108,7 +108,7 @@ export const ServiceOrderPage: React.FC = () => {
             </a>
           ) : null}
 
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-6">
+          <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-gray-400 mb-6">
             {result.lead.id}
           </p>
 
@@ -128,7 +128,7 @@ export const ServiceOrderPage: React.FC = () => {
          <div className="container mx-auto relative z-10 max-w-4xl">
             <h1 className="text-5xl md:text-7xl font-serif mb-6 leading-[0.9]">{t('services.title')}</h1>
             <p className="text-xl font-light text-gray-300 max-w-2xl">{t('services.subtitle')}</p>
-            <Link to="/services" className="inline-block mt-8 font-mono text-[10px] uppercase tracking-[0.22em] text-accent hover:text-white transition-colors underline underline-offset-4">
+            <Link to="/services" className="inline-block mt-8 font-mono text-[12px] uppercase tracking-[0.22em] text-accent hover:text-white transition-colors underline underline-offset-4">
               ← {services?.title || t('nav.services')}
             </Link>
          </div>
@@ -145,7 +145,7 @@ export const ServiceOrderPage: React.FC = () => {
                <ul className="space-y-6 font-mono text-sm">
                   {[1, 2, 3].map(step => (
                      <li key={step} className="flex items-start gap-4">
-                        <span className="w-6 h-6 bg-primary text-white flex items-center justify-center text-[10px] shrink-0">0{step}</span>
+                        <span className="w-6 h-6 bg-primary text-white flex items-center justify-center text-[12px] shrink-0">0{step}</span>
                         <p>{t(`services.protocol_steps.${step}`)}</p>
                      </li>
                   ))}
@@ -153,7 +153,7 @@ export const ServiceOrderPage: React.FC = () => {
 
                {services?.orderChecklist?.filter(Boolean).length ? (
                  <div className="mt-12 border-t border-primary/20 pt-8">
-                   <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary/60 mb-4">
+                   <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-primary/60 mb-4">
                      {services.orderTitle}
                    </p>
                    <ul className="space-y-2 text-sm">
@@ -176,7 +176,7 @@ export const ServiceOrderPage: React.FC = () => {
 
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="group">
-                     <label className="block text-[10px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.name')}</label>
+                     <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.name')}</label>
                      <input
                        required
                        type="text"
@@ -186,7 +186,7 @@ export const ServiceOrderPage: React.FC = () => {
                      />
                   </div>
                   <div className="group">
-                     <label className="block text-[10px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.email')}</label>
+                     <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.email')}</label>
                      <input
                        required
                        type="email"
@@ -198,7 +198,7 @@ export const ServiceOrderPage: React.FC = () => {
                </div>
 
                <div className="group">
-                  <label className="block text-[10px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.phone')}</label>
+                  <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.phone')}</label>
                   <input
                     type="tel"
                     value={form.phone}
@@ -208,7 +208,7 @@ export const ServiceOrderPage: React.FC = () => {
                </div>
 
                <div className="group">
-                  <label className="block text-[10px] uppercase tracking-widest text-gray-400 mb-4 group-focus-within:text-accent transition-colors">{t('services.form.type')}</label>
+                  <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-4 group-focus-within:text-accent transition-colors">{t('services.form.type')}</label>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                      {serviceOptions.map(option => (
                         <label key={option.id} className="flex items-center gap-3 cursor-pointer group/radio">
@@ -232,7 +232,7 @@ export const ServiceOrderPage: React.FC = () => {
                </div>
 
                <div className="group">
-                   <label className="block text-[10px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.description')}</label>
+                   <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.description')}</label>
                    <textarea
                      rows={5}
                      required
@@ -281,7 +281,7 @@ export const ServiceOrderPage: React.FC = () => {
                   {!sending ? <Send size={16} className="group-hover:translate-x-1 transition-transform" /> : null}
                </button>
 
-               <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-gray-400 text-center">
+               <p className="text-[12px] font-mono uppercase tracking-[0.18em] text-gray-400 text-center">
                  {services?.contactEmail
                    ? <>{t('services.form.or_email')} <a href={`mailto:${services.contactEmail}`} className="underline hover:text-primary">{services.contactEmail}</a></>
                    : null}

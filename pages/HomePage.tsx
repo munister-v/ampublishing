@@ -210,7 +210,7 @@ export const HomePage: React.FC = () => {
 
       {/* 3. АВТОРЫ */}
       {showcase.length > 0 && <section className="bg-white border-b border-primary" aria-labelledby="home-authors-title">
-         <div className="flex items-end justify-between gap-6 border-b border-primary px-5 pb-6 pt-12 md:px-12 md:pt-16">
+         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-primary px-5 pb-6 pt-12 md:px-12 md:pt-16">
             <Reveal>
                <p className="mb-3 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">{t('home.authors_kicker')}</p>
                <h2 id="home-authors-title" className="font-serif text-5xl leading-none md:text-7xl">{t('home.authors_title')}</h2>
@@ -353,7 +353,7 @@ export const HomePage: React.FC = () => {
 
       {/* 7. НОВОСТИ */}
       {news.length > 0 && <section className="bg-white" aria-labelledby="home-news-title">
-         <div className="flex items-end justify-between gap-6 border-b border-primary px-5 pb-6 pt-12 md:px-12 md:pt-16">
+         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-primary px-5 pb-6 pt-12 md:px-12 md:pt-16">
             <div>
                <p className="mb-3 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">AM Publishing</p>
                <h2 id="home-news-title" className="font-serif text-5xl leading-none md:text-7xl">{t('nav.media')}</h2>

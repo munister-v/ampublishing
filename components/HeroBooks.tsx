@@ -104,11 +104,11 @@ export const HeroBooks: React.FC<Props> = ({ books, label }) => {
 
       <div className={`absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-4 px-8 pb-7 pr-16 text-white transition-opacity duration-500 ${fading ? 'opacity-0' : 'opacity-100'}`}>
         <div className="min-w-0">
-          <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#c9a25a]">
+          <p className="mb-1 font-mono text-[12px] uppercase tracking-[0.22em] text-[#c9a25a]">
             {main.isPreorder ? 'Pre-order · Предзаказ' : 'New · Новинка'}
           </p>
           <p className="truncate font-serif text-2xl leading-tight">{main.title}</p>
-          <p className="truncate font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{main.author}</p>
+          <p className="truncate font-mono text-[12px] uppercase tracking-[0.14em] text-white/60">{main.author}</p>
         </div>
       </div>
     </div>
