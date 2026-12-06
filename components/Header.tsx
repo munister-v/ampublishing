@@ -22,7 +22,7 @@ const LANGUAGE_NAMES = { ru: 'Русский', en: 'English', de: 'Deutsch' } as
 // One button with the current language and a small menu. Three stacked
 // buttons used to overflow the header on touch tablets, where every button
 // gets a 44px minimum height.
-const LanguageMenu: React.FC<{ language: 'ru' | 'en' | 'de'; onSelect: (lang: 'ru' | 'en' | 'de') => void }> = ({ language, onSelect }) => {
+const LanguageMenu: React.FC<{ language: 'ru' | 'en' | 'de'; onSelect: (lang: 'ru' | 'en' | 'de') => void; label: string }> = ({ language, onSelect, label }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -45,7 +45,7 @@ const LanguageMenu: React.FC<{ language: 'ru' | 'en' | 'de'; onSelect: (lang: 'r
         onClick={() => setOpen(value => !value)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`Language: ${LANGUAGE_NAMES[language]}`}
+        aria-label={`${label}: ${LANGUAGE_NAMES[language]}`}
         className={`flex w-full items-center justify-center gap-1 font-mono text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-300 ${open ? 'bg-primary text-white' : 'hover:bg-primary/[0.05]'}`}
       >
         {language}
@@ -164,7 +164,7 @@ export const Header: React.FC = () => {
               </div>
             </button>
 
-            <LanguageMenu language={language} onSelect={setLanguage} />
+            <LanguageMenu language={language} onSelect={setLanguage} label={t('nav.language')} />
 
             <a
               href={SHOPIFY_STORE_URL}

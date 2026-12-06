@@ -37,6 +37,8 @@ const ProductSkeleton = () => (
 
 export const CatalogPage: React.FC = () => {
   const { t, books, genres, authors, region } = useApp();
+  // Пока в каталоге мало книг, панель фильтров только занимает место.
+  const showFilters = books.length > 6;
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
@@ -245,7 +247,7 @@ export const CatalogPage: React.FC = () => {
       <div className="flex flex-col md:flex-row border-b border-primary md:min-h-[calc(100vh-80px)] relative">
         
         {/* 2. SIDEBAR FILTERS (Sticky) */}
-        <aside className="hidden md:block w-[300px] xl:w-[360px] border-r border-primary bg-[#F4F4F0] flex-shrink-0 relative z-10">
+        {showFilters && <aside className="hidden md:block w-[300px] xl:w-[360px] border-r border-primary bg-[#F4F4F0] flex-shrink-0 relative z-10">
            <div className="sticky top-[76px] h-[calc(100vh-76px)] overflow-y-auto custom-scrollbar p-8">
               
               {/* Removed Active Filters Block as requested */}
@@ -323,15 +325,15 @@ export const CatalogPage: React.FC = () => {
               </FilterAccordion>
 
            </div>
-        </aside>
+        </aside>}
 
         {/* Mobile Filter Button */}
-        <div className="md:hidden border-b border-primary p-4 sticky top-[58px] bg-white z-30 flex justify-between items-center shadow-md">
+        {showFilters && <div className="md:hidden border-b border-primary p-4 sticky top-[58px] bg-white z-30 flex justify-between items-center shadow-md">
             <span className="font-mono text-xs font-bold">{t('catalog.results_count', { count: filteredBooks.length })}</span>
             <button onClick={() => setMobileFiltersOpen(true)} className="flex items-center gap-2 text-xs uppercase font-bold border border-primary px-4 py-3 bg-primary text-white">
                 {t('catalog.filters.title')} <Filter size={14}/>
             </button>
-        </div>
+        </div>}
 
         {/* 3. PRODUCT GRID / LIST */}
         <div className="flex-1 bg-white">

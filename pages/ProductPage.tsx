@@ -1,6 +1,6 @@
 
 import React, { useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link, Navigate, useNavigate } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
@@ -17,6 +17,7 @@ import { getPrimaryBookVariant } from '../utils/bookVariants';
 
 export const ProductPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const { region, t, addRecentlyViewed, books, language, checkAgeGate } = useApp();
   const book = findBookByRouteId(books, id);
   const relatedBooks = book ? books.filter(b => b.genre[0] === book.genre[0] && b.id !== book.id).slice(0, 4) : [];
@@ -82,8 +83,16 @@ export const ProductPage: React.FC = () => {
       )}
       {/* HEADER NAV */}
       <div className="border-b border-primary px-4 py-2 flex justify-between items-center bg-white sticky top-[58px] md:top-[76px] z-20">
-         <Link to="/catalog" className="flex items-center gap-2 text-[12px] uppercase font-bold hover:text-accent">
-            <ArrowLeft size={12} /> {t('product.back_to_catalog')}
+         {/* Пришли с другой страницы сайта (главная, новости) — «Назад» возвращает туда же;
+             по прямой ссылке остаётся ход в каталог. */}
+         <Link
+            to="/catalog"
+            onClick={(e) => {
+               if ((window.history.state?.idx ?? 0) > 0) { e.preventDefault(); navigate(-1); }
+            }}
+            className="flex min-h-[44px] items-center gap-2 text-[12px] uppercase font-bold hover:text-accent"
+         >
+            <ArrowLeft size={12} /> {(window.history.state?.idx ?? 0) > 0 ? t('product.back_previous') : t('product.back_to_catalog')}
          </Link>
          <span className="font-mono text-[12px]">{mainVariant?.isbn || ''}</span>
       </div>
@@ -138,12 +147,14 @@ export const ProductPage: React.FC = () => {
                {/* Keep the only checkout action in the first information screen. */}
                <div id="buy-box" className="border border-primary bg-[#F4F4F0] p-5 md:p-6 mb-10">
                   <div className="flex flex-col gap-4">
-                     <div className="flex justify-between items-baseline gap-4">
+                     {(hasLocalPrice || !shopifyLink) && <div className="flex justify-between items-baseline gap-4">
                         <span className="shrink-0 font-mono text-[12px] uppercase tracking-[0.18em] text-primary/55">{t('product.purchase')}</span>
-                        <span className={`${hasLocalPrice ? 'text-4xl font-serif' : 'text-[12px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] leading-snug'} text-right text-primary`}>
-                          {hasLocalPrice ? `${book.price.toFixed(2)} ${region.currency}` : t('product.price_in_shop')}
-                        </span>
-                     </div>
+                        {hasLocalPrice || !shopifyLink ? (
+                          <span className={`${hasLocalPrice ? 'text-4xl font-serif' : 'text-[12px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] leading-snug'} text-right text-primary`}>
+                            {hasLocalPrice ? `${book.price.toFixed(2)} ${region.currency}` : t('product.price_in_shop')}
+                          </span>
+                        ) : null}
+                     </div>}
 
                      {shopifyLink ? (
                        <>

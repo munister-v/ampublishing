@@ -41,7 +41,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
   const priceLabel = hasLocalPrice
     ? `${book.price.toFixed(2)} ${region.currency}`
     : canBuyInShop
-      ? t('product.price_in_shop')
+      ? ''
       : t('product.price_on_request');
 
   if (viewMode === 'list') {
@@ -72,9 +72,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
                   <h3 className="text-2xl font-serif text-primary group-hover:text-accent transition-colors">{book.title}</h3>
                   <p className="font-mono text-xs text-gray-500 uppercase tracking-wider">{book.author}</p>
                 </div>
-                <span className={`shrink-0 ${hasLocalPrice ? 'font-serif text-xl' : 'font-mono text-[12px] uppercase tracking-wider text-primary/60'}`}>
+                {priceLabel ? <span className={`shrink-0 ${hasLocalPrice ? 'font-serif text-xl' : 'font-mono text-[12px] uppercase tracking-wider text-primary/60'}`}>
                   {priceLabel}
-                </span>
+                </span> : null}
               </div>
               <p className="text-sm text-gray-600 line-clamp-2 max-w-2xl font-light leading-relaxed mt-2">
                 {book.description}
@@ -175,9 +175,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
                   {book.oldPrice.toFixed(2)} {region.currency}
                 </span>
               ) : null}
-              <span className={`block leading-none ${hasLocalPrice ? 'font-serif text-xl font-medium' : 'font-mono text-[12px] uppercase tracking-wider text-primary/60'}`}>
+              {priceLabel ? <span className={`block leading-none ${hasLocalPrice ? 'font-serif text-xl font-medium' : 'font-mono text-[12px] uppercase tracking-wider text-primary/60'}`}>
                 {priceLabel}
-              </span>
+              </span> : null}
             </div>
 
             {isLowStock ? (
