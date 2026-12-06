@@ -26,7 +26,17 @@ export const ProductPage: React.FC = () => {
     if (book) addRecentlyViewed(book);
   }, [book, id]);
 
-  if (!book) return <div className="pt-32 text-center font-mono uppercase">{t('product.not_found')}</div>;
+  if (!book) {
+    return (
+      <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px] min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+        <p className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-6">404</p>
+        <h1 className="font-serif text-3xl md:text-4xl text-primary mb-8">{t('product.not_found')}</h1>
+        <Link to="/catalog" className="inline-flex min-h-[48px] items-center gap-2 border border-primary px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-primary hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <ArrowLeft size={16} aria-hidden="true" /> {t('product.back_to_catalog')}
+        </Link>
+      </div>
+    );
+  }
   if (isAliasRoute(book, id)) return <Navigate to={getBookPath(book)} replace />;
 
   // The editorial site links to the real Shopify product page. Shopify owns

@@ -535,6 +535,9 @@ export const translations: Record<Language, TranslationTree> = {
           archive_label: "Архив · Каталог",
           items_count: "{count} {count:позиция|позиции|позиций}",
           results_count: "{count} {count:результат|результата|результатов}",
+          no_results_for: "Ничего не найдено по «{query}»",
+          show_all: "Показать все книги",
+          load_more: "Показать ещё",
           formats: {
             hardcover: "Твёрдая обложка",
             paperback: "Мягкая обложка",
@@ -887,6 +890,9 @@ export const translations: Record<Language, TranslationTree> = {
       archive_label: "Archive · Catalog",
       items_count: "{count} {count:item|items}",
       results_count: "{count} {count:result|results}",
+      no_results_for: "Nothing found for “{query}”",
+      show_all: "Show all books",
+      load_more: "Show more",
       formats: {
         hardcover: "Hardcover",
         paperback: "Paperback",
@@ -1455,6 +1461,9 @@ export const translations: Record<Language, TranslationTree> = {
       archive_label: "Archiv · Katalog",
       items_count: "{count} Titel",
       results_count: "{count} {count:Ergebnis|Ergebnisse}",
+      no_results_for: "Nichts gefunden für „{query}“",
+      show_all: "Alle Bücher zeigen",
+      load_more: "Mehr zeigen",
       formats: {
         hardcover: "Hardcover",
         paperback: "Taschenbuch",

@@ -357,19 +357,21 @@ export const CatalogPage: React.FC = () => {
                              className="flex items-center gap-3 border border-primary px-8 py-4 uppercase font-bold text-xs tracking-[0.2em] hover:bg-primary hover:text-white transition-all group"
                            >
                               <RefreshCw size={14} className="group-hover:rotate-180 transition-transform duration-500" />
-                              Load More ({filteredBooks.length - visibleBooks.length})
+                              {t('catalog.load_more')} ({filteredBooks.length - visibleBooks.length})
                            </button>
                        </div>
                    )}
                </>
            ) : (
-               <div className="h-full flex flex-col items-center justify-center p-20 text-center font-mono uppercase text-gray-400">
-                  <div className="w-20 h-20 border border-gray-200 flex items-center justify-center rounded-full mb-6">
-                      <X size={32} className="opacity-50" />
+               <div className="h-full flex flex-col items-center justify-center px-6 py-16 md:p-20 text-center">
+                  <div className="w-16 h-16 border border-primary/20 flex items-center justify-center rounded-full mb-6">
+                      <X size={28} className="text-primary/40" aria-hidden="true" />
                   </div>
-                  <p className="mb-4">{t('catalog.filters.no_results')}</p>
-                  <button onClick={clearAllFilters} className="text-xs underline hover:text-primary text-primary">
-                      {t('catalog.filters.try_adjusting')}
+                  <p className="mb-6 max-w-sm font-serif text-2xl leading-snug text-primary">
+                    {searchQuery ? t('catalog.no_results_for', { query: searchQuery }) : t('catalog.filters.no_results')}
+                  </p>
+                  <button onClick={clearAllFilters} className="min-h-[48px] border border-primary bg-primary px-8 font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-accent hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                      {t('catalog.show_all')}
                   </button>
                </div>
            )}

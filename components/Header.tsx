@@ -75,7 +75,20 @@ const LanguageMenu: React.FC<{ language: 'ru' | 'en' | 'de'; onSelect: (lang: 'r
 };
 
 export const Header: React.FC = () => {
-  const { language, setLanguage, t, searchHistory, addSearchHistory, clearSearchHistory, siteSettings } = useApp();
+  const { language, setLanguage, t, searchHistory, addSearchHistory, clearSearchHistory, siteSettings, books } = useApp();
+
+  // Подборки в поиске строятся из настоящих жанров каталога: раньше ссылки вели
+  // в «Философию» и «Искусство», которых среди книг нет, и открывалась пустая страница.
+  const searchCollections = React.useMemo(() => {
+    const counts = new Map<string, number>();
+    books.forEach(b => b.genre.forEach(g => counts.set(g, (counts.get(g) ?? 0) + 1)));
+    const genres = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 3)
+      .map(([g]) => ({ to: `/catalog?genre=${encodeURIComponent(g)}`, label: g.charAt(0).toUpperCase() + g.slice(1) }));
+    const hasNew = books.some(b => b.badges.includes('new'));
+    return hasNew ? [...genres, { to: '/catalog?badges=new', label: t('nav.quick_links.new') as string }] : genres;
+  }, [books, t]);
   const headerNav = (siteSettings?.headerNav || []).filter(item => item.enabled !== false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -94,6 +107,18 @@ export const Header: React.FC = () => {
     setDocumentScrollLock(shouldLock);
     return () => setDocumentScrollLock(false);
   }, [mobileMenuOpen, searchOpen]);
+
+  // Esc закрывает открытый поиск или меню.
+  useEffect(() => {
+    if (!searchOpen && !mobileMenuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setSearchOpen(false);
+      setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [searchOpen, mobileMenuOpen]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -240,21 +265,13 @@ export const Header: React.FC = () => {
             <div className="md:col-span-4 p-8 md:p-12 bg-white/5">
                <h3 className="font-bold text-xs uppercase tracking-widest mb-8 text-accent">{t('nav.trending')}</h3>
                <ul className="space-y-4">
-                  <li>
-                    <Link to="/catalog?genre=Философия" onClick={() => setSearchOpen(false)} className="text-2xl font-serif hover:text-accent transition-all flex justify-between group">
-                       <span>{t('nav.quick_links.philosophy')}</span> <span className="text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">01</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/catalog?genre=Искусство" onClick={() => setSearchOpen(false)} className="text-2xl font-serif hover:text-accent transition-all flex justify-between group">
-                       <span>{t('nav.quick_links.art')}</span> <span className="text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">02</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/catalog?badges=new" onClick={() => setSearchOpen(false)} className="text-2xl font-serif hover:text-accent transition-all flex justify-between group">
-                       <span>{t('nav.quick_links.new')}</span> <span className="text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">03</span>
-                    </Link>
-                  </li>
+                  {searchCollections.map((c, i) => (
+                    <li key={c.to}>
+                      <Link to={c.to} onClick={() => setSearchOpen(false)} className="text-2xl font-serif hover:text-accent transition-all flex justify-between group">
+                         <span>{c.label}</span> <span className="text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity">{String(i + 1).padStart(2, '0')}</span>
+                      </Link>
+                    </li>
+                  ))}
                </ul>
             </div>
 
