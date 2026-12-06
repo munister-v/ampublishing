@@ -12,7 +12,7 @@ import { useApp } from '../AppContext';
 import { formatNewsDate } from '../utils/newsDate';
 import { getAuthorShowcaseContent } from '../services/authorShowcase';
 import { HeroBooks } from '../components/HeroBooks';
-import { Snow, Garland } from '../components/Festive';
+import { Snow, Garland, Baubles, FestiveStrip } from '../components/Festive';
 import { rotate, useBookRotation } from '../utils/useBookRotation';
 
 const APP_STORE_URL = 'https://apps.apple.com/us/app/am-publishing/id6820372256?itscg=30200&itsct=apps_box_link&mttnsubad=6820372256';
@@ -155,9 +155,12 @@ export const HomePage: React.FC = () => {
               )}
               {/* Новогодний снег: только в сезон, только на тёмной панели */}
               <Snow />
+              <Baubles />
            </div>
         </div>
       </section>
+
+      <FestiveStrip />
 
       {/* Премьера: золотая полоса под первым экраном, ведёт на страницу книги */}
       {premiere && (

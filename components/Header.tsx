@@ -6,6 +6,7 @@ import { useApp } from '../AppContext';
 import { setDocumentScrollLock } from '../utils/scrollLock';
 import { SHOPIFY_STORE_URL } from '../utils/purchaseLinks';
 import { analytics } from '../services/analytics';
+import { HeaderLights } from './Festive';
 
 export const BrandLogo: React.FC<{ className?: string; white?: boolean }> = ({ className = "w-10 h-10", white }) => (
   <img
@@ -187,6 +188,7 @@ export const Header: React.FC = () => {
             </button>
           </div>
         </div>
+        <HeaderLights />
       </header>
 
       {/* Advanced Search Overlay */}

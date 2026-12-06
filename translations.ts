@@ -9,6 +9,8 @@ export const translations: Record<Language, TranslationTree> = {
   ru: {
     festive: {
       greeting: "С Новым годом, 2027",
+      strip_title: "С Рождеством и Новым годом",
+      strip_cta: "Книги в подарок",
     },
     tracking: {
       title: "Отследить посылку",
@@ -568,6 +570,8 @@ export const translations: Record<Language, TranslationTree> = {
   en: {
     festive: {
       greeting: "Happy New Year, 2027",
+      strip_title: "Merry Christmas and a Happy New Year",
+      strip_cta: "Books as gifts",
     },
     tracking: {
       title: "Track your parcel",
@@ -1132,6 +1136,8 @@ export const translations: Record<Language, TranslationTree> = {
   de: {
     festive: {
       greeting: "Frohes neues Jahr 2027",
+      strip_title: "Frohe Weihnachten und ein gutes neues Jahr",
+      strip_cta: "Bücher zum Verschenken",
     },
     tracking: {
       title: "Sendung verfolgen",

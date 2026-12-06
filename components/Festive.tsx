@@ -1,4 +1,6 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { useApp } from '../AppContext';
 
 /**
@@ -36,7 +38,7 @@ interface Flake {
  * покачиванием, часть золотых. Не ловит клики, стоит на паузе вне экрана и вкладке в фоне,
  * при `prefers-reduced-motion` не рисуется совсем. Кладётся в `relative`-контейнер.
  */
-export const Snow: React.FC<{ className?: string; density?: number }> = ({ className, density = 1 }) => {
+export const Snow: React.FC<{ className?: string; density?: number; max?: number; crystals?: boolean }> = ({ className, density = 1, max = 44, crystals = false }) => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -77,7 +79,7 @@ export const Snow: React.FC<{ className?: string; density?: number }> = ({ class
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(12, Math.min(44, Math.round(((w * h) / 11000) * density)));
+      const count = Math.max(12, Math.min(max, Math.round(((w * h) / 11000) * density)));
       flakes = Array.from({ length: count }, () => spawn(false));
     };
 
@@ -96,10 +98,37 @@ export const Snow: React.FC<{ className?: string; density?: number }> = ({ class
         f.phase += dt * 0.7;
         const x = f.x + Math.sin(f.phase) * f.sway;
         if (f.y > h + 6) flakes[i] = spawn(true);
+        if (crystals && f.r > 1.9) {
+          // Крупные «ближние» — шестилучевые снежинки; видны и на светлом фоне.
+          const R = f.r * 2.6;
+          ctx.save();
+          ctx.translate(x, f.y);
+          ctx.rotate(f.phase * 0.4);
+          ctx.strokeStyle = f.rgb === GOLD ? `rgba(${GOLD}, 0.95)` : `rgba(150, 178, 212, ${Math.min(1, f.alpha + 0.2)})`;
+          ctx.lineWidth = 1;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          for (let k = 0; k < 3; k++) {
+            const a = (k * Math.PI) / 3;
+            const dx = Math.cos(a) * R;
+            const dy = Math.sin(a) * R;
+            ctx.moveTo(-dx, -dy);
+            ctx.lineTo(dx, dy);
+          }
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
         ctx.beginPath();
         ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${f.rgb}, ${f.alpha})`;
         ctx.fill();
+        if (crystals) {
+          // Тонкая голубая кайма: белая точка на светлой странице иначе не видна.
+          ctx.strokeStyle = `rgba(140, 170, 210, ${f.alpha * 0.8})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
       }
     };
 
@@ -115,7 +144,7 @@ export const Snow: React.FC<{ className?: string; density?: number }> = ({ class
       ro.disconnect();
       io.disconnect();
     };
-  }, []);
+  }, [density, max, crystals]);
 
   if (!isFestive()) return null;
   return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none absolute inset-0 h-full w-full ${className ?? ''}`} />;
@@ -143,5 +172,93 @@ export const FestiveGreeting: React.FC<{ className?: string }> = ({ className })
       {t('festive.greeting') as string}
       <span aria-hidden="true" className="ml-2 text-[12px] not-italic">✦</span>
     </span>
+  );
+};
+
+/** Снег поверх всего сайта: лёгкая завеса за шапкой, не ловит клики. */
+export const SnowFall: React.FC = () => {
+  if (!isFestive()) return null;
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[35]">
+      <Snow density={1.1} max={70} crystals />
+    </div>
+  );
+};
+
+/** Цветная гирлянда под шапкой (кладётся внутрь fixed-шапки). */
+export const HeaderLights: React.FC = () => {
+  if (!isFestive()) return null;
+  return (
+    <div aria-hidden="true" className="lights">
+      <i className="lights-wire" />
+      <i className="lights-a" />
+      <i className="lights-b" />
+    </div>
+  );
+};
+
+const Ball: React.FC<{ r: number; c1: string; c2: string; band?: boolean }> = ({ r, c1, c2, band }) => (
+  <svg width={r * 2 + 6} height={r * 2 + 14} viewBox={`0 0 ${r * 2 + 6} ${r * 2 + 14}`} className="block">
+    <rect x={r + 3 - 2.5} y="0" width="5" height="5" rx="1" fill="#C9A66B" />
+    <path d={`M${r + 3} 5 v3`} stroke="#C9A66B" strokeWidth="1" />
+    <circle cx={r + 3} cy={r + 11} r={r} fill={c1} />
+    <circle cx={r + 3} cy={r + 11} r={r} fill={c2} fillOpacity=".35" />
+    {band ? <path d={`M${3 + 1} ${r + 11} Q${r + 3} ${r + 15} ${r * 2 + 2} ${r + 11}`} stroke="#F3E3BE" strokeWidth="1.2" fill="none" strokeOpacity=".8" /> : null}
+    <ellipse cx={r + 3 - r * 0.38} cy={r + 11 - r * 0.42} rx={r * 0.22} ry={r * 0.36} fill="#fff" fillOpacity=".55" transform={`rotate(-30 ${r + 3 - r * 0.38} ${r + 11 - r * 0.42})`} />
+  </svg>
+);
+
+/** Три шара на нитях у верхней кромки тёмной панели (кладётся в `relative`-контейнер). */
+export const Baubles: React.FC = () => {
+  if (!isFestive()) return null;
+  const strings: { left: string; len: number; delay: string; node: React.ReactNode }[] = [
+    { left: '14%', len: 54, delay: '0s', node: <Ball r={17} c1="#B3263A" c2="#E5495B" band /> },
+    { left: '47%', len: 96, delay: '-1.8s', node: <Ball r={14} c1="#C9A66B" c2="#F3E3BE" /> },
+    { left: '78%', len: 38, delay: '-3.2s', node: <Ball r={19} c1="#F3E3BE" c2="#C9A66B" band /> },
+  ];
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-48 overflow-hidden">
+      {strings.map((b, i) => (
+        <div key={i} className="bauble" style={{ left: b.left, animationDelay: b.delay }}>
+          <i className="mx-auto block w-px bg-accent/60" style={{ height: b.len }} />
+          {b.node}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+/** Бордовая полоса под первым экраном: поздравление и ход в каталог за подарком. */
+export const FestiveStrip: React.FC = () => {
+  const { t } = useApp();
+  if (!isFestive()) return null;
+  return (
+    <Link
+      to="/catalog"
+      className="group relative flex items-center justify-between gap-4 overflow-hidden border-b border-primary bg-[#5E1220] px-5 py-4 text-[#F3E3BE] transition-colors duration-300 hover:bg-[#6E1526] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent md:px-12 md:py-5"
+    >
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.16] [background-image:radial-gradient(circle_at_20px_20px,#F3E3BE_1px,transparent_1.5px)] [background-size:44px_44px]" />
+      <span className="relative flex min-w-0 items-center gap-3 md:gap-4">
+        <span aria-hidden="true" className="shrink-0 text-lg text-accent">❄</span>
+        <span className="min-w-0">
+          <span className="block font-serif text-[1.35rem] leading-tight md:text-[1.7rem]">{t('festive.strip_title') as string}</span>
+          <span className="mt-0.5 block font-mono text-[12px] uppercase tracking-[0.16em] text-[#F3E3BE]/75">{t('festive.strip_cta') as string}</span>
+        </span>
+      </span>
+      <ArrowRight size={20} className="relative shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+    </Link>
+  );
+};
+
+/** Сугроб на верхней кромке тёмного подвала: край в мягкую волну, как нанесённый снег. */
+export const SnowDrift: React.FC = () => {
+  if (!isFestive()) return null;
+  return (
+    <svg aria-hidden="true" viewBox="0 0 400 20" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-4 w-full md:h-5">
+      <path d="M0 0H400V7C385 15 372 15 357 8C342 1 330 4 316 11C300 19 288 17 272 9C258 2 246 5 232 12C216 19 204 16 190 9C176 2 164 5 150 12C134 19 122 16 108 9C94 2 82 5 68 12C52 19 40 16 26 9C16 4 8 5 0 9Z" fill="#F4F4F0" />
+      <circle cx="60" cy="14" r="1.1" fill="#F3E3BE" fillOpacity=".8" />
+      <circle cx="210" cy="17" r="1" fill="#F3E3BE" fillOpacity=".8" />
+      <circle cx="330" cy="15" r="1.1" fill="#F3E3BE" fillOpacity=".8" />
+    </svg>
   );
 };

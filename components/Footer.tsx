@@ -5,7 +5,7 @@ import { useApp } from '../AppContext';
 import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { PhoneFrame } from './PhoneFrame';
 import { AndroidBadge } from './AndroidBadge';
-import { FestiveGreeting } from './Festive';
+import { FestiveGreeting, SnowDrift } from './Festive';
 
 /* Официальный бейдж Apple (public/app/app-store-badge-white.svg), без изменений.
    Параметры itscg/itsct – метка перехода с сайта в App Store Connect. */
@@ -15,7 +15,8 @@ export const Footer: React.FC = () => {
   const { t } = useApp();
 
   return (
-    <footer className="overflow-hidden border-t border-white/20 bg-primary text-white">
+    <footer className="relative overflow-hidden border-t border-white/20 bg-primary text-white">
+      <SnowDrift />
 
       {/* ── Mobile layout (< sm) ─────────────────────────────────────────── */}
       <div className="relative sm:hidden bg-[radial-gradient(circle_at_85%_12%,rgba(201,162,90,0.12),transparent_34%),linear-gradient(180deg,#061422_0%,#071827_100%)]">

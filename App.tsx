@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { ToastContainer } from './components/Toast';
 import { CookieConsent, RegionModal, AgeGateModal } from './components/Modals';
 import { DevTools } from './components/DevTools';
+import { SnowFall } from './components/Festive';
 import { SEO } from './components/SEO';
 import { AppProvider, useApp } from './AppContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -67,6 +68,7 @@ const AppContent: React.FC = () => {
     <div className="flex flex-col min-h-dvh font-sans text-primary">
       <SEO />
       {!isAdminRoute && <Header />}
+      {!isAdminRoute && <SnowFall />}
       
       <main key={location.pathname} className="flex-1 relative z-10 page-enter">
         <Suspense fallback={<RouteFallback />}>
