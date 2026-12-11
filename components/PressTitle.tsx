@@ -23,7 +23,7 @@ export const PressTitle: React.FC<{ first: string; second?: string; className?: 
 
   return (
     <h1 aria-label={label} className={className}>
-      <svg viewBox="0 0 860 420" role="presentation" aria-hidden="true" className="press-title block h-auto w-full overflow-visible">
+      <svg viewBox="0 0 860 362" role="presentation" aria-hidden="true" className="press-title block h-auto w-full overflow-visible">
         <defs>
           {/* Чёрная краска: край буквы чуть рваный, внутри редкие непропечатки */}
           <filter id={ink} x="-5%" y="-10%" width="110%" height="120%">
@@ -53,8 +53,8 @@ export const PressTitle: React.FC<{ first: string; second?: string; className?: 
         </g>
         {second ? (
           <g className="press-line press-line-2" fontFamily="'Cormorant Garamond', Georgia, serif" fontStyle="italic" fontWeight={500} fontSize={212} letterSpacing={-1}>
-            <text x={116} y={390} fill="#0E1726" opacity={0.08} filter={`url(#${ink})`}>{second}</text>
-            <text x={112} y={386} fill="#A57A35" filter={`url(#${gold})`}>{second}</text>
+            <text x={116} y={332} fill="#0E1726" opacity={0.08} filter={`url(#${ink})`}>{second}</text>
+            <text x={112} y={328} fill="#A57A35" filter={`url(#${gold})`}>{second}</text>
           </g>
         ) : null}
       </svg>
