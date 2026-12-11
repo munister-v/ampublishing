@@ -9,8 +9,8 @@ export const AndroidBadge: React.FC<{ className?: string; light?: boolean; heigh
     <a
       href="/app/"
       aria-label={t('footer.android_alt')}
-      style={{ height }}
-      className={`inline-flex items-center gap-3 rounded-[9px] border px-4 leading-none ${light ? 'border-black bg-white text-black' : 'border-[#a6a6a6] bg-black text-white'} transition-transform duration-200 hover:-translate-y-0.5 active:opacity-80 ${className}`}
+      style={{ height, ['--rx' as string]: `${Math.round(height * 0.17)}px` }}
+      className={`rx inline-flex items-center gap-3 border px-4 leading-none ${light ? 'border-black bg-white text-black' : 'border-[#a6a6a6] bg-black text-white'} transition-transform duration-200 hover:-translate-y-0.5 active:opacity-80 ${className}`}
     >
       <Download size={26} strokeWidth={1.6} aria-hidden />
       <span className="flex flex-col text-left">

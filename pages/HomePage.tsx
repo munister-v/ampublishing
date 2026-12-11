@@ -206,9 +206,16 @@ export const HomePage: React.FC = () => {
             {(() => {
               const full = `${t('home.hero_title_1')}${heroLine2 ? ` ${heroLine2}` : ''}`;
               const cut = full.indexOf(' ');
+              const first = cut > 0 ? full.slice(0, cut) : full;
+              const rest = cut > 0 ? full.slice(cut + 1) : '';
               return (
-                <h1 className="mt-6 font-serif text-[3.6rem] leading-[0.9] tracking-[-0.02em] text-primary sm:text-7xl lg:text-[6.2rem] xl:text-[7.2rem]">
-                  {cut > 0 ? <>{full.slice(0, cut)}<br /><span className="text-[#8A6A36]">{full.slice(cut + 1)}</span></> : full}
+                <h1 className="hero-title mt-7 font-serif text-primary" aria-label={full}>
+                  <span aria-hidden="true" className="hero-line"><span style={{ animationDelay: '120ms' }}>{first}</span></span>
+                  {rest ? (
+                    <span aria-hidden="true" className="hero-line pl-[0.62em]">
+                      <span className="hero-gold" style={{ animationDelay: '320ms' }}>{rest}</span>
+                    </span>
+                  ) : null}
                 </h1>
               );
             })()}
@@ -217,9 +224,12 @@ export const HomePage: React.FC = () => {
               <Link to="/catalog" className="btn btn-dark">{t('nav.catalog')}</Link>
               <Link to="/our-authors" className="btn btn-line">{t('nav.our_authors')}</Link>
             </div>
-            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="group mt-7 inline-flex min-h-[44px] items-center gap-2 self-start text-[12px] font-semibold uppercase tracking-[0.14em] text-primary/70 transition-colors hover:text-primary">
-              <span className="border-b border-primary/25 pb-0.5 transition-colors group-hover:border-primary">{t('home.hero_app_cta')}</span>
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label={t('footer.app_alt') as string} className="inline-block leading-none transition-transform duration-200 hover:-translate-y-0.5">
+                <img src={`${base}app/app-store-badge-black.svg`} alt={t('footer.app_alt') as string} width={144} height={48} className="h-[48px] w-auto" />
+              </a>
+              <AndroidBadge height={48} />
+            </div>
             {heroBook ? (
               <div style={{ ['--rx' as string]: '16px' }} className="rx mt-8 flex items-center justify-between gap-4 bg-white/70 p-4 ring-1 ring-primary/10 lg:hidden">
                 <span className="min-w-0">
@@ -296,48 +306,58 @@ export const HomePage: React.FC = () => {
 
       {/* 4. ПРИЛОЖЕНИЕ: светлый блок, список возможностей без раскрывашек */}
       <section
-        className="border-b border-primary/15"
+        className="relative"
         aria-labelledby="home-app-title"
         onPointerEnter={() => { appHold.current = true; }}
         onPointerLeave={() => { appHold.current = false; }}
         onFocusCapture={() => { appHold.current = true; }}
         onBlurCapture={() => { appHold.current = false; }}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          <Reveal className="px-5 py-14 sm:px-12 md:py-20 lg:col-span-6 lg:border-r lg:border-primary/15">
-            <h2 id="home-app-title" className="font-serif text-4xl leading-[1] text-balance md:text-6xl">{t('home.app_title')}</h2>
-            <ul className="mt-10 border-t border-primary/15">
-              {[1, 2, 3, 4].map((n, i) => {
-                const active = appStep === i;
-                return (
-                  <li key={n} className="border-b border-primary/15">
-                    <button type="button" onClick={() => setAppStep(i)} aria-pressed={active} className="flex w-full items-baseline gap-4 py-4 text-left">
-                      <span aria-hidden className="font-mono text-[12px] tabular-nums text-primary/35">{String(n).padStart(2, '0')}</span>
-                      <span className="min-w-0">
-                        <span className={`block font-mono text-[12px] uppercase tracking-[0.16em] transition-colors duration-500 ${active ? 'text-primary' : 'text-primary/60'}`}>{t(`home.app_f${n}_title`)}</span>
-                        <span className={`block overflow-hidden text-[15px] leading-relaxed text-primary/65 transition-all duration-500 ${active ? 'mt-2 max-h-28 opacity-100' : 'max-h-0 opacity-0'}`}>{t(`home.app_f${n}_text`)}</span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-10 flex flex-nowrap items-center gap-3">
-              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label={t('footer.app_alt') as string} className="inline-block leading-none transition-transform hover:-translate-y-0.5">
-                <img src={`${base}app/app-store-badge-white.svg`} alt={t('footer.app_alt') as string} width={160} height={53} className="h-[48px] w-auto" loading="lazy" />
-              </a>
-              <AndroidBadge light height={48} />
+        <div className="relative">
+          {/* «Масленица» Кустодиева во всю ширину: телефон на картине, текст на бумажной карточке */}
+          <div className="relative h-[540px] overflow-hidden sm:h-[620px] lg:absolute lg:inset-0 lg:h-auto">
+            <img src={`${base}images/paintings/kustodiev.jpg`} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[62%_50%] lg:object-[50%_40%]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,23,38,.15)_0%,rgba(14,23,38,0)_30%,rgba(14,23,38,.25)_100%)]" />
+            <div ref={phonesRef} aria-hidden="true" className="absolute inset-0 flex items-center justify-center lg:left-[46%] lg:justify-center">
+              <div className="relative drop-shadow-[0_40px_50px_rgba(14,23,38,.45)]" style={{ transform: 'translate3d(0, calc(var(--p, 0) * -18px), 0)' }}>
+                <PhoneFrame src={`${base}images/app/${APP_SHOTS[0]}.jpg`} className="w-[220px] sm:w-[260px] lg:w-[290px]">
+                  {APP_SHOTS.map((shot, i) => (
+                    <img key={shot} src={`${base}images/app/${shot}.jpg`} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700" style={{ opacity: appStep === i ? 1 : 0 }} />
+                  ))}
+                </PhoneFrame>
+              </div>
             </div>
-          </Reveal>
+            <p className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/85 [text-shadow:0_1px_6px_rgba(0,0,0,.6)]">Б. Кустодиев · Масленица · 1916</p>
+          </div>
 
-          <div ref={phonesRef} className={`relative flex items-center justify-center overflow-hidden px-5 pb-24 pt-12 lg:col-span-6 lg:min-h-[700px] lg:py-16 bg-[#EBE6DB]`} aria-hidden="true">
-            <div className="relative" style={{ transform: 'translate3d(0, calc(var(--p, 0) * -18px), 0)' }}>
-              <PhoneFrame src={`${base}images/app/${APP_SHOTS[0]}.jpg`} className="w-[210px] sm:w-[270px] lg:w-[290px]">
-                {APP_SHOTS.map((shot, i) => (
-                  <img key={shot} src={`${base}images/app/${shot}.jpg`} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700" style={{ opacity: appStep === i ? 1 : 0 }} />
-                ))}
-              </PhoneFrame>
-            </div>
+          <div className="relative px-4 pb-14 sm:px-8 lg:flex lg:min-h-[760px] lg:items-center lg:px-12 lg:py-20">
+            <Reveal className="relative -mt-20 lg:mt-0 lg:w-[min(46%,560px)]">
+              <div className="rx bg-[#F5F2EB]/95 p-7 shadow-[0_30px_70px_-30px_rgba(14,23,38,.55)] backdrop-blur-md sm:p-10 lg:p-12" style={{ ['--rx' as string]: '24px' }}>
+              <h2 id="home-app-title" className="font-serif text-[2.4rem] leading-[1] tracking-[-0.01em] text-balance md:text-[3.4rem]">{t('home.app_title')}</h2>
+              <ul className="mt-8 border-t border-primary/15">
+                {[1, 2, 3, 4].map((n, i) => {
+                  const active = appStep === i;
+                  return (
+                    <li key={n} className="border-b border-primary/15">
+                      <button type="button" onClick={() => setAppStep(i)} aria-pressed={active} className="flex w-full items-baseline gap-4 py-4 text-left">
+                        <span aria-hidden className={`font-serif text-[1.15rem] leading-none [font-variant-numeric:lining-nums] transition-colors duration-500 ${active ? 'text-[#8A6A36]' : 'text-primary/30'}`}>{String(n).padStart(2, '0')}</span>
+                        <span className="min-w-0">
+                          <span className={`block text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 ${active ? 'text-primary' : 'text-primary/55'}`}>{t(`home.app_f${n}_title`)}</span>
+                          <span className={`block overflow-hidden text-[15px] leading-relaxed text-primary/70 transition-all duration-500 ${active ? 'mt-2 max-h-28 opacity-100' : 'max-h-0 opacity-0'}`}>{t(`home.app_f${n}_text`)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="mt-8 flex flex-nowrap items-center gap-2.5">
+                <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label={t('footer.app_alt') as string} className="inline-block shrink-0 leading-none transition-transform hover:-translate-y-0.5">
+                  <img src={`${base}app/app-store-badge-black.svg`} alt={t('footer.app_alt') as string} width={132} height={44} className="h-[44px] w-auto" loading="lazy" />
+                </a>
+                <AndroidBadge height={44} className="shrink-0" />
+              </div>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { AndroidBadge } from './AndroidBadge';
-import { FestiveGreeting, SnowDrift } from './Festive';
+import { FestiveGreeting } from './Festive';
 import { STORES_PATH, useHasStores } from '../services/stores';
 
 /* Официальный бейдж Apple (public/app/app-store-badge-white.svg), без изменений.
@@ -16,8 +16,7 @@ export const Footer: React.FC = () => {
   const hasStores = useHasStores();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-primary text-white">
-      <SnowDrift />
+    <footer className="relative overflow-hidden bg-primary text-white">
 
       {/* ── Mobile layout (< sm) ─────────────────────────────────────────── */}
       <div className="relative sm:hidden bg-[radial-gradient(circle_at_85%_12%,rgba(201,162,90,0.12),transparent_34%),linear-gradient(180deg,#061422_0%,#071827_100%)]">

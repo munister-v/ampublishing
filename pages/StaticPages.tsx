@@ -11,10 +11,11 @@ import type { AboutLayoutSettings, NewsBlock } from '../types';
 import { formatNewsDate } from '../utils/newsDate';
 
 // --- Components ---
-const SectionHeader: React.FC<{ title: string; subtitle?: string; bgClass?: string }> = ({ title, subtitle }) => (
-  <div className="border-b border-primary/15 bg-white px-5 py-12 md:px-12 md:py-20">
-    <h1 className="max-w-4xl break-words font-serif text-4xl leading-none tracking-tight md:text-6xl">{title}</h1>
-    {subtitle && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-primary/60 md:text-xl">{subtitle}</p>}
+const SectionHeader: React.FC<{ title: string; subtitle?: string; bgClass?: string; eyebrow?: string }> = ({ title, subtitle, eyebrow }) => (
+  <div className="border-b border-primary/10 px-5 pb-12 pt-14 md:px-12 md:pb-20 md:pt-24">
+    {eyebrow ? <p className="eyebrow mb-7">{eyebrow}</p> : null}
+    <h1 className="max-w-4xl break-words font-serif text-[2.8rem] leading-[0.95] tracking-[-0.015em] md:text-[5rem]">{title}</h1>
+    {subtitle && <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-primary/70 md:text-xl">{subtitle}</p>}
   </div>
 );
 
@@ -159,104 +160,65 @@ export const PrivacyPage: React.FC = () => {
 // --- Authors Page ---
 export const AuthorsPage: React.FC = () => {
   const { t } = useApp();
-  
+  const facts = [
+    { label: t('static.authors.prose'), value: t('static.authors.prose_sub') },
+    { label: t('static.authors.poetry'), value: t('static.authors.poetry_sub') },
+  ];
+
   return (
-    <div className="bg-bg pt-[58px] md:pt-[76px]">
-      <SectionHeader 
-        title={t('static.authors.title')} 
-        subtitle={t('static.authors.subtitle')}
-      />
-      
-      {/* Manifesto / Intro */}
-      <section className="py-24 container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-20 items-start">
-          <div className="md:col-span-7">
-            <h2 className="text-4xl md:text-5xl font-serif text-primary mb-10 leading-[1.1]">
-              {t('static.authors.what_we_publish')}
-            </h2>
-            <div className="space-y-8 text-gray-600 font-light text-lg leading-relaxed md:pr-12">
-              <p className="first-letter:text-4xl first-letter:font-serif first-letter:mr-2 first-letter:float-left first-letter:text-primary">
-                {t('static.authors.p1')}
-              </p>
-              <p>
-                {t('static.authors.p2')}
-              </p>
-            </div>
-          </div>
-          
-          <div className="md:col-span-5 grid grid-cols-1 gap-6">
-            <div className="bg-white p-10 border border-gray-100 hover:border-primary/20 hover:shadow-xl transition-all duration-500 group relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
-                <BookOpen size={80} className="text-primary" />
-              </div>
-              <h3 className="font-serif text-2xl mb-2 text-primary relative z-10">{t('static.authors.prose')}</h3>
-              <p className="text-xs text-gray-500 uppercase tracking-widest relative z-10">{t('static.authors.prose_sub')}</p>
-            </div>
-            <div className="bg-primary text-white p-10 hover:shadow-xl transition-all duration-500 group relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
-                <PenTool size={80} className="text-white" />
-              </div>
-              <h3 className="font-serif text-2xl mb-2 relative z-10">{t('static.authors.poetry')}</h3>
-              <p className="text-xs text-white/60 uppercase tracking-widest relative z-10">{t('static.authors.poetry_sub')}</p>
-            </div>
-          </div>
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
+      <SectionHeader title={t('static.authors.title')} subtitle={t('static.authors.subtitle')} />
+
+      {/* Открытый приём: текст слева, условия справа строками */}
+      <section className="grid grid-cols-1 gap-12 px-5 py-16 md:px-12 md:py-24 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-7">
+          {(() => {
+            const raw = String(t('static.authors.what_we_publish')).trim();
+            const m = raw.match(/^open call\s+(.+)$/i);
+            const name = (m ? m[1] : raw).replace(/^["«„]+|["»“]+$/g, '');
+            return (
+              <>
+                {m ? <p className="eyebrow mb-6">Open call</p> : null}
+                <h2 className="font-serif text-[2.6rem] leading-[1.02] tracking-[-0.015em] md:text-[4rem]">{m ? `«${name}»` : raw}</h2>
+              </>
+            );
+          })()}
+          <p className="mt-8 max-w-[38rem] text-[17px] leading-[1.75] text-primary/75 md:text-lg">
+            {`${t('static.authors.p1')} ${t('static.authors.p2')}`.replace(/\s+/g, ' ').trim()}
+          </p>
         </div>
+        <dl className="self-start border-t border-primary/15 lg:col-span-5">
+          {facts.map(f => (
+            <div key={f.label} className="border-b border-primary/15 py-6 md:py-7">
+              <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-primary/55">{f.label}</dt>
+              <dd className="mt-2 font-serif text-[1.65rem] leading-tight [font-variant-numeric:lining-nums] first-letter:uppercase md:text-[1.9rem]">{String(f.value).toLowerCase()}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Submission Process (Redesigned) */}
-      <section className="bg-white py-24 border-t border-gray-100">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-            <h2 className="text-3xl md:text-4xl font-serif text-primary">{t('static.authors.process_title')}</h2>
-            <div className="h-[1px] flex-1 bg-gray-100 mx-8 hidden md:block"></div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-l border-t border-gray-100">
-            {[1, 2, 3].map((num) => (
-              <div key={num} className="relative p-12 bg-white border-r border-b border-gray-100 hover:bg-bg transition-colors group">
-                <div className="flex justify-between items-start mb-6">
-                   <span className="text-4xl font-serif text-accent/40 group-hover:text-accent transition-colors">0{num}</span>
-                   {num === 2 && <Mail className="text-gray-300 group-hover:text-primary transition-colors" />}
-                   {num === 3 && <Clock className="text-gray-300 group-hover:text-primary transition-colors" />}
-                </div>
-                <h3 className="text-xl font-serif text-primary mb-4 relative z-10">
-                  {t(`static.authors.step${num}_t`)}
-                </h3>
-                <p className="text-sm text-gray-500 leading-relaxed relative z-10 font-light">
-                  {t(`static.authors.step${num}_d`)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Как подать: три шага без рамок */}
+      <section className="border-t border-primary/10 px-5 py-16 md:px-12 md:py-24">
+        <h2 className="font-serif text-[2.3rem] leading-none tracking-[-0.01em] md:text-[3.4rem]">{t('static.authors.process_title')}</h2>
+        <ol className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
+          {[1, 2, 3].map(num => (
+            <li key={num} className="border-t border-primary/15 pt-6">
+              <span className="font-serif text-[2.6rem] leading-none text-[#8A6A36] [font-variant-numeric:lining-nums]">0{num}</span>
+              <h3 className="mt-5 font-serif text-[1.55rem] leading-tight">{t(`static.authors.step${num}_t`)}</h3>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-primary/70">{t(`static.authors.step${num}_d`)}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 container mx-auto px-4">
-        <div className="bg-primary text-white px-8 py-20 md:px-20 md:py-24 text-center relative overflow-hidden isolate">
-          {/* Animated Gradient Bg */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-[#162a47] z-[-1]"></div>
-          
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-serif mb-8">{t('static.authors.ready')}</h2>
-            <p className="text-gray-300 mb-12 font-light text-lg">
-              {t('static.authors.ready_sub')}
-            </p>
-            
-            <a
-              href={t('static.authors.form_url')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-4 bg-white text-primary px-10 py-5 uppercase tracking-[0.2em] text-xs font-bold hover:bg-accent hover:text-white transition-all duration-300 shadow-2xl hover:-translate-y-1"
-            >
-              <Send size={16} /> {t('static.authors.go_to_form')}
-            </a>
-            
-            <p className="mt-10 text-[12px] text-gray-500 uppercase tracking-widest opacity-60">
-              {t('static.authors.format_note')}
-            </p>
-          </div>
-        </div>
+      {/* Призыв: тёмная полоса во всю ширину */}
+      <section className="bg-primary px-5 py-20 text-center text-white md:px-12 md:py-28">
+        <h2 className="mx-auto max-w-3xl font-serif text-[2.4rem] leading-[1.05] md:text-[3.8rem]">{t('static.authors.ready')}</h2>
+        <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-white/70">{t('static.authors.ready_sub')}</p>
+        <a href={t('static.authors.form_url')} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-10">
+          {t('static.authors.go_to_form')}
+        </a>
+        <p className="mt-8 text-[13px] text-white/50">{t('static.authors.format_note')}</p>
       </section>
     </div>
   );
