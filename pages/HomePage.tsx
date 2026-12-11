@@ -92,7 +92,7 @@ export const HomePage: React.FC = () => {
 
   const heroBook = heroBooks[0];
   const fest = isFestive();
-  const kicker = 'font-mono text-[11px] uppercase tracking-[0.22em] text-primary/50';
+  const kicker = 'font-mono text-[12px] uppercase tracking-[0.18em] text-primary/65';
   const pill = 'inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 font-mono text-[12px] uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
   const SectionHead: React.FC<{ eyebrow?: string; title: string; to?: string; cta?: string; id?: string }> = ({ eyebrow, title, to, cta, id }) => (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-primary/15 px-5 pb-6 pt-12 md:px-12 md:pb-7 md:pt-16">
@@ -100,7 +100,7 @@ export const HomePage: React.FC = () => {
         <h2 id={id} className="font-serif text-4xl leading-none md:text-6xl">{title}</h2>
       </div>
       {to ? (
-        <Link to={to} className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/55 transition-colors hover:text-primary">
+        <Link to={to} className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 transition-colors hover:text-primary">
           {cta} <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         </Link>
       ) : null}
@@ -145,7 +145,7 @@ export const HomePage: React.FC = () => {
                 </Link>
                 <div className={`relative mt-8 w-full max-w-[300px] border-t pt-4 ${fest ? 'border-white/20 text-white' : 'border-primary/15'}`}>
                   <p className="font-serif text-2xl leading-tight">{heroBook.title}</p>
-                  <p className={`mt-1 font-mono text-[12px] uppercase tracking-[0.14em] ${fest ? 'text-white/60' : 'text-primary/50'}`}>{heroBook.author}</p>
+                  <p className={`mt-1 font-mono text-[12px] uppercase tracking-[0.14em] ${fest ? 'text-white/60' : 'text-primary/65'}`}>{heroBook.author}</p>
                 </div>
               </>
             ) : (
@@ -226,9 +226,9 @@ export const HomePage: React.FC = () => {
                 return (
                   <li key={n} className="border-b border-primary/15">
                     <button type="button" onClick={() => setAppStep(i)} aria-pressed={active} className="flex w-full items-baseline gap-4 py-4 text-left">
-                      <span aria-hidden className="font-mono text-[11px] tabular-nums text-primary/35">{String(n).padStart(2, '0')}</span>
+                      <span aria-hidden className="font-mono text-[12px] tabular-nums text-primary/35">{String(n).padStart(2, '0')}</span>
                       <span className="min-w-0">
-                        <span className={`block font-mono text-[12px] uppercase tracking-[0.16em] transition-colors duration-500 ${active ? 'text-primary' : 'text-primary/45'}`}>{t(`home.app_f${n}_title`)}</span>
+                        <span className={`block font-mono text-[12px] uppercase tracking-[0.16em] transition-colors duration-500 ${active ? 'text-primary' : 'text-primary/60'}`}>{t(`home.app_f${n}_title`)}</span>
                         <span className={`block overflow-hidden text-[15px] leading-relaxed text-primary/65 transition-all duration-500 ${active ? 'mt-2 max-h-28 opacity-100' : 'max-h-0 opacity-0'}`}>{t(`home.app_f${n}_text`)}</span>
                       </span>
                     </button>
@@ -250,7 +250,7 @@ export const HomePage: React.FC = () => {
                 <img src={`${base}images/winter/savrasov-1871.jpg`} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[30%_62%]" />
                 <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,14,26,0)_0%,rgba(7,14,26,.35)_100%),linear-gradient(0deg,rgba(7,14,26,.75)_0%,rgba(7,14,26,0)_22%)]" />
                 <Snow density={0.55} max={26} />
-                <p className="pointer-events-none absolute bottom-6 left-6 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70 md:bottom-7 md:left-8">А. Саврасов · Зимний пейзаж · 1871</p>
+                <p className="pointer-events-none absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.16em] text-white/70 md:bottom-7 md:left-8">А. Саврасов · Зимний пейзаж · 1871</p>
               </>
             )}
             <div className="relative" style={{ transform: 'translate3d(0, calc(var(--p, 0) * -18px), 0)' }}>
@@ -303,9 +303,9 @@ export const HomePage: React.FC = () => {
             <Reveal key={n.id}>
               <Link to={`/news/${n.id}`} className="group block">
                 <div className="flex gap-5 border-b border-primary/15 px-5 py-6 transition-colors duration-500 group-hover:bg-primary/[0.025] md:gap-10 md:px-12 md:py-9">
-                  <time dateTime={n.date} className="hidden w-52 shrink-0 pt-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/50 md:block">{formatNewsDate(n.date, language)}</time>
+                  <time dateTime={n.date} className="hidden w-52 shrink-0 pt-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 md:block">{formatNewsDate(n.date, language)}</time>
                   <div className="min-w-0 flex-1">
-                    <time dateTime={n.date} className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.16em] text-primary/50 md:hidden">{formatNewsDate(n.date, language)}</time>
+                    <time dateTime={n.date} className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 md:hidden">{formatNewsDate(n.date, language)}</time>
                     <h3 className="font-serif text-[1.35rem] leading-snug text-balance md:text-[2rem] md:leading-[1.15]">{n.title}</h3>
                     {n.preview ? <p className="mt-3 hidden max-w-2xl text-[16px] leading-relaxed text-primary/60 line-clamp-2 md:block">{n.preview}</p> : null}
                   </div>

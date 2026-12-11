@@ -10,30 +10,28 @@ const host = (url: string) => {
 };
 
 const StoreCard: React.FC<{ store: Store; country: string; openLabel: string }> = ({ store, country, openLabel }) => (
-  <li>
+  <li className="border-b border-r border-primary/10">
     <a
       href={store.url}
       target="_blank"
       rel="noopener"
       onClick={() => analytics.track('store_click', { store: store.name, country, destination: store.url })}
       aria-label={`${store.name}${store.city ? `, ${store.city}` : ''} – ${openLabel}`}
-      className="group flex h-full flex-col border border-primary/15 bg-white transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="group flex h-full min-h-[150px] md:min-h-[190px] flex-col justify-between gap-8 bg-white/60 px-5 py-6 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary md:px-7"
     >
-      <span className="flex aspect-[3/2] items-center justify-center border-b border-primary/10 p-5 sm:p-7">
+      <span className="flex h-14 items-center">
         {store.logo ? (
-          <img src={store.logo} alt="" loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
+          <img src={store.logo} alt="" loading="lazy" decoding="async" className="max-h-full max-w-[70%] object-contain" />
         ) : (
-          <span className="text-center font-serif text-2xl leading-tight sm:text-3xl">{store.name}</span>
+          <span className="font-serif text-2xl leading-tight md:text-[1.7rem]">{store.name}</span>
         )}
       </span>
-      <span className="flex flex-1 items-end justify-between gap-3 p-4 sm:p-5">
+      <span className="flex items-end justify-between gap-3">
         <span className="min-w-0">
-          <span className="block font-serif text-lg leading-snug sm:text-xl">{store.name}</span>
-          <span className="mt-1 block truncate font-mono text-[12px] uppercase tracking-[0.14em] text-primary/55">
-            {store.city || host(store.url)}
-          </span>
+          {store.logo ? <span className="block font-serif text-lg leading-snug">{store.name}</span> : null}
+          <span className="block truncate font-mono text-[12px] uppercase tracking-[0.14em] text-primary/65">{store.city || host(store.url)}</span>
         </span>
-        <ArrowUpRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-primary/45 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
       </span>
     </a>
   </li>
@@ -46,39 +44,37 @@ export const WhereToBuyPage: React.FC = () => {
 
   return (
     <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
-      <header className="relative overflow-hidden bg-primary px-6 py-16 text-white md:py-24">
-        <div className="container relative z-10 mx-auto max-w-5xl">
-          <h1 className="mb-5 font-serif text-5xl leading-[0.95] md:text-7xl">{t('stores.title')}</h1>
-          <p className="max-w-2xl text-lg font-light text-gray-300 md:text-xl">{t('stores.lead')}</p>
-          {countries.length > 1 ? (
-            <nav className="mt-8 flex flex-wrap gap-2" aria-label={t('stores.countries')}>
-              {countries.map(c => (
-                <a
-                  key={c.code}
-                  href={`#${c.code.toLowerCase()}`}
-                  className="inline-flex min-h-[44px] items-center border border-white/35 px-4 text-[13px] font-bold uppercase tracking-[0.16em] transition-colors hover:bg-white hover:text-primary"
-                >
-                  {countryLabel(c, language)}
-                </a>
-              ))}
-            </nav>
-          ) : null}
-        </div>
+      <header className="border-b border-primary/15 bg-white px-5 py-12 md:px-12 md:py-20">
+        <h1 className="font-serif text-4xl leading-none md:text-6xl">{t('stores.title')}</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-primary/60 md:text-xl">{t('stores.lead')}</p>
+        {countries.length > 1 ? (
+          <nav className="mt-8 flex flex-wrap gap-2" aria-label={t('stores.countries')}>
+            {countries.map(c => (
+              <a
+                key={c.code}
+                href={`#${c.code.toLowerCase()}`}
+                className="inline-flex min-h-[44px] items-center rounded-full border border-primary/25 px-5 font-mono text-[12px] uppercase tracking-[0.14em] transition-colors hover:border-primary hover:bg-primary hover:text-white"
+              >
+                {countryLabel(c, language)}
+              </a>
+            ))}
+          </nav>
+        ) : null}
       </header>
 
-      <div className="container mx-auto max-w-5xl space-y-14 px-5 py-12 md:px-6 md:py-20">
+      <div>
         {data === null ? (
-          <p className="min-h-[30vh] font-mono text-xs uppercase tracking-[0.22em] text-gray-400" aria-busy="true">…</p>
+          <p className="min-h-[30vh] px-5 py-12 font-mono text-xs uppercase tracking-[0.18em] text-primary/50 md:px-12" aria-busy="true">…</p>
         ) : countries.length === 0 ? (
-          <p className="font-serif text-2xl">{t('stores.empty')}</p>
+          <p className="px-5 py-12 font-serif text-2xl md:px-12">{t('stores.empty')}</p>
         ) : (
           countries.map(c => (
-            <section key={c.code} id={c.code.toLowerCase()} className="scroll-mt-24" aria-labelledby={`st-${c.code}`}>
-              <h2 id={`st-${c.code}`} className="mb-6 flex items-baseline gap-3 border-b border-primary pb-3 font-serif text-3xl md:text-4xl">
+            <section key={c.code} id={c.code.toLowerCase()} className="scroll-mt-24 border-b border-primary/15" aria-labelledby={`st-${c.code}`}>
+              <h2 id={`st-${c.code}`} className="flex items-baseline gap-3 border-b border-primary/15 px-5 py-8 font-serif text-3xl md:px-12 md:py-10 md:text-4xl">
                 {countryLabel(c, language)}
-                <span className="font-mono text-[13px] text-primary/50">{c.stores.length}</span>
+                <span className="font-mono text-[12px] text-primary/55">{c.stores.length}</span>
               </h2>
-              <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {c.stores.map(s => (
                   <StoreCard key={s.id} store={s} country={c.code} openLabel={t('stores.open')} />
                 ))}
@@ -87,11 +83,11 @@ export const WhereToBuyPage: React.FC = () => {
           ))
         )}
 
-        <section className="flex flex-col items-start justify-between gap-5 border border-primary bg-white p-6 sm:flex-row sm:items-center md:p-8">
-          <p className="font-serif text-2xl leading-snug">{t('stores.direct')}</p>
+        <section className="flex flex-col items-start justify-between gap-5 bg-white px-5 py-10 sm:flex-row sm:items-center md:px-12 md:py-12">
+          <p className="max-w-xl font-serif text-2xl leading-snug">{t('stores.direct')}</p>
           <Link
             to="/catalog"
-            className="inline-flex min-h-[48px] shrink-0 items-center gap-3 bg-primary px-6 text-[12px] font-bold uppercase tracking-[0.22em] text-white transition-colors hover:bg-accent hover:text-primary"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-primary px-6 font-mono text-[12px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-secondary"
           >
             {t('nav.catalog')}
             <ArrowUpRight size={14} aria-hidden="true" />

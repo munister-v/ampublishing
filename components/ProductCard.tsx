@@ -94,7 +94,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
             href={shopifyLink.url}
             onClick={handleShopClick}
             aria-label={`${actionLabel}: ${book.title}`}
-            className="flex min-h-[48px] w-full items-center gap-2 border-t border-primary/10 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-primary/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
+            className="flex min-h-[48px] w-full items-center gap-2 border-t border-primary/10 px-5 py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
           >
             {actionLabel}
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -114,10 +114,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
         <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F4F4F0]">
           <div className="pointer-events-none absolute left-3 top-3 z-20 flex flex-col items-start gap-2">
             {book.isPreorder && (
-              <span className="bg-accent px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary">{t('common.preorder_badge')}</span>
+              <span className="bg-accent px-2 py-1 font-mono text-[12px] uppercase tracking-[0.16em] text-primary">{t('common.preorder_badge')}</span>
             )}
             {book.badges.includes('bestseller') && (
-              <span className="bg-white/90 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary">{t('common.badge_hit')}</span>
+              <span className="bg-white/90 px-2 py-1 font-mono text-[12px] uppercase tracking-[0.16em] text-primary">{t('common.badge_hit')}</span>
             )}
           </div>
 
@@ -138,7 +138,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
 
         <div className="flex flex-1 flex-col gap-3 px-5 pb-3 pt-5">
           <h3 className="line-clamp-2 font-serif text-[1.45rem] leading-[1.08]">{book.title}</h3>
-          <p className="truncate font-mono text-[11px] uppercase tracking-[0.16em] text-primary/50">{book.author}</p>
+          <p className="truncate font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65">{book.author}</p>
           <div className="mt-auto flex items-end justify-between gap-4 pt-2">
             <div>
               {hasLocalPrice && book.oldPrice ? (
@@ -147,7 +147,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
               {hasLocalPrice && priceLabel ? <span className="block font-serif text-xl font-medium leading-none">{priceLabel}</span> : null}
             </div>
             {isLowStock ? (
-              <span className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-red-600">
+              <span className="flex items-center gap-1 font-mono text-[12px] uppercase tracking-wider text-red-600">
                 <AlertCircle size={11} aria-hidden="true" />
                 {t('common.last_stock', { count: book.stock })}
               </span>
@@ -161,7 +161,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
           href={shopifyLink.url}
           onClick={handleShopClick}
           aria-label={`${actionLabel}: ${book.title}`}
-          className="flex min-h-[48px] items-center gap-2 px-5 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-primary/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
+          className="flex min-h-[48px] items-center gap-2 px-5 pb-4 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
         >
           {actionLabel}
           <ArrowUpRight size={14} aria-hidden="true" />

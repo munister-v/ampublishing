@@ -297,7 +297,7 @@ export const OurAuthorsPage: React.FC = () => {
               </div>
               <div className="flex flex-col justify-center px-5 py-12 md:px-12 md:py-16 lg:col-span-7 lg:px-20">
                 <h2 className="break-words font-serif text-4xl leading-[1] text-primary md:text-6xl">{item.nameMain} {item.nameAccent}</h2>
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-primary/50">{item.knownFor}</p>
+                <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65">{item.knownFor}</p>
                 <p className="mt-8 max-w-[38rem] text-[17px] leading-relaxed text-primary/70 md:text-lg">{item.bio}</p>
               </div>
             </div>
@@ -311,7 +311,7 @@ export const OurAuthorsPage: React.FC = () => {
                 <h2 className="break-words font-serif text-3xl leading-[1] text-primary md:text-4xl">{author}</h2>
                 <Link
                   to={`/catalog?author=${encodeURIComponent(author)}`}
-                  className="mt-6 inline-flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/55 transition-colors hover:text-primary"
+                  className="mt-6 inline-flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 transition-colors hover:text-primary"
                 >
                   {t('home.discover_author')} <BookOpen size={14} />
                 </Link>
@@ -417,7 +417,7 @@ export const AboutPage: React.FC = () => {
             <h1 className="max-w-5xl font-serif text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-8xl lg:text-[7rem]">{t('static.about.title')}</h1>
             <p className="mt-7 max-w-2xl text-base font-light leading-relaxed text-white/80 md:mt-9 md:text-xl">{t('static.about.subtitle')}</p>
           </div>
-          {fest && <span aria-hidden="true" className="absolute right-5 top-5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/85 md:right-8 md:top-6">К. Коровин · Зима · 1894</span>}
+          {fest && <span aria-hidden="true" className="absolute right-5 top-5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/85 md:right-8 md:top-6">К. Коровин · Зима · 1894</span>}
         </section>
       );
     })(),
@@ -496,7 +496,7 @@ export const AboutPage: React.FC = () => {
                 ].map(([value, label]) => (
                   <div key={label} className="border-r border-b border-primary/15 p-7 md:p-10 min-h-40">
                     <strong className="block font-serif text-4xl md:text-5xl text-primary font-normal">{value}</strong>
-                    <span className="block mt-4 font-mono text-[12px] uppercase tracking-[0.2em] text-primary/45">{label}</span>
+                    <span className="block mt-4 font-mono text-[12px] uppercase tracking-[0.2em] text-primary/60">{label}</span>
                   </div>
                 ))}
               </div>

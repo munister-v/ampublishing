@@ -149,7 +149,7 @@ export const ProductPage: React.FC = () => {
                   <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[0.9] text-primary mb-6 break-words hyphens-auto">
                     {book.title}
                   </h1>
-                  <p className="text-lg md:text-xl font-mono text-[12px] uppercase tracking-[0.16em] text-primary/50">
+                  <p className="text-lg md:text-xl font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65">
                     {t('product.by_author')} {language === 'ru' ? (book.authorGenitive?.trim() || toGenitiveRu(book.author)) : book.author}
                   </p>
                </div>
@@ -158,7 +158,7 @@ export const ProductPage: React.FC = () => {
                <div id="buy-box" className="mb-10">
                   <div className="flex flex-col gap-4">
                      {(hasLocalPrice || !shopifyLink) && <div className="flex justify-between items-baseline gap-4">
-                        <span className="shrink-0 font-mono text-[12px] uppercase tracking-[0.18em] text-primary/55">{t('product.purchase')}</span>
+                        <span className="shrink-0 font-mono text-[12px] uppercase tracking-[0.18em] text-primary/65">{t('product.purchase')}</span>
                         {hasLocalPrice || !shopifyLink ? (
                           <span className={`${hasLocalPrice ? 'text-4xl font-serif' : 'text-[12px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.16em] leading-snug'} text-right text-primary`}>
                             {hasLocalPrice ? `${book.price.toFixed(2)} ${region.currency}` : t('product.price_in_shop')}
@@ -213,7 +213,7 @@ export const ProductPage: React.FC = () => {
 
                {secondaryPurchaseLinks.length > 0 ? (
                  <section id="buy-elsewhere" className="border-t border-primary/15 py-8 md:py-10 scroll-mt-32">
-                    <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-4">
+                    <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-accent mb-4">
                        {t('product.buy_elsewhere_title')}
                     </p>
                     <div className="flex flex-wrap gap-3">
@@ -250,7 +250,7 @@ export const ProductPage: React.FC = () => {
                   {book.story.quote}
                 </blockquote>
                 {book.story.quoteSource ? (
-                  <p className="mt-8 font-mono text-xs uppercase tracking-[0.24em] text-gray-400">— {book.story.quoteSource}</p>
+                  <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-gray-400">— {book.story.quoteSource}</p>
                 ) : null}
               </div>
             </div>
@@ -267,7 +267,7 @@ export const ProductPage: React.FC = () => {
           {aboutParas.length > 0 ? (
             <div className="border-b border-primary/15">
               <div className="px-8 py-6 border-b border-primary/15">
-                <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.about_book')}</h2>
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.18em] text-gray-400">{t('product.about_book')}</h2>
               </div>
               {/* Строка была ~123 знака — вдвое шире нормы чтения. Сузили меру,
                   но колонку центрируем: прижатая влево, она оставляла полэкрана
@@ -311,7 +311,7 @@ export const ProductPage: React.FC = () => {
           {(book.story.themes?.length ?? 0) > 0 ? (
             <div className="border-b border-primary/15">
               <div className="px-8 py-6 border-b border-primary/15 bg-primary text-white">
-                <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-white/60">{t('product.themes')}</h2>
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/60">{t('product.themes')}</h2>
               </div>
               {/* Секция шла от края до края, пока соседние выровнены по общей
                   колонке, — держим те же поля и ту же меру, что у отрывка.
@@ -353,7 +353,7 @@ export const ProductPage: React.FC = () => {
           {(book.story.excerpt?.length ?? 0) > 0 ? (
             <div className="border-b border-primary/15">
               <div className="px-8 py-6 border-b border-primary/15 flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.excerpt')}</h2>
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.18em] text-gray-400">{t('product.excerpt')}</h2>
                 <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-gray-300">
                   {book.title}
                 </span>
@@ -397,7 +397,7 @@ export const ProductPage: React.FC = () => {
                            что текст закончился намеренно, а не «недогрузился». */
                         <div className="mt-12 text-center">
                           <span className="block font-serif text-2xl leading-none text-accent/70">❧</span>
-                          <span className="mt-4 block font-mono text-[12px] uppercase tracking-[0.24em] text-gray-400">
+                          <span className="mt-4 block font-mono text-[12px] uppercase tracking-[0.18em] text-gray-400">
                             {t('product.excerpt_end')}
                           </span>
                         </div>
@@ -413,7 +413,7 @@ export const ProductPage: React.FC = () => {
           {(book.story.authorBio?.length ?? 0) > 0 ? (
             <div className="border-b border-primary/15">
               <div className="px-8 py-6 border-b border-primary/15">
-                <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.author_section')}</h2>
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.18em] text-gray-400">{t('product.author_section')}</h2>
               </div>
               {/* Набрано как аннотация, а не как отрывок. Правило по странице
                   простое: белый лист — это проза автора, и он тут один, у
@@ -448,13 +448,13 @@ export const ProductPage: React.FC = () => {
               return (
                 <div className="border-b border-primary/15">
                   <div className="px-8 py-6 border-b border-primary/15">
-                    <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.reviews')}</h2>
+                    <h2 className="font-mono text-[12px] uppercase tracking-[0.18em] text-gray-400">{t('product.reviews')}</h2>
                   </div>
                   {single ? (
                     <div className="p-8 md:p-16">
                       <div className="max-w-3xl mx-auto text-center">
                         <p className="text-2xl md:text-3xl font-serif italic leading-relaxed mb-6 text-primary">«{reviews[0].quote}»</p>
-                        <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-gray-400">— {reviews[0].author}</p>
+                        <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-gray-400">— {reviews[0].author}</p>
                       </div>
                     </div>
                   ) : (

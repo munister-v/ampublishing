@@ -181,7 +181,7 @@ export const CatalogPage: React.FC = () => {
                 {searchQuery ? t('catalog.title_search') : t('catalog.title_all')}
             </h1>
             <div className="flex items-center gap-4 mt-6">
-               <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-primary/50">
+               <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65">
                   {t('catalog.items_count', { count: filteredBooks.length })}
                </span>
                {(activeGenres.length > 0 || activeAuthors.length > 0 || minPrice || maxPrice) && (

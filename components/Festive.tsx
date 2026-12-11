@@ -293,18 +293,18 @@ export const NewYearLine: React.FC = () => {
         <span className="min-w-0">
           <span className="block font-serif text-[1.9rem] leading-[1.05] text-white md:text-[3rem]">{t('festive.strip_title') as string}</span>
           {left > 0 && (
-            <span className="mt-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+            <span className="mt-4 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.18em] text-white/70">
               <i aria-hidden="true" className="inline-block h-[5px] w-[5px] rotate-45 bg-accent" />
               {UNTIL[language] ?? UNTIL.en} · {daysLabel(left, language)}
             </span>
           )}
         </span>
-        <span className="flex shrink-0 items-center gap-3 rounded-full border border-white/40 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-white transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-primary">
+        <span className="flex shrink-0 items-center gap-3 rounded-full border border-white/40 px-5 py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-white transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-primary">
           {t('festive.strip_cta') as string}
           <ArrowRight size={14} aria-hidden="true" />
         </span>
       </span>
-      <span aria-hidden="true" className="absolute bottom-2.5 right-5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 md:right-12">И. Шишкин · Зима · 1890</span>
+      <span aria-hidden="true" className="absolute bottom-2.5 right-5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55 md:right-12">И. Шишкин · Зима · 1890</span>
     </Link>
   );
 };
