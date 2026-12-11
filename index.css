@@ -342,3 +342,15 @@
   .font-light { font-weight: 400; }
   .font-mono { font-weight: 500; font-feature-settings: 'tnum' 1; }
 }
+
+/* Кнопки концепта: тёмная, контурная, светлая; маленькая для карточек */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300;
+  }
+  .btn { border-radius: 9999px !important; }
+  .btn-sm { @apply min-h-[40px] gap-2 px-5 text-[11.5px]; }
+  .btn-dark { @apply bg-primary text-white hover:bg-accent hover:text-primary; }
+  .btn-line { @apply border border-primary/30 text-primary hover:border-primary hover:bg-primary hover:text-white; }
+  .btn-light { @apply bg-white text-primary hover:bg-accent; }
+}

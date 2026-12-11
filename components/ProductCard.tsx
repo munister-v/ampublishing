@@ -136,34 +136,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
         <div className="flex flex-1 flex-col pt-5">
           <h3 className="font-serif text-[1.5rem] leading-[1.1]">{book.title}</h3>
           <p className="mt-1.5 truncate font-mono text-[11.5px] uppercase tracking-[0.14em] text-primary/60">{book.author}</p>
-          <div className="mt-auto flex items-baseline justify-between gap-4 pt-4">
-            {hasLocalPrice && priceLabel ? (
-              <span className="font-serif text-xl leading-none">
-                {book.oldPrice ? <span className="mr-2 text-base text-primary/40 line-through">{book.oldPrice.toFixed(2)}</span> : null}
-                {priceLabel}
-              </span>
-            ) : <span />}
-            {isLowStock ? (
-              <span className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-red-700">
-                <AlertCircle size={11} aria-hidden="true" />
-                {t('common.last_stock', { count: book.stock })}
-              </span>
-            ) : null}
-          </div>
+          {isLowStock ? (
+            <span className="mt-2 flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-red-700">
+              <AlertCircle size={11} aria-hidden="true" />
+              {t('common.last_stock', { count: book.stock })}
+            </span>
+          ) : null}
         </div>
       </Link>
 
-      {shopifyLink && (
-        <a
-          href={shopifyLink.url}
-          onClick={handleShopClick}
-          aria-label={`${actionLabel}: ${book.title}`}
-          className="mt-2 inline-flex min-h-[44px] items-center gap-2 self-start text-[12px] font-semibold uppercase tracking-[0.14em] text-primary/70 transition-all duration-300 hover:text-primary lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <span className="border-b border-primary/25 pb-0.5">{actionLabel}</span>
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-      )}
+      <div className="mt-4 flex min-h-[40px] items-center justify-between gap-3">
+        {hasLocalPrice && priceLabel ? (
+          <span className="font-serif text-[1.35rem] leading-none">
+            {book.oldPrice ? <span className="mr-2 text-base text-primary/40 line-through">{book.oldPrice.toFixed(2)}</span> : null}
+            {priceLabel}
+          </span>
+        ) : <span />}
+        {shopifyLink ? (
+          <a href={shopifyLink.url} onClick={handleShopClick} aria-label={`${actionLabel}: ${book.title}`} className="btn btn-sm btn-line">
+            {book.isPreorder ? t('common.preorder_badge') : t('product.buy_short')}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        ) : null}
+      </div>
     </article>
   );
 };
