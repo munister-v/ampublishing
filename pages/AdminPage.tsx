@@ -74,6 +74,7 @@ import {
   Command as CommandIcon,
   Keyboard,
   Search,
+  SlidersHorizontal, RotateCcw,
 } from 'lucide-react';
 
 type AdminTab = 'command' | 'copy' | 'books' | 'news' | 'authors' | 'about' | 'services' | 'site' | 'seo' | 'history' | 'payments' | 'integrations' | 'orders' | 'status' | 'radio' | 'app' | 'stores';
@@ -1132,6 +1133,53 @@ const StatusPanel: React.FC = () => {
   );
 };
 
+// ── Обзор под себя: какие блоки видны, в каком порядке, какие цифры и быстрые действия ──
+type OverviewBlock = 'stats' | 'next' | 'events' | 'actions';
+type OverviewStat = 'books' | 'news' | 'shopify' | 'leads' | 'incomplete' | 'preorder' | 'drafts';
+interface OverviewLayout { blocks: OverviewBlock[]; hidden: OverviewBlock[]; stats: OverviewStat[]; actions: AdminTab[] }
+const OVERVIEW_KEY = 'am-admin-overview-v1';
+const OVERVIEW_BLOCK_LABELS: Record<OverviewBlock, string> = { stats: 'Цифры', next: 'Следующий шаг', events: 'Мероприятия и новости', actions: 'Быстрые действия' };
+const OVERVIEW_STAT_LABELS: Record<OverviewStat, string> = { books: 'Книги', news: 'Мероприятия', shopify: 'Ссылки Shopify', leads: 'Заявки', incomplete: 'Неполные карточки', preorder: 'Предзаказ', drafts: 'Черновики' };
+const OVERVIEW_ACTIONS: { id: AdminTab; title: string; text: string; Icon: React.ComponentType<{ size?: number }> }[] = [
+  { id: 'books', title: 'Книга', text: 'Карточка, обложка и ссылка Shopify.', Icon: BookOpen },
+  { id: 'news', title: 'Мероприятие', text: 'Новость, встреча или анонс.', Icon: Newspaper },
+  { id: 'authors', title: 'Авторы', text: 'Витрина авторов на сайте.', Icon: Globe },
+  { id: 'stores', title: 'Где купить', text: 'Магазины и наши книги в них.', Icon: Store },
+  { id: 'copy', title: 'Тексты', text: 'Заголовки и подписи сайта.', Icon: FileText },
+  { id: 'about', title: 'О нас', text: 'Страница об издательстве.', Icon: Info },
+  { id: 'services', title: 'Услуги', text: 'Услуги для авторов.', Icon: Clipboard },
+  { id: 'site', title: 'Навигация', text: 'Меню и футер.', Icon: Layout },
+  { id: 'seo', title: 'SEO', text: 'Превью в Google и Telegram.', Icon: Search },
+  { id: 'radio', title: 'Радио', text: 'Эфир, анонсы и чат.', Icon: Wifi },
+  { id: 'app', title: 'Приложение', text: 'Контент мобильного приложения.', Icon: Layout },
+  { id: 'integrations', title: 'Заявки и Shopify', text: 'Заявки, магазин, аналитика.', Icon: GitBranch },
+  { id: 'history', title: 'История', text: 'Что менялось и откат правки.', Icon: History },
+  { id: 'status', title: 'Состояние сайта', text: 'Публикации, API, кэш.', Icon: Activity },
+];
+const DEFAULT_OVERVIEW: OverviewLayout = {
+  blocks: ['stats', 'next', 'events', 'actions'],
+  hidden: [],
+  stats: ['books', 'news', 'shopify', 'leads', 'incomplete'],
+  actions: ['books', 'news', 'stores', 'seo', 'history'],
+};
+const loadOverviewLayout = (): OverviewLayout => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(OVERVIEW_KEY) || 'null');
+    if (!raw || typeof raw !== 'object') return DEFAULT_OVERVIEW;
+    const isBlock = (b: unknown): b is OverviewBlock => typeof b === 'string' && b in OVERVIEW_BLOCK_LABELS;
+    const blocks = Array.isArray(raw.blocks) ? raw.blocks.filter(isBlock) : [];
+    DEFAULT_OVERVIEW.blocks.forEach(b => { if (!blocks.includes(b)) blocks.push(b); });
+    return {
+      blocks,
+      hidden: Array.isArray(raw.hidden) ? raw.hidden.filter(isBlock) : [],
+      stats: Array.isArray(raw.stats) ? raw.stats.filter((x: unknown): x is OverviewStat => typeof x === 'string' && x in OVERVIEW_STAT_LABELS) : DEFAULT_OVERVIEW.stats,
+      actions: Array.isArray(raw.actions) ? raw.actions.filter((x: unknown): x is AdminTab => OVERVIEW_ACTIONS.some(a => a.id === x)) : DEFAULT_OVERVIEW.actions,
+    };
+  } catch {
+    return DEFAULT_OVERVIEW;
+  }
+};
+
 export const AdminPage: React.FC = () => {
   const { logout, orders, refreshOrders, updateOrderStatus, reloadContent, showToast, setSiteSettings: setGlobalSiteSettings, setLanguage, reloadIntegrations, integrations } = useApp();
   const [activeTab, setActiveTab] = useState<AdminTab>('command');
@@ -1152,6 +1200,11 @@ export const AdminPage: React.FC = () => {
   const [copyDrafts, setCopyDrafts] = useState<Record<string, string>>({});
   const [bookJsonDrafts, setBookJsonDrafts] = useState({ variants: '[]', themes: '[]', reviews: '[]' });
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [overviewLayout, setOverviewLayout] = useState<OverviewLayout>(loadOverviewLayout);
+  const [overviewEditing, setOverviewEditing] = useState(false);
+  useEffect(() => {
+    try { localStorage.setItem(OVERVIEW_KEY, JSON.stringify(overviewLayout)); } catch { /* private mode */ }
+  }, [overviewLayout]);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [lastDraftSavedAt, setLastDraftSavedAt] = useState<string>('');
@@ -2336,68 +2389,177 @@ export const AdminPage: React.FC = () => {
 
           return (
             <section className="space-y-6 pb-12">
-              <div className="adm-tiles grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-                {[
-                  { label: 'Книги', value: String(catalog.books.length), sub: preorderBooks.length ? `предзаказ: ${preorderBooks.length}` : 'в каталоге', tab: 'books' as AdminTab, warn: false },
-                  { label: 'Мероприятия', value: String(catalog.news.length), sub: draftNews ? `черновиков: ${draftNews}` : 'все опубликованы', tab: 'news' as AdminTab, warn: false },
-                  { label: 'Ссылки Shopify', value: `${linkedBooks.length}/${catalog.books.length}`, sub: missingShopify.length ? `без ссылки: ${missingShopify.length}` : 'у всех книг', tab: 'books' as AdminTab, warn: missingShopify.length > 0 },
-                  { label: 'Заявки', value: String(newLeadsCount), sub: newLeadsCount ? 'новые, ждут ответа' : 'новых нет', tab: 'integrations' as AdminTab, warn: newLeadsCount > 0 },
-                  { label: 'Карточки', value: String(incompleteBooks.length), sub: incompleteBooks.length ? `неполные: ${incompleteBooks[0]?.title}` : 'всё заполнено', tab: 'books' as AdminTab, warn: incompleteBooks.length > 0 },
-                ].map(item => (
-                  <button key={item.label} type="button" onClick={() => changeAdminTab(item.tab)} className="adm-stat min-h-[118px] p-5 text-left last:col-span-2 md:last:col-span-1">
-                    <span className="flex items-center gap-2 text-[13px] text-primary/55">{item.warn ? <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> : null}{item.label}</span>
-                    <span className="mt-3 block font-serif text-4xl leading-none">{item.value}</span>
-                    <span className="mt-2 block truncate text-xs text-primary/45">{item.sub}</span>
-                  </button>
-                ))}
-              </div>
+              {(() => {
+                const layout = overviewLayout;
+                const statDefs: Record<OverviewStat, { value: string; sub: string; tab: AdminTab; warn: boolean }> = {
+                  books: { value: String(catalog.books.length), sub: 'в каталоге', tab: 'books', warn: false },
+                  news: { value: String(catalog.news.length), sub: draftNews ? `черновиков: ${draftNews}` : 'все опубликованы', tab: 'news', warn: false },
+                  shopify: { value: `${linkedBooks.length}/${catalog.books.length}`, sub: missingShopify.length ? `без ссылки: ${missingShopify.length}` : 'у всех книг', tab: 'books', warn: missingShopify.length > 0 },
+                  leads: { value: String(newLeadsCount), sub: newLeadsCount ? 'новые, ждут ответа' : 'новых нет', tab: 'integrations', warn: newLeadsCount > 0 },
+                  incomplete: { value: String(incompleteBooks.length), sub: incompleteBooks.length ? (incompleteBooks[0]?.title || '') : 'всё заполнено', tab: 'books', warn: incompleteBooks.length > 0 },
+                  preorder: { value: String(preorderBooks.length), sub: preorderBooks.length ? (preorderBooks[0]?.title || '') : 'нет', tab: 'books', warn: false },
+                  drafts: { value: String(draftNews), sub: scheduledNews ? `запланировано: ${scheduledNews}` : 'ждут решения', tab: 'news', warn: draftNews > 0 },
+                };
+                const setLayout = (patch: Partial<OverviewLayout>) => setOverviewLayout(prev => ({ ...prev, ...patch }));
+                const toggle = <T,>(list: T[], item: T, canonical: T[]) => (list.includes(item) ? list.filter(x => x !== item) : canonical.filter(x => x === item || list.includes(x)));
+                const moveBlock = (id: OverviewBlock, dir: -1 | 1) => {
+                  const next = [...layout.blocks];
+                  const i = next.indexOf(id);
+                  const j = i + dir;
+                  if (i < 0 || j < 0 || j >= next.length) return;
+                  [next[i], next[j]] = [next[j], next[i]];
+                  setLayout({ blocks: next });
+                };
+                const allStats = Object.keys(OVERVIEW_STAT_LABELS) as OverviewStat[];
+                const allActions = OVERVIEW_ACTIONS.map(a => a.id);
 
-              <div className="grid gap-6 xl:grid-cols-[.8fr_1.2fr]">
-                <div className="adm-next flex flex-col justify-between gap-6 p-6 md:p-8">
-                  <div>
-                    <p className="text-[13px] text-primary/60">Следующий шаг</p>
-                    <h2 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{nextAction.title}</h2>
-                    <p className="mt-3 text-sm leading-relaxed text-primary/60">{nextAction.detail}</p>
-                  </div>
-                  <button type="button" onClick={() => changeAdminTab(nextAction.tab)} className="inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-[#1b2a44]">
-                    {nextAction.label}<ArrowRight size={16} aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div className="border border-primary/10 bg-white p-6 md:p-8">
-                  <div className="flex items-center justify-between gap-4">
-                    <h2 className="font-serif text-3xl">Мероприятия и новости</h2>
-                    <button type="button" onClick={() => changeAdminTab('news')} className="adm-quiet">Открыть</button>
-                  </div>
-                  <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-                    {([['Черновики', draftNews], ['Запланировано', scheduledNews], ['Опубликовано', liveNews]] as [string, number][]).map(([label, value]) => (
-                      <button key={label} type="button" onClick={() => changeAdminTab('news')} className="adm-stat p-4 text-left sm:p-5">
-                        <span className="block font-serif text-4xl leading-none">{value}</span>
-                        <span className="mt-2 block text-sm text-primary/60">{label}</span>
+                const blocks: Record<OverviewBlock, React.ReactNode> = {
+                  stats: layout.stats.length ? (
+                    <div className="adm-tiles adm-auto grid gap-3">
+                      {layout.stats.map(id => {
+                        const item = statDefs[id];
+                        return (
+                          <button key={id} type="button" onClick={() => changeAdminTab(item.tab)} className="adm-stat min-h-[118px] p-5 text-left">
+                            <span className="flex items-center gap-2 text-[13px] text-primary/55">{item.warn ? <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> : null}{OVERVIEW_STAT_LABELS[id]}</span>
+                            <span className="mt-3 block font-serif text-4xl leading-none">{item.value}</span>
+                            <span className="mt-2 block truncate text-xs text-primary/45">{item.sub}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : null,
+                  next: (
+                    <div className="adm-next flex h-full flex-col justify-between gap-6 p-6 md:p-8">
+                      <div>
+                        <p className="text-[13px] text-primary/60">Следующий шаг</p>
+                        <h2 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{nextAction.title}</h2>
+                        <p className="mt-3 text-sm leading-relaxed text-primary/60">{nextAction.detail}</p>
+                      </div>
+                      <button type="button" onClick={() => changeAdminTab(nextAction.tab)} className="inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-[#1b2a44]">
+                        {nextAction.label}<ArrowRight size={16} aria-hidden="true" />
                       </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
+                    </div>
+                  ),
+                  events: (
+                    <div className="h-full border border-primary/10 bg-white p-6 md:p-8">
+                      <div className="flex items-center justify-between gap-4">
+                        <h2 className="font-serif text-3xl">Мероприятия и новости</h2>
+                        <button type="button" onClick={() => changeAdminTab('news')} className="adm-quiet">Открыть</button>
+                      </div>
+                      <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+                        {([['Черновики', draftNews], ['Запланировано', scheduledNews], ['Опубликовано', liveNews]] as [string, number][]).map(([label, value]) => (
+                          <button key={label} type="button" onClick={() => changeAdminTab('news')} className="adm-stat p-4 text-left sm:p-5">
+                            <span className="block font-serif text-4xl leading-none">{value}</span>
+                            <span className="mt-2 block text-sm text-primary/60">{label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ),
+                  actions: layout.actions.length ? (
+                    <div>
+                      <h2 className="mb-3 px-1 font-serif text-2xl">Быстрые действия</h2>
+                      <div className="adm-tiles adm-auto grid gap-3">
+                        {layout.actions.map(id => {
+                          const item = OVERVIEW_ACTIONS.find(a => a.id === id);
+                          if (!item) return null;
+                          const { Icon } = item;
+                          return (
+                            <button key={id} type="button" onClick={() => changeAdminTab(id)} className="adm-stat p-5 text-left">
+                              <span className="text-accent-hover"><Icon size={19} /></span>
+                              <span className="mt-4 block font-serif text-2xl leading-none">{item.title}</span>
+                              <span className="mt-2 block text-xs leading-relaxed text-primary/50">{item.text}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null,
+                };
 
-              <div>
-                <h2 className="mb-3 px-1 font-serif text-2xl">Быстрые действия</h2>
-                <div className="adm-tiles grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-                  {[
-                    { icon: <BookOpen size={19} />, title: 'Книга', text: 'Карточка, обложка и ссылка Shopify.', tab: 'books' as AdminTab },
-                    { icon: <Newspaper size={19} />, title: 'Мероприятие', text: 'Новость, встреча или анонс.', tab: 'news' as AdminTab },
-                    { icon: <Store size={19} />, title: 'Где купить', text: 'Магазины и наши книги в них.', tab: 'stores' as AdminTab },
-                    { icon: <Search size={19} />, title: 'SEO', text: 'Превью в Google и Telegram.', tab: 'seo' as AdminTab },
-                    { icon: <History size={19} />, title: 'История', text: 'Что менялось и откат правки.', tab: 'history' as AdminTab },
-                  ].map(item => (
-                    <button key={item.title} type="button" onClick={() => changeAdminTab(item.tab)} className="adm-stat p-5 text-left">
-                      <span className="text-accent-hover">{item.icon}</span>
-                      <span className="mt-4 block font-serif text-2xl leading-none">{item.title}</span>
-                      <span className="mt-2 block text-xs leading-relaxed text-primary/50">{item.text}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+                const visible = layout.blocks.filter(id => !layout.hidden.includes(id) && blocks[id]);
+                const rows: React.ReactNode[] = [];
+                for (let i = 0; i < visible.length; i++) {
+                  const id = visible[i];
+                  const pair = visible[i + 1];
+                  if ((id === 'next' && pair === 'events') || (id === 'events' && pair === 'next')) {
+                    rows.push(
+                      <div key={id + pair} className={`grid gap-6 ${id === 'next' ? 'xl:grid-cols-[.8fr_1.2fr]' : 'xl:grid-cols-[1.2fr_.8fr]'}`}>
+                        {blocks[id]}{blocks[pair]}
+                      </div>
+                    );
+                    i++;
+                  } else {
+                    rows.push(<div key={id}>{blocks[id]}</div>);
+                  }
+                }
+
+                const chip = (on: boolean) => `inline-flex min-h-[40px] items-center gap-2 rounded-full border px-4 text-[13px] transition-colors ${on ? 'border-primary bg-primary text-white' : 'border-primary/15 bg-white text-primary/70 hover:border-primary/40'}`;
+
+                return (
+                  <>
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                      {overviewEditing ? (
+                        <button type="button" onClick={() => setOverviewLayout(DEFAULT_OVERVIEW)} className="adm-quiet"><RotateCcw size={14} aria-hidden="true" />Как было</button>
+                      ) : null}
+                      <button type="button" onClick={() => setOverviewEditing(v => !v)} aria-expanded={overviewEditing} className={overviewEditing ? 'inline-flex min-h-[40px] items-center gap-2 rounded-full bg-primary px-5 text-[13px] font-semibold text-white' : 'adm-quiet'}>
+                        <SlidersHorizontal size={14} aria-hidden="true" />{overviewEditing ? 'Готово' : 'Настроить обзор'}
+                      </button>
+                    </div>
+
+                    {overviewEditing ? (
+                      <div className="border border-primary/10 bg-white p-5 md:p-7" role="region" aria-label="Настройка обзора">
+                        <div className="grid gap-8 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
+                          <div>
+                            <h3 className="font-serif text-2xl">Блоки</h3>
+                            <p className="mt-1 text-xs text-primary/50">Что показывать и в каком порядке.</p>
+                            <ul className="mt-4 space-y-2">
+                              {layout.blocks.map((id, index) => {
+                                const shown = !layout.hidden.includes(id);
+                                return (
+                                  <li key={id} className="adm-stat flex items-center gap-3 px-4 py-2.5">
+                                    <label className="flex flex-1 cursor-pointer items-center gap-3 text-sm">
+                                      <input type="checkbox" checked={shown} onChange={() => setLayout({ hidden: shown ? [...layout.hidden, id] : layout.hidden.filter(x => x !== id) })} />
+                                      <span className={shown ? '' : 'text-primary/40'}>{OVERVIEW_BLOCK_LABELS[id]}</span>
+                                    </label>
+                                    <button type="button" onClick={() => moveBlock(id, -1)} disabled={index === 0} aria-label={`Поднять: ${OVERVIEW_BLOCK_LABELS[id]}`} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary/15 disabled:opacity-30"><ArrowUp size={14} /></button>
+                                    <button type="button" onClick={() => moveBlock(id, 1)} disabled={index === layout.blocks.length - 1} aria-label={`Опустить: ${OVERVIEW_BLOCK_LABELS[id]}`} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-primary/15 disabled:opacity-30"><ArrowDown size={14} /></button>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                          <div className="space-y-7">
+                            <div>
+                              <h3 className="font-serif text-2xl">Цифры</h3>
+                              <div className="mt-3 flex flex-wrap gap-2">
+                                {allStats.map(id => {
+                                  const on = layout.stats.includes(id);
+                                  return <button key={id} type="button" aria-pressed={on} onClick={() => setLayout({ stats: toggle(layout.stats, id, allStats) })} className={chip(on)}>{OVERVIEW_STAT_LABELS[id]}</button>;
+                                })}
+                              </div>
+                            </div>
+                            <div>
+                              <h3 className="font-serif text-2xl">Быстрые действия</h3>
+                              <div className="mt-3 flex flex-wrap gap-2">
+                                {OVERVIEW_ACTIONS.map(({ id, title }) => {
+                                  const on = layout.actions.includes(id);
+                                  return <button key={id} type="button" aria-pressed={on} onClick={() => setLayout({ actions: toggle(layout.actions, id, allActions) })} className={chip(on)}>{title}</button>;
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <p className="mt-6 text-xs text-primary/45">Настройка хранится в этом браузере.</p>
+                      </div>
+                    ) : null}
+
+                    {rows.length ? rows : (
+                      <div className="border border-primary/10 bg-white p-8 text-center text-sm text-primary/55">Все блоки скрыты. Нажмите «Настроить обзор», чтобы вернуть нужные.</div>
+                    )}
+                  </>
+                );
+              })()}
             </section>
           );
         })() : null}
