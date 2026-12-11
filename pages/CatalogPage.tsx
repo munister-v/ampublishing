@@ -175,14 +175,13 @@ export const CatalogPage: React.FC = () => {
     <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
       
       {/* 1. CATALOG HEADER */}
-      <div className="border-b border-primary px-5 py-8 sm:p-6 md:p-12 bg-white flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-20">
+      <div className="border-b border-primary/15 px-5 py-8 sm:p-6 md:p-12 bg-white flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-20">
         <div>
-            <span className="font-mono text-[12px] uppercase tracking-widest text-gray-400 block mb-2">{t('catalog.archive_label')}</span>
-            <h1 className="text-5xl md:text-8xl font-serif uppercase leading-[0.9] text-primary break-words">
+            <h1 className="text-5xl md:text-7xl font-serif uppercase leading-[0.95] text-primary break-words">
                 {searchQuery ? t('catalog.title_search') : t('catalog.title_all')}
             </h1>
             <div className="flex items-center gap-4 mt-6">
-               <span className="font-mono text-xs bg-primary text-white px-2 py-1">
+               <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-primary/50">
                   {t('catalog.items_count', { count: filteredBooks.length })}
                </span>
                {(activeGenres.length > 0 || activeAuthors.length > 0 || minPrice || maxPrice) && (
@@ -196,7 +195,7 @@ export const CatalogPage: React.FC = () => {
         {/* Sort & View Tools (Desktop) */}
         <div className="flex gap-4 hidden md:flex">
             {/* View Toggle */}
-            <div className="flex border border-primary bg-white">
+            <div className="flex border border-primary/25 bg-white">
                 <button 
                     onClick={() => setViewMode('grid')}
                     className={`p-3 transition-colors ${viewMode === 'grid' ? 'bg-primary text-white' : 'text-primary hover:bg-gray-100'}`}
@@ -218,7 +217,7 @@ export const CatalogPage: React.FC = () => {
             <div className="relative">
                 <button 
                     onClick={() => setSortOpen(!sortOpen)}
-                    className="flex items-center gap-4 font-mono text-xs uppercase tracking-widest border border-primary px-6 py-3 hover:bg-primary hover:text-white transition-colors bg-white min-w-[220px] justify-between h-full"
+                    className="flex items-center gap-4 font-mono text-xs uppercase tracking-widest border border-primary/25 px-6 py-3 hover:bg-primary hover:text-white transition-colors bg-white min-w-[220px] justify-between h-full"
                 >
                     <span>{t('catalog.sort_by')}: <span className="font-bold ml-1">{t(`catalog.sort_options.${activeSort}`)}</span></span>
                     <ChevronDown size={14} className={`transition-transform ${sortOpen ? 'rotate-180' : ''}`} />

@@ -168,15 +168,14 @@ export const FestiveGreeting: React.FC<{ className?: string }> = ({ className })
   if (!isFestive()) return null;
   return (
     <span className={`font-serif text-[17px] normal-case italic tracking-normal text-accent ${className ?? ''}`}>
-      <span aria-hidden="true" className="mr-2 text-[12px] not-italic">✦</span>
       {t('festive.greeting') as string}
-      <span aria-hidden="true" className="ml-2 text-[12px] not-italic">✦</span>
     </span>
   );
 };
 
 /** Снег поверх всего сайта: лёгкая завеса за шапкой, не ловит клики. */
 export const SnowFall: React.FC = () => {
+  return null; // concept: снег только в первом экране
   if (!isFestive()) return null;
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[35]">
@@ -187,6 +186,7 @@ export const SnowFall: React.FC = () => {
 
 /** Цветная гирлянда под шапкой (кладётся внутрь fixed-шапки). */
 export const HeaderLights: React.FC = () => {
+  return null; // concept: шапка без гирлянды
   if (!isFestive()) return null;
   return (
     <div aria-hidden="true" className="lights">
@@ -260,5 +260,51 @@ export const SnowDrift: React.FC = () => {
       <circle cx="210" cy="17" r="1" fill="#F3E3BE" fillOpacity=".8" />
       <circle cx="330" cy="15" r="1.1" fill="#F3E3BE" fillOpacity=".8" />
     </svg>
+  );
+};
+
+const DAYS: Record<string, [string, string, string]> = {
+  ru: ['день', 'дня', 'дней'],
+  en: ['day', 'days', 'days'],
+  de: ['Tag', 'Tage', 'Tagen'],
+};
+const UNTIL: Record<string, string> = { ru: 'До Нового года', en: 'Until New Year', de: 'Bis Neujahr' };
+
+function daysLabel(n: number, lang: string): string {
+  const f = DAYS[lang] ?? DAYS.en;
+  if (lang === 'ru') {
+    const a = n % 10, b = n % 100;
+    return `${n} ${a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2]}`;
+  }
+  return `${n} ${n === 1 ? f[0] : f[1]}`;
+}
+
+/** Тонкая строка под первым экраном: поздравление, сколько дней до Нового года, ссылка на подарки. */
+export const NewYearLine: React.FC = () => {
+  const { t, language } = useApp();
+  if (!isFestive()) return null;
+  const now = new Date();
+  const left = now.getMonth() === 11 ? Math.ceil((new Date(now.getFullYear() + 1, 0, 1).getTime() - now.getTime()) / 864e5) : 0;
+  return (
+    <Link to="/catalog" className="group relative isolate block overflow-hidden border-b border-primary/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent">
+      <img src={`${import.meta.env.BASE_URL}images/winter/shishkin-1890.jpg`} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_58%] transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]" />
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,16,30,.82)_0%,rgba(8,16,30,.55)_55%,rgba(8,16,30,.2)_100%)]" />
+      <span className="flex min-h-[190px] flex-col items-start justify-center gap-6 px-5 pb-10 pt-8 md:min-h-[230px] md:flex-row md:items-center md:justify-between md:px-12 md:pb-8">
+        <span className="min-w-0">
+          <span className="block font-serif text-[1.9rem] leading-[1.05] text-white md:text-[3rem]">{t('festive.strip_title') as string}</span>
+          {left > 0 && (
+            <span className="mt-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+              <i aria-hidden="true" className="inline-block h-[5px] w-[5px] rotate-45 bg-accent" />
+              {UNTIL[language] ?? UNTIL.en} · {daysLabel(left, language)}
+            </span>
+          )}
+        </span>
+        <span className="flex shrink-0 items-center gap-3 rounded-full border border-white/40 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-white transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-primary">
+          {t('festive.strip_cta') as string}
+          <ArrowRight size={14} aria-hidden="true" />
+        </span>
+      </span>
+      <span aria-hidden="true" className="absolute bottom-2.5 right-5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/55 md:right-12">И. Шишкин · Зима · 1890</span>
+    </Link>
   );
 };

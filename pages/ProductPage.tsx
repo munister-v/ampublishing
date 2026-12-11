@@ -92,7 +92,7 @@ export const ProductPage: React.FC = () => {
         />
       )}
       {/* HEADER NAV */}
-      <div className="border-b border-primary px-4 py-2 flex justify-between items-center bg-white sticky top-[58px] md:top-[76px] z-20">
+      <div className="border-b border-primary/15 px-4 py-2 flex justify-between items-center bg-white sticky top-[58px] md:top-[76px] z-20">
          {/* Пришли с другой страницы сайта (главная, новости) — «Назад» возвращает туда же;
              по прямой ссылке остаётся ход в каталог. */}
          <Link
@@ -107,11 +107,11 @@ export const ProductPage: React.FC = () => {
          <span className="font-mono text-[12px]">{mainVariant?.isbn || ''}</span>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-primary">
+      <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-primary/15">
          
          {/* LEFT: IMAGE (Sticky) */}
-         <div className="lg:border-r border-primary bg-[#E8EDF2] relative h-[58vh] sm:h-[64vh] lg:h-[calc(100vh-120px)] lg:sticky lg:top-[120px] flex items-center justify-center p-5 md:p-8 lg:p-20 overflow-hidden">
-             <div className="relative w-full h-full shadow-[20px_20px_0px_0px_rgba(4,15,30,0.1)] border border-primary bg-white animate-fade-in p-3 md:p-4">
+         <div className="lg:border-r border-primary/15 bg-[#EDEBE4] relative h-[58vh] sm:h-[64vh] lg:h-[calc(100vh-120px)] lg:sticky lg:top-[120px] flex items-center justify-center p-5 md:p-8 lg:p-20 overflow-hidden">
+             <div className="relative h-full w-full animate-fade-in">
                 <img
                   src={book.coverUrl}
                   alt={book.title}
@@ -149,13 +149,13 @@ export const ProductPage: React.FC = () => {
                   <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[0.9] text-primary mb-6 break-words hyphens-auto">
                     {book.title}
                   </h1>
-                  <p className="text-lg md:text-xl font-serif italic text-gray-500 border-l-2 border-accent pl-6">
+                  <p className="text-lg md:text-xl font-mono text-[12px] uppercase tracking-[0.16em] text-primary/50">
                     {t('product.by_author')} {language === 'ru' ? (book.authorGenitive?.trim() || toGenitiveRu(book.author)) : book.author}
                   </p>
                </div>
 
                {/* Keep the only checkout action in the first information screen. */}
-               <div id="buy-box" className="border border-primary bg-[#F4F4F0] p-5 md:p-6 mb-10">
+               <div id="buy-box" className="mb-10">
                   <div className="flex flex-col gap-4">
                      {(hasLocalPrice || !shopifyLink) && <div className="flex justify-between items-baseline gap-4">
                         <span className="shrink-0 font-mono text-[12px] uppercase tracking-[0.18em] text-primary/55">{t('product.purchase')}</span>
@@ -201,9 +201,9 @@ export const ProductPage: React.FC = () => {
                </div>
 
                {specs.length > 0 && (
-                 <dl className="grid grid-cols-2 sm:grid-cols-3 border-t border-l border-primary">
+                 <dl className="grid grid-cols-2 border-t border-primary/15 sm:grid-cols-3">
                     {specs.map((s, i) => (
-                      <div key={i} className="border-r border-b border-primary p-5">
+                      <div key={i} className="border-b border-primary/10 py-5 pr-4">
                          <dt className="block text-[12px] uppercase text-gray-400 mb-2 tracking-widest">{s.label}</dt>
                          <dd className="font-mono text-base leading-tight">{s.value}</dd>
                       </div>
@@ -212,7 +212,7 @@ export const ProductPage: React.FC = () => {
                )}
 
                {secondaryPurchaseLinks.length > 0 ? (
-                 <section id="buy-elsewhere" className="border-t border-primary py-8 md:py-10 scroll-mt-32">
+                 <section id="buy-elsewhere" className="border-t border-primary/15 py-8 md:py-10 scroll-mt-32">
                     <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-4">
                        {t('product.buy_elsewhere_title')}
                     </p>
@@ -232,16 +232,6 @@ export const ProductPage: React.FC = () => {
                  </section>
                ) : null}
 
-               <section className="border-t border-primary py-8 md:py-10">
-                  <p className="font-mono text-[12px] uppercase tracking-[0.24em] text-accent mb-4">
-                     {t('product.payment_info_title')}
-                  </p>
-                  <div className="border border-primary bg-[#F4F4F0] p-6 md:p-8">
-                     <p className="text-lg leading-relaxed text-gray-700">
-                        {t('product.payment_info_text')}
-                     </p>
-                  </div>
-               </section>
             </div>
 
          </div>
@@ -249,11 +239,11 @@ export const ProductPage: React.FC = () => {
 
       {/* STORY SECTION */}
       {book.story && (book.story.quote || (book.story.about?.length ?? 0) > 0 || book.story.featureImageUrl) ? (
-        <div className="border-t border-primary bg-white">
+        <div className="border-t border-primary/15 bg-white">
 
           {/* Opening quote */}
           {book.story.quote ? (
-            <div className="border-b border-primary px-6 md:px-24 py-16 md:py-28">
+            <div className="border-b border-primary/15 px-6 md:px-24 py-16 md:py-28">
               <div className="max-w-4xl mx-auto text-center">
                 <span className="block font-serif text-6xl md:text-8xl leading-none text-accent mb-4 select-none">“</span>
                 <blockquote className="text-3xl md:text-5xl font-serif italic leading-snug text-primary">
@@ -268,15 +258,15 @@ export const ProductPage: React.FC = () => {
 
           {/* Feature image */}
           {book.story.featureImageUrl ? (
-            <div className="border-b border-primary">
+            <div className="border-b border-primary/15">
               <img src={book.story.featureImageUrl} alt={book.title} className="w-full max-h-[70vh] object-cover" loading="lazy" />
             </div>
           ) : null}
 
           {/* About */}
           {aboutParas.length > 0 ? (
-            <div className="border-b border-primary">
-              <div className="px-8 py-6 border-b border-primary">
+            <div className="border-b border-primary/15">
+              <div className="px-8 py-6 border-b border-primary/15">
                 <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.about_book')}</h2>
               </div>
               {/* Строка была ~123 знака — вдвое шире нормы чтения. Сузили меру,
@@ -319,8 +309,8 @@ export const ProductPage: React.FC = () => {
 
           {/* Themes */}
           {(book.story.themes?.length ?? 0) > 0 ? (
-            <div className="border-b border-primary">
-              <div className="px-8 py-6 border-b border-primary bg-primary text-white">
+            <div className="border-b border-primary/15">
+              <div className="px-8 py-6 border-b border-primary/15 bg-primary text-white">
                 <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-white/60">{t('product.themes')}</h2>
               </div>
               {/* Секция шла от края до края, пока соседние выровнены по общей
@@ -361,8 +351,8 @@ export const ProductPage: React.FC = () => {
           ) : null}
 
           {(book.story.excerpt?.length ?? 0) > 0 ? (
-            <div className="border-b border-primary">
-              <div className="px-8 py-6 border-b border-primary flex flex-wrap items-baseline justify-between gap-3">
+            <div className="border-b border-primary/15">
+              <div className="px-8 py-6 border-b border-primary/15 flex flex-wrap items-baseline justify-between gap-3">
                 <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.excerpt')}</h2>
                 <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-gray-300">
                   {book.title}
@@ -421,8 +411,8 @@ export const ProductPage: React.FC = () => {
 
           {/* Author bio */}
           {(book.story.authorBio?.length ?? 0) > 0 ? (
-            <div className="border-b border-primary">
-              <div className="px-8 py-6 border-b border-primary">
+            <div className="border-b border-primary/15">
+              <div className="px-8 py-6 border-b border-primary/15">
                 <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.author_section')}</h2>
               </div>
               {/* Набрано как аннотация, а не как отрывок. Правило по странице
@@ -456,8 +446,8 @@ export const ProductPage: React.FC = () => {
               const reviews = book.story!.reviews!;
               const single = reviews.length === 1;
               return (
-                <div className="border-b border-primary">
-                  <div className="px-8 py-6 border-b border-primary">
+                <div className="border-b border-primary/15">
+                  <div className="px-8 py-6 border-b border-primary/15">
                     <h2 className="font-mono text-[12px] uppercase tracking-[0.22em] text-gray-400">{t('product.reviews')}</h2>
                   </div>
                   {single ? (
@@ -470,7 +460,7 @@ export const ProductPage: React.FC = () => {
                   ) : (
                     <div className={`grid grid-cols-1 sm:grid-cols-2 ${reviews.length >= 3 ? 'xl:grid-cols-3' : ''}`}>
                       {reviews.map((review, i) => (
-                        <div key={i} className="p-8 md:p-10 border-b sm:border-r border-primary last:border-r-0">
+                        <div key={i} className="p-8 md:p-10 border-b sm:border-r border-primary/15 last:border-r-0">
                           <p className="font-serif text-[1.15rem] leading-[1.7] italic mb-6 text-primary/85">«{review.quote}»</p>
                           <p className="font-mono text-[12px] uppercase tracking-widest text-gray-400">— {review.author}</p>
                         </div>
@@ -484,7 +474,7 @@ export const ProductPage: React.FC = () => {
 
           {/* Order note */}
           {book.story.orderNote ? (
-            <div className="p-8 md:p-16 border-b border-primary bg-[#F4F4F0]">
+            <div className="p-8 md:p-16 border-b border-primary/15 bg-[#F4F4F0]">
               <p className="text-sm text-gray-600 leading-relaxed max-w-2xl">{book.story.orderNote}</p>
             </div>
           ) : null}
@@ -493,11 +483,11 @@ export const ProductPage: React.FC = () => {
       ) : null}
 
       {relatedBooks.length > 0 ? (
-        <div className="border-t border-primary">
-           <div className="p-4 border-b border-primary bg-accent text-primary">
+        <div className="border-t border-primary/15">
+           <div className="p-4 border-b border-primary/15 bg-accent text-primary">
               <h3 className="font-mono text-xs uppercase tracking-widest">{t('product.you_may_like')}</h3>
            </div>
-           <div className="grid grid-cols-2 md:grid-cols-4 border-b border-primary">
+           <div className="grid grid-cols-2 md:grid-cols-4 border-b border-primary/15">
               {relatedBooks.map(rb => (
                  <ProductCard key={rb.id} book={rb} />
               ))}

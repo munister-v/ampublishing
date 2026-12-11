@@ -94,7 +94,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
             href={shopifyLink.url}
             onClick={handleShopClick}
             aria-label={`${actionLabel}: ${book.title}`}
-            className="min-h-[52px] w-full px-5 py-3 bg-primary text-white hover:bg-accent hover:text-primary transition-colors duration-300 flex items-center justify-center gap-2 text-xs uppercase font-bold tracking-[0.16em] border-t border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
+            className="flex min-h-[48px] w-full items-center gap-2 border-t border-primary/10 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-primary/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
           >
             {actionLabel}
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -105,91 +105,53 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
   }
 
   return (
-    <article className="group relative h-full w-full bg-white border-r border-b border-primary transition-all duration-300 hover:z-20 md:desktop-lift flex flex-col">
+    <article className="group relative flex h-full w-full flex-col border-b border-r border-primary/10 bg-white/60 transition-colors duration-300 hover:bg-white">
       <Link
         to={getBookPath(book)}
         onClick={handleCardClick}
-        className="flex flex-col flex-1 pressable focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
+        className="pressable flex flex-1 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
       >
-        <div className="flex justify-between items-center px-4 py-3 border-b border-primary bg-white text-[12px] font-mono uppercase tracking-wider text-gray-500">
-          <div className="flex gap-3">
-            {mainVariant?.isbn && <span className="text-primary font-bold">{mainVariant.isbn}</span>}
-            {mainVariant?.isbn && <span className="hidden sm:inline text-primary/20">|</span>}
-            <span className={mainVariant?.isbn ? 'hidden sm:inline' : ''}>{book.details.year}</span>
-          </div>
-          <span className={(book.variants || []).length > 1 ? 'text-accent' : ''}>
-            {formatLabel(mainVariant.format, language)}
-          </span>
-        </div>
-
-        <div className="relative w-full aspect-[3/4] border-b border-primary overflow-hidden bg-[#F4F4F0] perspective-1000">
-          <div className="absolute top-3 left-3 z-20 flex flex-col gap-2 items-start pointer-events-none">
+        <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F4F4F0]">
+          <div className="pointer-events-none absolute left-3 top-3 z-20 flex flex-col items-start gap-2">
             {book.isPreorder && (
-              <span className="bg-accent text-white px-2 py-1 text-[12px] font-bold uppercase tracking-widest shadow-sm">
-                {t('common.preorder_badge')}
-              </span>
-            )}
-            {book.badges.includes('new') && (
-              <span className="bg-primary text-white px-2 py-1 text-[12px] font-bold uppercase tracking-widest shadow-sm">
-                {t('common.badge_new')}
-              </span>
+              <span className="bg-accent px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary">{t('common.preorder_badge')}</span>
             )}
             {book.badges.includes('bestseller') && (
-              <span className="bg-white text-primary border border-primary px-2 py-1 text-[12px] font-bold uppercase tracking-widest shadow-sm">
-                {t('common.badge_hit')}
-              </span>
+              <span className="bg-white/90 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary">{t('common.badge_hit')}</span>
             )}
           </div>
 
-          <div className="w-full h-full transform transition-transform duration-700 group-hover:scale-105">
+          <div className="h-full w-full transform transition-transform duration-700 group-hover:scale-[1.03]">
             <FadeImage
               src={book.coverUrl}
               alt={book.title}
-              className={`w-full h-full object-cover transition-all duration-[700ms] ease-out-quart ${isSoldOut ? 'opacity-50 saturate-50' : 'saturate-100 group-hover:saturate-110'}`}
+              className={`h-full w-full object-cover transition-all duration-[700ms] ease-out-quart ${isSoldOut ? 'opacity-50 saturate-50' : ''}`}
             />
           </div>
 
           {isSoldOut && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/40 backdrop-blur-[2px] z-10 pointer-events-none">
-              <div className="bg-primary text-white px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] border-2 border-white shadow-lg">
-                {t('common.sold_out')}
-              </div>
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-white/40 backdrop-blur-[2px]">
+              <div className="bg-primary px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-white">{t('common.sold_out')}</div>
             </div>
           )}
         </div>
 
-        <div className="p-5 flex flex-col flex-1 justify-between gap-4 bg-white relative">
-          <div>
-            <h3 className="text-2xl font-serif leading-[1.0] mb-2 group-hover:text-accent transition-colors duration-300 line-clamp-2 min-h-[2em]">
-              {book.title}
-            </h3>
-            <p className="font-mono text-[12px] uppercase tracking-[0.15em] text-gray-500 mb-4 truncate">
-              {t('product.by_author')} <span className="text-primary font-bold">{book.author}</span>
-            </p>
-          </div>
-
-          <div className="pt-4 border-t border-gray-100 flex items-end justify-between gap-4">
+        <div className="flex flex-1 flex-col gap-3 px-5 pb-3 pt-5">
+          <h3 className="line-clamp-2 font-serif text-[1.45rem] leading-[1.08]">{book.title}</h3>
+          <p className="truncate font-mono text-[11px] uppercase tracking-[0.16em] text-primary/50">{book.author}</p>
+          <div className="mt-auto flex items-end justify-between gap-4 pt-2">
             <div>
               {hasLocalPrice && book.oldPrice ? (
-                <span className="block text-xs text-gray-500 line-through decoration-red-500 decoration-1 mb-0.5">
-                  {book.oldPrice.toFixed(2)} {region.currency}
-                </span>
+                <span className="mb-0.5 block text-xs text-primary/45 line-through">{book.oldPrice.toFixed(2)} {region.currency}</span>
               ) : null}
-              {priceLabel ? <span className={`block leading-none ${hasLocalPrice ? 'font-serif text-xl font-medium' : 'font-mono text-[12px] uppercase tracking-wider text-primary/60'}`}>
-                {priceLabel}
-              </span> : null}
+              {hasLocalPrice && priceLabel ? <span className="block font-serif text-xl font-medium leading-none">{priceLabel}</span> : null}
             </div>
-
             {isLowStock ? (
-              <div className="flex items-center gap-1 text-[12px] uppercase font-bold text-red-600 tracking-wider mb-1">
+              <span className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-red-600">
                 <AlertCircle size={11} aria-hidden="true" />
-                <span>{t('common.last_stock', { count: book.stock })}</span>
-              </div>
-            ) : (
-              <div className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300" aria-hidden="true">
-                <ArrowUpRight className="text-gray-500 group-hover:text-white transition-colors" size={15} />
-              </div>
-            )}
+                {t('common.last_stock', { count: book.stock })}
+              </span>
+            ) : null}
           </div>
         </div>
       </Link>
@@ -199,10 +161,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
           href={shopifyLink.url}
           onClick={handleShopClick}
           aria-label={`${actionLabel}: ${book.title}`}
-          className="min-h-[52px] w-full px-4 py-3 bg-primary text-white hover:bg-accent hover:text-primary transition-colors duration-300 flex items-center justify-center gap-2 text-[12px] uppercase font-bold tracking-[0.14em] border-t border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
+          className="flex min-h-[48px] items-center gap-2 px-5 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-primary/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
         >
           {actionLabel}
-          <ArrowUpRight size={15} aria-hidden="true" />
+          <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       )}
     </article>
