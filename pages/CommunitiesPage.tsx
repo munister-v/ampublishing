@@ -254,7 +254,6 @@ export const CommunitiesPage: React.FC = () => {
                             {[l.followers != null ? `${nf.format(l.followers)} ${l.group ? plural(l.followers, 'участник', 'участника', 'участников') : plural(l.followers, 'подписчик', 'подписчика', 'подписчиков')}` : '', l.closed ? 'закрытая группа' : '', l.last ? `пост ${date(l.last)}` : ''].filter(Boolean).join(' · ')}
                           </span>
                         </span>
-                        <ArrowUpRight size={15} className="shrink-0 text-primary/40 group-hover:text-primary" aria-hidden="true" />
                       </a>
                     </li>
                   ))}
@@ -318,7 +317,7 @@ export const CommunitiesPage: React.FC = () => {
         <div className="mt-6 flex flex-wrap gap-3">
           {[['Telegram', 'https://t.me/ampublishingberlin'], ['Instagram', 'https://www.instagram.com/am.publishing/'], ['Почта', 'mailto:am.hybridpublishing@gmail.com']].map(([label, href]) => (
             <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 border border-accent px-5 text-[13px] font-bold uppercase tracking-[0.16em] text-accent hover:bg-accent hover:text-primary">
-              {label} <ArrowUpRight size={15} aria-hidden="true" />
+              {label}
             </a>
           ))}
         </div>

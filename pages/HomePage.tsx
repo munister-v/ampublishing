@@ -122,7 +122,7 @@ export const HomePage: React.FC = () => {
       </div>
       {to ? (
         <Link to={to} className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 transition-colors hover:text-primary">
-          {cta} <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          {cta}
         </Link>
       ) : null}
     </div>
@@ -168,8 +168,8 @@ export const HomePage: React.FC = () => {
                   <p className="mt-1.5 font-mono text-[11.5px] uppercase tracking-[0.14em] text-primary/65">{heroBook.author}</p>
                   {heroBook.price > 0 ? <p className="mt-4 font-serif text-2xl leading-none">{heroBook.price.toFixed(2)} €</p> : null}
                   <div className="mt-5 flex flex-wrap gap-2">
-                    <Link to={`/product/${heroBook.id}`} className="btn btn-sm btn-dark">{t('product.about_book')} <ArrowRight size={14} aria-hidden="true" /></Link>
-                    {(() => { const shop = getShopifyPurchaseLink(heroBook); return shop ? <a href={shop.url} className="btn btn-sm btn-line">{heroBook.isPreorder ? t('common.preorder_badge') : t('product.buy_short')} <ArrowUpRight size={14} aria-hidden="true" /></a> : null; })()}
+                    <Link to={`/product/${heroBook.id}`} className="btn btn-sm btn-dark">{t('product.about_book')}</Link>
+                    {(() => { const shop = getShopifyPurchaseLink(heroBook); return shop ? <a href={shop.url} className="btn btn-sm btn-line">{heroBook.isPreorder ? t('common.preorder_badge') : t('product.buy_short')}</a> : null; })()}
                   </div>
                   {heroPool.length > 1 ? (
                     <div className="mt-6 flex items-center gap-2 border-t border-primary/10 pt-4" role="group" aria-label={t('home.new_arrivals') as string}>
@@ -212,12 +212,11 @@ export const HomePage: React.FC = () => {
             })()}
             <p className="mt-7 max-w-[30rem] text-[17px] leading-relaxed text-primary/75 md:text-lg">{String(t('home.hero_subtitle')).replace(/\s*\n\s*/g, ' ')}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link to="/catalog" className="btn btn-dark">{t('nav.catalog')} <ArrowRight size={15} aria-hidden="true" /></Link>
+              <Link to="/catalog" className="btn btn-dark">{t('nav.catalog')}</Link>
               <Link to="/our-authors" className="btn btn-line">{t('nav.our_authors')}</Link>
             </div>
             <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="group mt-7 inline-flex min-h-[44px] items-center gap-2 self-start text-[12px] font-semibold uppercase tracking-[0.14em] text-primary/70 transition-colors hover:text-primary">
               <span className="border-b border-primary/25 pb-0.5 transition-colors group-hover:border-primary">{t('home.hero_app_cta')}</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             {heroBook ? (
               <div style={{ ['--rx' as string]: '16px' }} className="rx mt-8 flex items-center justify-between gap-4 bg-white/70 p-4 ring-1 ring-primary/10 lg:hidden">
@@ -239,7 +238,6 @@ export const HomePage: React.FC = () => {
           <span className="truncate font-mono text-[12px] uppercase tracking-[0.14em] text-primary/65 group-hover:text-primary">
             <b className="font-bold text-primary">{t('home.premiere_label')}</b> «{premiere.title}» · {premiereDate} · {t('home.premiere_open')}
           </span>
-          <ArrowRight size={16} className="shrink-0 text-primary/40 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         </Link>
       )}
 
@@ -358,7 +356,7 @@ export const HomePage: React.FC = () => {
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-primary/65 md:text-[17px]">{t('home.manuscript_text')}</p>
           </Reveal>
           <div className="px-5 pb-14 sm:px-12 md:col-span-4 md:pb-20 md:pr-12">
-            <Link to="/services" className={`${pill} bg-primary text-white hover:bg-secondary`}>{t('home.manuscript_cta')} <ArrowRight size={14} aria-hidden="true" /></Link>
+            <Link to="/services" className={`${pill} bg-primary text-white hover:bg-secondary`}>{t('home.manuscript_cta')}</Link>
           </div>
         </div>
       </section>

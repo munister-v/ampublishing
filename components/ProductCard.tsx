@@ -97,7 +97,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
             className="flex min-h-[48px] w-full items-center gap-2 border-t border-primary/10 px-5 py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
           >
             {actionLabel}
-            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         )}
       </article>
@@ -155,7 +154,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
         {shopifyLink ? (
           <a href={shopifyLink.url} onClick={handleShopClick} aria-label={`${actionLabel}: ${book.title}`} className="btn btn-sm btn-line">
             {book.isPreorder ? t('common.preorder_badge') : t('product.buy_short')}
-            <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         ) : null}
       </div>

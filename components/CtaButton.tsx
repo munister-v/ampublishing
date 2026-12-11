@@ -34,7 +34,6 @@ export const CtaButton: React.FC<Props> = ({ children, variant = 'solid', to, hr
     <>
       <span className="flex flex-1 items-center px-6 py-4 text-left text-[13px] font-bold uppercase leading-tight tracking-[0.14em] sm:px-8">{children}</span>
       <span aria-hidden="true" className={`flex w-14 shrink-0 items-center justify-center border-l ${CELL[variant]}`}>
-        {href ? <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /> : <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />}
       </span>
     </>
   );

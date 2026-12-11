@@ -31,7 +31,6 @@ const StoreCard: React.FC<{ store: Store; country: string; openLabel: string }> 
           {store.logo ? <span className="block font-serif text-lg leading-snug">{store.name}</span> : null}
           <span className="block truncate font-mono text-[12px] uppercase tracking-[0.14em] text-primary/65">{store.city || host(store.url)}</span>
         </span>
-        <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-primary/45 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
       </span>
     </a>
   </li>
@@ -90,7 +89,6 @@ export const WhereToBuyPage: React.FC = () => {
             className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-primary px-6 font-mono text-[12px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-secondary"
           >
             {t('nav.catalog')}
-            <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </section>
       </div>

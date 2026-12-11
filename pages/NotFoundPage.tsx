@@ -31,7 +31,7 @@ export const NotFoundPage: React.FC = () => {
                    to="/" 
                    className="inline-flex items-center gap-2 border border-white px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-white hover:text-primary transition-colors animate-fade-up delay-300"
                  >
-                    <ArrowLeft size={16} /> {t('error.not_found.back')}
+ {t('error.not_found.back')}
                  </Link>
             </div>
         </div>

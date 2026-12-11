@@ -211,7 +211,7 @@ export function BookSpread({
             disabled={page >= pages - 1}
             className="font-mono text-[12px] uppercase tracking-[0.2em] text-primary/60 transition-colors hover:text-accent disabled:opacity-25 disabled:hover:text-primary/60"
           >
-            {labels.next} →
+            {labels.next}
           </button>
         </div>
       )}

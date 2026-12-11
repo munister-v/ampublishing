@@ -62,7 +62,6 @@ const ServiceBlock: React.FC<{
           className="inline-flex items-center gap-3 border border-primary px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-primary hover:text-white transition-colors group"
         >
           {ctaLabel}
-          <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
         </a>
         <Link
           to={`/services/order?service=${encodeURIComponent(item.id)}`}
@@ -267,7 +266,6 @@ export const ServicesPage: React.FC = () => {
                 className="inline-flex items-center gap-3 bg-accent text-primary px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white transition-colors"
               >
                 {services.ctaLabel}
-                <ArrowRight size={14} />
               </a>
               <Link
                 to="/services/order"

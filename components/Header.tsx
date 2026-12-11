@@ -181,7 +181,6 @@ export const Header: React.FC = () => {
               className="ml-1 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-accent hover:text-primary md:h-11 md:px-5"
             >
               {t('nav.shop')}
-              <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
             </a>
 
             <button
@@ -213,7 +212,7 @@ export const Header: React.FC = () => {
                     placeholder={t('nav.search')}
                     className="w-full bg-transparent text-5xl md:text-7xl font-serif uppercase text-white placeholder:text-white/20 outline-none pb-4 border-b border-white/30 focus:border-accent transition-colors"
                   />
-                  <button type="submit" className="absolute right-0 bottom-6 text-accent hover:text-white transition-colors">
+                  <button type="submit" aria-label={t('nav.search') as string} className="absolute right-0 bottom-6 text-accent hover:text-white transition-colors">
                      <ArrowRight size={48} />
                   </button>
                 </div>
@@ -278,7 +277,6 @@ export const Header: React.FC = () => {
                     className={({ isActive }) => `flex min-h-[60px] items-center justify-between border-b border-primary/10 font-serif text-[2rem] leading-none transition-colors ${isActive ? 'text-[#8A6A36]' : 'hover:text-[#8A6A36]'}`}
                   >
                     {t(item.labelKey)}
-                    <ArrowRight size={18} className="text-primary/30" aria-hidden="true" />
                   </NavLink>
                 </li>
               ))}
@@ -293,7 +291,6 @@ export const Header: React.FC = () => {
                 className="btn btn-dark w-full"
               >
                 {t('nav.shop')}
-                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <div className="mt-6 flex items-center justify-center gap-2" role="group" aria-label="Language">
                 {(['ru', 'en', 'de'] as const).map(lang => (

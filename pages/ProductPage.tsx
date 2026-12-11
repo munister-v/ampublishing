@@ -32,7 +32,7 @@ export const ProductPage: React.FC = () => {
         <p className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-6">404</p>
         <h1 className="font-serif text-3xl md:text-4xl text-primary mb-8">{t('product.not_found')}</h1>
         <Link to="/catalog" className="inline-flex min-h-[48px] items-center gap-2 border border-primary px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-primary hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-          <ArrowLeft size={16} aria-hidden="true" /> {t('product.back_to_catalog')}
+ {t('product.back_to_catalog')}
         </Link>
       </div>
     );
@@ -102,7 +102,7 @@ export const ProductPage: React.FC = () => {
             }}
             className="flex min-h-[44px] items-center gap-2 text-[12px] uppercase font-bold hover:text-accent"
          >
-            <ArrowLeft size={12} /> {(window.history.state?.idx ?? 0) > 0 ? t('product.back_previous') : t('product.back_to_catalog')}
+ {(window.history.state?.idx ?? 0) > 0 ? t('product.back_previous') : t('product.back_to_catalog')}
          </Link>
          <span className="font-mono text-[12px]">{mainVariant?.isbn || ''}</span>
       </div>

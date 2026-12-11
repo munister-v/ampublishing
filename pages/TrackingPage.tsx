@@ -71,7 +71,7 @@ export const TrackingPage: React.FC = () => {
             disabled={!trimmed}
             className="w-full bg-primary text-white py-5 text-xs uppercase font-bold tracking-[0.2em] hover:bg-accent transition-colors flex items-center justify-center gap-3 disabled:opacity-50"
           >
-            {t('tracking.submit')} <ArrowRight size={16} />
+            {t('tracking.submit')}
           </button>
 
           <p className="text-xs text-gray-500 leading-relaxed">

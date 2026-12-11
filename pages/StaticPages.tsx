@@ -548,7 +548,7 @@ export const AboutPage: React.FC = () => {
             <p className="mt-7 text-white/60 text-lg leading-relaxed max-w-2xl">{copy('cta_text', 'cta_text')}</p>
           </div>
           <Link to="/services" className="min-h-12 inline-flex items-center justify-center gap-4 border border-white/30 px-7 py-4 font-mono text-[12px] uppercase tracking-[0.2em] hover:bg-white hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors">
-            {copy('cta_button', 'cta_button')} <ArrowRight size={16} />
+            {copy('cta_button', 'cta_button')}
           </Link>
         </div>
       </section>
@@ -635,7 +635,7 @@ export const NewsPage: React.FC = () => {
         <p className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-6">404</p>
         <h1 className="font-serif text-3xl md:text-4xl text-primary mb-8">{L.notFound}</h1>
         <Link to="/media" className="inline-flex items-center gap-2 border border-primary px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-primary hover:text-white transition-colors">
-          <ArrowLeft size={16} /> {L.back}
+ {L.back}
         </Link>
       </div>
     );
@@ -647,7 +647,7 @@ export const NewsPage: React.FC = () => {
     <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       <article className="container mx-auto px-6 py-16 md:py-24 max-w-3xl">
         <Link to="/media" className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-accent transition-colors mb-6">
-          <ArrowLeft size={14} /> {L.back}
+ {L.back}
         </Link>
         <time
           dateTime={item.date}

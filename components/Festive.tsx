@@ -245,7 +245,6 @@ export const FestiveStrip: React.FC = () => {
           <span className="mt-0.5 block font-mono text-[12px] uppercase tracking-[0.16em] text-[#F3E3BE]/75">{t('festive.strip_cta') as string}</span>
         </span>
       </span>
-      <ArrowRight size={20} className="relative shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
     </Link>
   );
 };
@@ -301,7 +300,6 @@ export const NewYearLine: React.FC = () => {
         </span>
         <span className="flex shrink-0 items-center gap-3 rounded-full border border-white/40 px-5 py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-white transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-primary">
           {t('festive.strip_cta') as string}
-          <ArrowRight size={14} aria-hidden="true" />
         </span>
       </span>
       <span aria-hidden="true" className="absolute bottom-2.5 right-5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55 md:right-12">А. Саврасов · Зимний пейзаж · 1871</span>

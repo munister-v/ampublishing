@@ -1319,7 +1319,7 @@ export const RadioPage: React.FC = () => {
       errAudio: 'Ошибка', micSettings: 'Настройки микрофона', micOn: 'Включить микрофон',
       defaultMic: 'Микрофон по умолчанию', micHint: 'Перезапустите эфир после изменений.',
       micDenied: 'Доступ запрещён', micGrant: 'Разрешить микрофон', micLevel: 'Уровень сигнала',
-      tuneIn: 'Слушать эфир →', pinned: 'Закреплено',
+      tuneIn: 'Слушать эфир', pinned: 'Закреплено',
       typeChat: 'Чат', typeAnnouncement: 'Анонс', typePodcast: 'Подкаст',
       metaTitle: 'Заголовок…', metaDesc: 'Описание…', metaUrl: 'Ссылка (https://…)',
       metaImage: 'Обложка (URL изображения)…',
@@ -1354,7 +1354,7 @@ export const RadioPage: React.FC = () => {
       errAudio: 'Error', micSettings: 'Microphone', micOn: 'Enable microphone',
       defaultMic: 'Default microphone', micHint: 'Restart the stream after changes.',
       micDenied: 'Access denied', micGrant: 'Allow microphone', micLevel: 'Signal level',
-      tuneIn: 'Tune in →', pinned: 'Pinned',
+      tuneIn: 'Tune in', pinned: 'Pinned',
       typeChat: 'Chat', typeAnnouncement: 'Announcement', typePodcast: 'Podcast',
       metaTitle: 'Title…', metaDesc: 'Description…', metaUrl: 'Link (https://…)',
       metaImage: 'Cover image URL…',
@@ -1389,7 +1389,7 @@ export const RadioPage: React.FC = () => {
       errAudio: 'Fehler', micSettings: 'Mikrofon', micOn: 'Mikrofon aktivieren',
       defaultMic: 'Standardmikrofon', micHint: 'Stream nach Änderungen neu starten.',
       micDenied: 'Zugriff verweigert', micGrant: 'Mikrofon erlauben', micLevel: 'Signalpegel',
-      tuneIn: 'Reinhören →', pinned: 'Angeheftet',
+      tuneIn: 'Reinhören', pinned: 'Angeheftet',
       typeChat: 'Chat', typeAnnouncement: 'Ankündigung', typePodcast: 'Podcast',
       metaTitle: 'Titel…', metaDesc: 'Beschreibung…', metaUrl: 'Link (https://…)',
       metaImage: 'Cover-Bild URL…',
@@ -1675,7 +1675,7 @@ export const RadioPage: React.FC = () => {
               <span className="w-px h-3 bg-primary/15" />
               <button onClick={audio.toggleAir}
                 className={`whitespace-nowrap font-mono text-[12px] uppercase tracking-[0.2em] transition-colors ${audio.onAir ? 'text-accent' : 'text-primary/60 hover:text-accent'}`}>
-                {audio.onAir ? L.leaveAir : L.goOnAir} →
+                {audio.onAir ? L.leaveAir : L.goOnAir}
               </button>
               <span className="w-px h-3 bg-primary/15" />
               <button onClick={shareRadio} aria-label={shared ? L.linkCopied : L.share} title={shared ? L.linkCopied : L.share}
@@ -1723,7 +1723,7 @@ export const RadioPage: React.FC = () => {
               </div>
               {guest.url && (
                 <a href={guest.url} target="_blank" rel="noopener noreferrer"
-                  className="inline-block mt-3 font-mono text-[12px] uppercase tracking-[0.2em] text-accent hover:underline">{L.more} →</a>
+                  className="inline-block mt-3 font-mono text-[12px] uppercase tracking-[0.2em] text-accent hover:underline">{L.more}</a>
               )}
             </>
           )}
@@ -1871,7 +1871,7 @@ export const RadioPage: React.FC = () => {
                 <div className="min-w-0">
                   <p className="font-serif text-lg leading-tight">{latestPodcast.meta_title || '—'}</p>
                   {latestPodcast.meta_description && <p className="text-xs text-primary/60 line-clamp-1">{latestPodcast.meta_description}</p>}
-                  <p className="font-mono text-[12.5px] uppercase tracking-widest text-accent mt-1.5">{L.listenWord} →</p>
+                  <p className="font-mono text-[12.5px] uppercase tracking-widest text-accent mt-1.5">{L.listenWord}</p>
                 </div>
               </div>
             </div>
@@ -1884,7 +1884,6 @@ export const RadioPage: React.FC = () => {
               <p className="font-mono text-[12.5px] uppercase tracking-[0.25em] mb-1.5">{L.weInTelegram}</p>
               <p className="text-sm text-primary/70 group-hover:text-primary transition-colors">{tgHandle}</p>
             </div>
-            <span className="text-accent text-lg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
           </a>
         </aside>
       </section>
