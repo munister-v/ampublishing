@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, ExternalLink, ImagePlus, Loader2, Plus, Save, Trash2 } from 'lucide-react';
 import { contentStore } from '../services/contentStore';
+import { useApp } from '../AppContext';
+import type { Book } from '../types';
 import {
   allCountryCodes, countryName, EUROPE, loadStores, normalizeStores, Store, StoreCountry, StoresFile, STORES_PATH,
 } from '../services/stores';
 
-// Админка → «Где купить»: страны и магазины в них (логотип, ссылка, город).
+// Админка → «Где купить»: страны и магазины в них (логотип, ссылка, город, наши книги в магазине).
 // Сохранение пишет public/content/stores.json в репозиторий; сайт обновится после выкладки.
 
 type Props = { onToast: (message: string, kind?: 'success' | 'error') => void };
@@ -72,7 +74,13 @@ const StoreRow: React.FC<{
   onMove: (d: number) => void;
   onRemove: () => void;
   onToast: Props['onToast'];
-}> = ({ store, index, total, onChange, onMove, onRemove, onToast }) => {
+  books: Book[];
+}> = ({ store, index, total, onChange, onMove, onRemove, onToast, books }) => {
+  const picked = new Set(store.books ?? []);
+  const toggleBook = (id: string, on: boolean) => {
+    const next = books.map(b => b.id).filter(x => (x === id ? on : picked.has(x)));
+    onChange({ books: next });
+  };
   const [uploading, setUploading] = useState(false);
   const fileId = `logo-${store.id}`;
 
@@ -132,6 +140,23 @@ const StoreRow: React.FC<{
             ) : null}
           </span>
         </label>
+        {books.length ? (
+          <fieldset className="space-y-2 sm:col-span-2">
+            <legend className="text-[11px] uppercase tracking-wider text-gray-500">Наши книги в этом магазине</legend>
+            <div className="flex flex-wrap gap-2">
+              {books.map(b => {
+                const on = picked.has(b.id);
+                return (
+                  <label key={b.id} className={`flex cursor-pointer items-center gap-2 border px-2 py-1.5 text-sm focus-within:outline focus-within:outline-2 focus-within:outline-primary ${on ? 'border-primary bg-white' : 'border-gray-300 bg-white/60 text-gray-500'}`}>
+                    <input type="checkbox" className="h-4 w-4" checked={on} onChange={e => toggleBook(b.id, e.target.checked)} />
+                    {b.coverUrl ? <img src={b.coverUrl} alt="" className="h-9 w-6 object-cover" /> : null}
+                    <span className="max-w-[180px] truncate">{b.title}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        ) : null}
         <label className="flex items-center gap-2 text-sm sm:col-span-2">
           <input type="checkbox" className="h-4 w-4" checked={!!store.hidden} onChange={e => onChange({ hidden: e.target.checked })} />
           Скрыть на сайте
@@ -148,6 +173,7 @@ const StoreRow: React.FC<{
 };
 
 export const StoresEditor: React.FC<Props> = ({ onToast }) => {
+  const { books } = useApp();
   const [data, setData] = useState<StoresFile | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -221,6 +247,8 @@ export const StoresEditor: React.FC<Props> = ({ onToast }) => {
             if (s.logo) o.logo = s.logo;
             if (s.city?.trim()) o.city = s.city.trim();
             if (s.hidden) o.hidden = true;
+            const ids = (s.books ?? []).filter(id => books.some(b => b.id === id));
+            if (ids.length) o.books = ids;
             return o;
           }),
         })),
@@ -294,6 +322,7 @@ export const StoresEditor: React.FC<Props> = ({ onToast }) => {
                   onMove={d => update(list => list.map((x, k) => (k === ci ? { ...x, stores: move(x.stores, si, d) } : x)))}
                   onRemove={() => removeStore(ci, si)}
                   onToast={onToast}
+                  books={books}
                 />
               ))}
             </ul>
