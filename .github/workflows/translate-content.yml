@@ -50,5 +50,10 @@ jobs:
             echo "No translation changes."
           else
             git commit -m "ci(translate): sync EN/DE from RU"
-            git push
+            # Админка может сохранить ещё раз, пока идёт перевод: подтягиваем и пробуем снова.
+            for i in 1 2 3 4 5; do
+              git pull --rebase -X theirs origin main && git push && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
           fi

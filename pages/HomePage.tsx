@@ -33,6 +33,7 @@ export const HomePage: React.FC = () => {
   const HERO_SLOT_MS = 20 * 60_000;
   const [heroSlot, setHeroSlot] = useState(() => Math.floor(Date.now() / HERO_SLOT_MS));
   const [heroPick, setHeroPick] = useState<number | null>(null);
+  const [titleScale, setTitleScale] = useState(1);
   useEffect(() => {
     const id = window.setInterval(() => setHeroSlot(Math.floor(Date.now() / HERO_SLOT_MS)), 30_000);
     return () => window.clearInterval(id);
@@ -202,7 +203,7 @@ export const HomePage: React.FC = () => {
                 ))}
               </div>
             ) : null}
-            {fest && <p className="pointer-events-none absolute bottom-4 right-5 hidden font-mono text-[11px] uppercase tracking-[0.16em] text-primary/70 lg:block">И. Шишкин · Зима · 1890</p>}
+            {fest && <p className="pointer-events-none absolute bottom-4 right-5 hidden text-[12px] text-primary/70 lg:block">{({ ru: 'Иван Шишкин. Зима, 1890', en: 'Ivan Shishkin. Winter, 1890', de: 'Iwan Schischkin. Winter, 1890' } as Record<string, string>)[language] ?? 'Ivan Shishkin. Winter, 1890'}</p>}
           </div>
 
           <div className="relative z-10 flex flex-col justify-center px-5 pb-12 pt-4 md:px-12 lg:col-span-5 lg:py-20 xl:pl-20">
@@ -213,9 +214,14 @@ export const HomePage: React.FC = () => {
               const rest = cut > 0 ? full.slice(cut + 1) : '';
               return (
                 <div className="relative mt-4 w-full max-w-[34rem] lg:max-w-[40rem]">
-                  <PressTitle first={first} second={rest || undefined} className="w-full" />
+                  <PressTitle first={first} second={rest || undefined} className="w-full" onFit={setTitleScale} />
                   {/* печать стоит в пустом углу над «с собой», краем заходит на строки, как штемпель на оттиске */}
-                  <PressSeal text={t('home.established') as string} className="absolute right-[-1%] top-[-12%] aspect-square w-[33%] mix-blend-multiply sm:right-[3%] lg:right-[1%] lg:top-[-14%] lg:w-[31%]" />
+                  <div
+                    className="absolute right-[-1%] top-[-12%] aspect-square w-[33%] mix-blend-multiply sm:right-[3%] lg:right-[1%] lg:top-[-14%] lg:w-[31%]"
+                    style={titleScale < 1 ? { transform: `translateY(${-(1 - titleScale) * 70}%) scale(${titleScale})`, transformOrigin: '100% 0' } : undefined}
+                  >
+                    <PressSeal text={t('home.established') as string} className="block h-full w-full" />
+                  </div>
                 </div>
               );
             })()}
