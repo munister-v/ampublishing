@@ -448,3 +448,4 @@
 .admin-ui main [class~="gap-px"][class~="bg-primary/10"] > [class~="bg-primary"] { border-color: transparent; }
 .admin-ui .adm-auto { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 @media (max-width: 420px) { .admin-ui .adm-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.admin-ui .adm-toolbar { border-radius: 22px !important; box-shadow: 0 6px 20px rgba(14, 23, 38, .04); }

@@ -292,10 +292,9 @@ export const ServicesEditor: React.FC<{
   return (
     <div className="space-y-6">
       {/* ── Панель действий ── */}
-      <div className="bg-white border border-primary/10 p-5 flex flex-col xl:flex-row xl:items-center gap-4 justify-between sticky top-0 z-20">
+      <div className="adm-toolbar bg-white border border-primary/10 px-5 py-3 flex flex-col lg:flex-row lg:items-center gap-3 justify-between sticky top-0 z-20">
         <div>
-          <h3 className="text-3xl font-serif leading-none">Услуги</h3>
-          <p className="mt-2 text-xs text-gray-500">
+          <p className="text-sm text-primary/60">
             Страница <span className="font-mono">/services</span> · язык редактирования:{' '}
             <b>{LANG_LABEL[language]}</b>
             {dirty[language] ? <span className="ml-2 text-amber-600 font-mono">● несохранённые изменения · CTRL+S</span> : null}

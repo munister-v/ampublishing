@@ -3529,10 +3529,7 @@ export const AdminPage: React.FC = () => {
           <div className="space-y-8">
             <section className="bg-white border border-primary/10 p-6 md:p-8">
               <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
-                <div>
-                  <h3 className="text-3xl font-serif">Наши авторы</h3>
-                  <p className="mt-2 text-sm text-gray-500">Карточки авторов на странице /our-authors и на главной.</p>
-                </div>
+                <p className="text-sm text-primary/60">Карточки авторов на странице /our-authors и на главной.</p>
                 <button onClick={handleSaveAuthors} className="px-4 py-3 bg-primary text-white hover:bg-accent hover:text-primary flex items-center gap-2 text-xs uppercase tracking-widest">
                   {savingKey === 'authors' ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                   Сохранить авторов
@@ -3712,14 +3709,11 @@ export const AdminPage: React.FC = () => {
           };
           return (
             <div className="space-y-8">
-              <div className="bg-white border border-primary/10 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h2 className="text-3xl font-serif">О нас</h2>
-                  <p className="text-xs text-gray-400 font-mono mt-1 uppercase tracking-widest">ampublishing.org/about · язык: {selectedLanguage.toUpperCase()}</p>
-                </div>
+              <div className="adm-toolbar sticky top-0 z-20 bg-white border border-primary/10 px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-sm text-primary/60">Страница /about · язык: {selectedLanguage.toUpperCase()}</p>
                 <div className="flex gap-3 items-center">
                   <a href="https://ampublishing.org/about" target="_blank" rel="noopener noreferrer" className="px-4 py-3 text-xs uppercase tracking-[0.18em] border border-gray-300 hover:bg-gray-50">
-                    Preview ↗
+                    Открыть страницу ↗
                   </a>
                   <button
                     onClick={handleSaveAll}

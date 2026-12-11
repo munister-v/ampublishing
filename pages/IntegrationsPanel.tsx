@@ -268,10 +268,9 @@ export const IntegrationsPanel: React.FC<{
   return (
     <div className="space-y-6">
       {/* Шапка */}
-      <div className="bg-white border border-primary/10 p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 sticky top-0 z-20">
+      <div className="adm-toolbar bg-white border border-primary/10 px-5 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sticky top-0 z-20">
         <div>
-          <h3 className="text-3xl font-serif leading-none">Интеграции</h3>
-          <p className="mt-2 text-xs text-gray-500">
+          <p className="text-sm text-primary/60">
             Shopify · заявки · аналитика
             {dirty ? <span className="ml-2 text-amber-600 font-mono">● несохранённые изменения</span> : null}
           </p>
