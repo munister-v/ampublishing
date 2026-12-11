@@ -428,3 +428,21 @@
 .admin-ui *::-webkit-scrollbar-track { background: transparent; }
 .admin-ui *::-webkit-scrollbar-thumb { background: rgba(14, 23, 38, .22); border-radius: 8px !important; }
 .admin-ui .adm-aside { scrollbar-width: thin; scrollbar-color: rgba(14, 23, 38, .22) transparent; }
+.admin-ui .adm-stat { background: #fff; border: 1px solid rgba(14, 23, 38, .1); border-radius: 18px !important; transition: border-color .18s, transform .18s, box-shadow .18s; }
+.admin-ui .adm-stat:hover { border-color: rgba(14, 23, 38, .3); box-shadow: 0 10px 24px rgba(14, 23, 38, .06); }
+.admin-ui .adm-next { background: #EFE4CC; border-radius: 22px !important; }
+.admin-ui .adm-list { display: grid; gap: 4px; padding: 8px; }
+.admin-ui .adm-row { border-radius: 16px !important; }
+.admin-ui .adm-row:hover { background: #F8F6F0; }
+.admin-ui .adm-row.is-on { background: #F1EBDD; }
+.admin-ui main [class~="border-primary"]:not(button):not(a):not(input) { border-color: rgba(14, 23, 38, .12); }
+.admin-ui main [class~="border-2"] { border-width: 1px; }
+.admin-ui main input[type="date"], .admin-ui main input[type="datetime-local"] { padding-right: 14px; }
+.admin-ui main button[class~="border"]:not(.adm-stat):not(.adm-row):not([class~="uppercase"]) { border-radius: 14px !important; }
+.admin-ui main button[class~="border-primary"]:not([class~="bg-primary"]):not([class~="uppercase"]), .admin-ui main label[class~="border-primary"] { border-color: rgba(14, 23, 38, .28); border-radius: 18px !important; }
+.admin-ui main a[class~="border"], .admin-ui main button[class~="bg-primary"], .admin-ui main a[class~="bg-primary"], .admin-ui main button[class~="bg-accent"] { border-radius: 999px !important; }
+.admin-ui main button[class~="bg-primary"]:disabled { background-color: rgba(14, 23, 38, .25); }
+/* сетки «через 1px» превращаются в отдельные карточки */
+.admin-ui main [class~="gap-px"][class~="bg-primary/10"] { gap: 12px; background: transparent; border: 0; }
+.admin-ui main [class~="gap-px"][class~="bg-primary/10"] > * { border-radius: 18px !important; border: 1px solid rgba(14, 23, 38, .1); }
+.admin-ui main [class~="gap-px"][class~="bg-primary/10"] > [class~="bg-primary"] { border-color: transparent; }

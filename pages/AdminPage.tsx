@@ -2266,7 +2266,7 @@ export const AdminPage: React.FC = () => {
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="bg-primary px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-white">{selectedLanguage.toUpperCase()}</span>
+                  <span className="rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white">{selectedLanguage.toUpperCase()}</span>
                   {activeTab === 'books' || activeTab === 'news' ? (
                     activeEditorDirty ? (
                       <span className="inline-flex items-center gap-1.5 border border-amber-300 bg-amber-50 px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-amber-800">
@@ -2277,15 +2277,11 @@ export const AdminPage: React.FC = () => {
                         <CheckCircle size={11} aria-hidden="true" /> Актуально
                       </span>
                     )
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 border border-primary/15 bg-[#F8F8F5] px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-gray-600">
-                      Раздел открыт
-                    </span>
-                  )}
+                  ) : null}
                 </div>
                 <h1 id="admin-section-title" className="mt-3 font-serif text-4xl leading-none md:text-5xl">{currentTabMeta.title}</h1>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-500">{currentTabMeta.description}</p>
-                {lastDraftSavedAt ? <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-gray-400">Локальный черновик: {lastDraftSavedAt}</p> : null}
+                {lastDraftSavedAt && (activeTab === 'books' || activeTab === 'news') ? <p className="mt-2 text-xs text-primary/45">Черновик в браузере: {lastDraftSavedAt}</p> : null}
               </div>
               <div className="flex flex-wrap gap-2">
                 <a href="/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-primary/20 px-4 py-3 text-[10px] font-bold uppercase tracking-widest hover:border-primary hover:bg-[#F8F8F5]">
@@ -2321,40 +2317,6 @@ export const AdminPage: React.FC = () => {
         ) : null}
 
         {database && activeTab === 'command' ? (() => {
-          const totalBooks = database[selectedLanguage].books.length;
-          const totalNews = database[selectedLanguage].news.length;
-          const linkedBooks = database[selectedLanguage].books.filter(book => Boolean(getShopifyPurchaseLink(book))).length;
-          const preorderBooks = database[selectedLanguage].books.filter(book => book.isPreorder).length;
-          const hasErrors = Object.keys(copyJsonErrors).length || Object.keys(bookJsonErrors).length ||
-            (!isNewBook && bookRequiredErrors.length) ||
-            (!isNewNews && newsRequiredErrors.length);
-          return (
-            <div className="adm-tiles mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
-              <div className="bg-white border border-primary/10 p-4 flex-1 min-w-[110px]">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Книги</p>
-                <p className="mt-1 font-serif text-3xl">{totalBooks}</p>
-              </div>
-              <div className="bg-white border border-primary/10 p-4 flex-1 min-w-[110px]">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Мероприятия</p>
-                <p className="mt-1 font-serif text-3xl">{totalNews}</p>
-              </div>
-              <div className="bg-white p-4">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Shopify-ссылки</p>
-                <p className="mt-1 font-serif text-3xl">{linkedBooks}<span className="text-base text-gray-400">/{totalBooks}</span></p>
-              </div>
-              <div className="bg-white p-4">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Предзаказ</p>
-                <p className="mt-1 font-serif text-3xl">{preorderBooks}</p>
-              </div>
-              <div className={`${hasErrors ? 'bg-red-50' : 'bg-white'} p-4`}>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Контент</p>
-                <p className={`mt-1 font-serif text-2xl ${hasErrors ? 'text-red-600' : 'text-green-700'}`}>{hasErrors ? 'Ошибки' : 'ОК'}</p>
-              </div>
-            </div>
-          );
-        })() : null}
-
-        {database && activeTab === 'command' ? (() => {
           const catalog = database[selectedLanguage];
           const now = Date.now();
           const draftNews = catalog.news.filter(item => item.draft).length;
@@ -2364,13 +2326,6 @@ export const AdminPage: React.FC = () => {
           const missingShopify = catalog.books.filter(book => !getShopifyPurchaseLink(book));
           const incompleteBooks = catalog.books.filter(book => !book.coverUrl || !book.description || !book.title || !book.author);
           const preorderBooks = catalog.books.filter(book => book.isPreorder);
-          const readiness = Math.min(100,
-            (catalog.books.length ? 22 : 0) +
-            (catalog.news.length ? 14 : 0) +
-            (incompleteBooks.length === 0 ? 24 : 8) +
-            (missingShopify.length === 0 ? 28 : 8) +
-            (lastPublishedAt ? 12 : 4)
-          );
           const nextAction = newLeadsCount
               ? { title: `Ответить на ${newLeadsCount} новых заявок`, detail: 'Горячие обращения из раздела услуг ждут обработки.', tab: 'integrations' as AdminTab, label: 'Открыть заявки' }
               : missingShopify.length
@@ -2381,95 +2336,66 @@ export const AdminPage: React.FC = () => {
 
           return (
             <section className="space-y-6 pb-12">
-              <div className="relative overflow-hidden bg-primary text-white border border-primary min-h-[360px]">
-                <div className="absolute inset-0 opacity-30 pointer-events-none" style={{ background: 'radial-gradient(circle at 82% 18%, rgba(205,242,79,.42), transparent 31%), radial-gradient(circle at 62% 84%, rgba(255,255,255,.14), transparent 34%)' }} />
-                <div className="relative grid lg:grid-cols-[1.35fr_.65fr] min-h-[360px]">
-                  <div className="p-7 md:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/15">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.24em] font-mono text-white/55">
-                        <span className="inline-flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-accent animate-pulse" /> Publishing intelligence</span>
-                        <span>Live workspace</span>
-                      </div>
-                      <h1 className="font-serif text-5xl md:text-7xl leading-[.92] mt-8 max-w-3xl">Издательство<br /><span className="text-accent italic">в одном кадре.</span></h1>
-                      <p className="mt-7 max-w-xl text-sm md:text-base text-white/65 leading-relaxed">Каталог, материалы, заявки и готовность сайта собраны в одном редакционном пространстве. Заказы, оплата и доставка полностью ведутся в Shopify.</p>
-                      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">Быстрый поиск — <kbd className="border border-white/20 px-1.5 py-0.5 text-white/70">⌘K</kbd> · подсказки — <kbd className="border border-white/20 px-1.5 py-0.5 text-white/70">?</kbd></p>
-                    </div>
-                    <button onClick={() => setActiveTab(nextAction.tab)} className="mt-9 min-h-12 w-fit inline-flex items-center gap-3 bg-accent text-primary px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] hover:bg-white focus:outline-none focus:ring-4 focus:ring-accent/30 transition-colors">
-                      {nextAction.label}<ArrowRight size={16} />
-                    </button>
-                  </div>
-                  <div className="p-7 md:p-10 flex flex-col justify-between bg-white/[.035]">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-white/50">Publishing readiness</p>
-                      <div className="flex items-end gap-3 mt-5"><span className="font-serif text-8xl leading-none text-accent">{readiness}</span><span className="pb-2 text-xl text-white/40">/100</span></div>
-                      <div className="h-1.5 bg-white/10 mt-6 overflow-hidden"><div className="h-full bg-accent transition-all duration-500" style={{ width: `${readiness}%` }} /></div>
-                      <p className="mt-4 text-sm leading-relaxed text-white/60">{readiness >= 85 ? 'Контур готов к активному продвижению.' : readiness >= 65 ? 'Хорошая база. Осталось закрыть несколько операционных точек.' : 'Есть критические элементы, требующие внимания.'}</p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-px bg-white/10 border border-white/10 mt-8">
-                      <div className="bg-primary/80 p-4"><p className="text-[9px] uppercase tracking-widest text-white/40">Shopify</p><p className="mt-2 font-serif text-xl">{linkedBooks.length}/{catalog.books.length}</p></div>
-                      <div className="bg-primary/80 p-4"><p className="text-[9px] uppercase tracking-widest text-white/40">Предзаказ</p><p className="mt-2 font-serif text-xl">{preorderBooks.length}</p></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid xl:grid-cols-[1.25fr_.75fr] gap-6">
-                <div className="bg-white border border-primary/10">
-                  <div className="p-6 md:p-8 border-b border-primary/10 flex items-start justify-between gap-4">
-                    <div><p className="text-[10px] uppercase tracking-[0.2em] font-mono text-gray-400">Editorial pulse</p><h2 className="font-serif text-3xl mt-2">Редакционный конвейер</h2></div>
-                    <CalendarDays size={22} className="text-gray-300" />
-                  </div>
-                  <div className="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-primary/10">
-                    {[['Черновики', draftNews, 'Требуют редакторского решения'], ['Запланировано', scheduledNews, 'Ждут момента публикации'], ['Опубликовано', liveNews, 'Работают на аудиторию']].map(([label, value, detail], index) => (
-                      <button key={String(label)} onClick={() => setActiveTab('news')} className="min-h-[180px] p-6 text-left hover:bg-[#F8F8F4] focus:outline-none focus:ring-4 focus:ring-inset focus:ring-accent/40 transition-colors group">
-                        <span className="font-mono text-[10px] text-gray-400">0{index + 1}</span>
-                        <p className="font-serif text-5xl mt-6">{value}</p>
-                        <p className="font-bold text-sm mt-4">{label}</p>
-                        <p className="text-xs text-gray-400 mt-1 leading-relaxed">{detail}</p>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-[#E9D9B7] border border-primary/10 p-6 md:p-8 flex flex-col justify-between">
-                  <div className="flex items-center justify-between"><span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-mono"><Target size={14} /> Следующее действие</span><span className="text-[10px] font-mono uppercase tracking-widest opacity-50">Priority 01</span></div>
-                  <div className="py-10"><h2 className="font-serif text-4xl leading-tight">{nextAction.title}</h2><p className="mt-4 text-sm leading-relaxed text-primary/60">{nextAction.detail}</p></div>
-                  <button onClick={() => setActiveTab(nextAction.tab)} className="min-h-12 border-t border-primary/20 pt-4 flex items-center justify-between text-xs uppercase font-bold tracking-[0.16em] hover:text-white focus:outline-none focus:ring-4 focus:ring-primary/15">{nextAction.label}<ArrowRight size={16} /></button>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-px bg-primary/10 border border-primary/10">
+              <div className="adm-tiles grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
                 {[
-                  { label: 'Shopify подключён', value: linkedBooks.length, sub: `${missingShopify.length} без ссылки`, icon: <Store size={17} />, tab: 'books' as AdminTab },
-                  { label: 'Новые заявки', value: newLeadsCount, sub: 'из формы услуг', icon: <TrendingUp size={17} />, tab: 'integrations' as AdminTab },
-                  { label: 'Неполные карточки', value: incompleteBooks.length, sub: incompleteBooks[0]?.title || 'всё заполнено', icon: <AlertTriangle size={17} />, tab: 'books' as AdminTab },
-                  { label: 'Каталог', value: catalog.books.length, sub: `${catalog.news.length} материалов`, icon: <BookOpen size={17} />, tab: 'books' as AdminTab },
+                  { label: 'Книги', value: String(catalog.books.length), sub: preorderBooks.length ? `предзаказ: ${preorderBooks.length}` : 'в каталоге', tab: 'books' as AdminTab, warn: false },
+                  { label: 'Мероприятия', value: String(catalog.news.length), sub: draftNews ? `черновиков: ${draftNews}` : 'все опубликованы', tab: 'news' as AdminTab, warn: false },
+                  { label: 'Ссылки Shopify', value: `${linkedBooks.length}/${catalog.books.length}`, sub: missingShopify.length ? `без ссылки: ${missingShopify.length}` : 'у всех книг', tab: 'books' as AdminTab, warn: missingShopify.length > 0 },
+                  { label: 'Заявки', value: String(newLeadsCount), sub: newLeadsCount ? 'новые, ждут ответа' : 'новых нет', tab: 'integrations' as AdminTab, warn: newLeadsCount > 0 },
+                  { label: 'Карточки', value: String(incompleteBooks.length), sub: incompleteBooks.length ? `неполные: ${incompleteBooks[0]?.title}` : 'всё заполнено', tab: 'books' as AdminTab, warn: incompleteBooks.length > 0 },
                 ].map(item => (
-                  <button key={item.label} onClick={() => setActiveTab(item.tab)} className="min-h-[150px] bg-white p-6 text-left hover:bg-[#F8F8F4] focus:outline-none focus:ring-4 focus:ring-inset focus:ring-accent/40 transition-colors">
-                    <div className="flex items-center justify-between text-gray-400"><span className="text-[10px] uppercase tracking-[0.18em]">{item.label}</span>{item.icon}</div>
-                    <p className="font-serif text-5xl mt-5">{item.value}</p><p className="text-xs text-gray-400 mt-2 truncate">{item.sub}</p>
+                  <button key={item.label} type="button" onClick={() => changeAdminTab(item.tab)} className="adm-stat min-h-[118px] p-5 text-left last:col-span-2 md:last:col-span-1">
+                    <span className="flex items-center gap-2 text-[13px] text-primary/55">{item.warn ? <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" /> : null}{item.label}</span>
+                    <span className="mt-3 block font-serif text-4xl leading-none">{item.value}</span>
+                    <span className="mt-2 block truncate text-xs text-primary/45">{item.sub}</span>
                   </button>
                 ))}
               </div>
 
-              <div className="bg-white border border-primary/10">
-                <div className="p-6 md:p-8 border-b border-primary/10"><p className="text-[10px] uppercase tracking-[0.2em] font-mono text-gray-400">Быстрый старт</p><h2 className="font-serif text-3xl mt-2">Что редактируем сейчас?</h2></div>
-                <div className="adm-tiles adm-pad grid md:grid-cols-3 xl:grid-cols-5 gap-3">
-                  <button onClick={() => setActiveTab('books')} className="min-h-[140px] bg-white p-6 text-left hover:bg-[#F8F8F4] focus:ring-4 focus:ring-inset focus:ring-accent/35">
-                    <BookOpen size={20} className="text-accent" /><p className="mt-6 font-serif text-2xl">Книгу</p><p className="mt-2 text-xs leading-relaxed text-gray-500">Карточка, обложка и ссылка Shopify.</p>
+              <div className="grid gap-6 xl:grid-cols-[.8fr_1.2fr]">
+                <div className="adm-next flex flex-col justify-between gap-6 p-6 md:p-8">
+                  <div>
+                    <p className="text-[13px] text-primary/60">Следующий шаг</p>
+                    <h2 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">{nextAction.title}</h2>
+                    <p className="mt-3 text-sm leading-relaxed text-primary/60">{nextAction.detail}</p>
+                  </div>
+                  <button type="button" onClick={() => changeAdminTab(nextAction.tab)} className="inline-flex min-h-[46px] w-fit items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-[#1b2a44]">
+                    {nextAction.label}<ArrowRight size={16} aria-hidden="true" />
                   </button>
-                  <button onClick={() => setActiveTab('news')} className="min-h-[140px] bg-white p-6 text-left hover:bg-[#F8F8F4] focus:ring-4 focus:ring-inset focus:ring-accent/35">
-                    <Newspaper size={20} className="text-accent" /><p className="mt-6 font-serif text-2xl">Материал</p><p className="mt-2 text-xs leading-relaxed text-gray-500">Новость, событие или анонс.</p>
-                  </button>
-                  <a href={SHOPIFY_STORE_URL} target="_blank" rel="noopener noreferrer" className="min-h-[140px] bg-white p-6 text-left hover:bg-[#F8F8F4] focus:ring-4 focus:ring-inset focus:ring-accent/35">
-                    <Store size={20} className="text-accent" /><p className="mt-6 font-serif text-2xl">Shopify</p><p className="mt-2 text-xs leading-relaxed text-gray-500">Товары, заказы, оплата и доставка.</p>
-                  </a>
-                  <button onClick={() => setActiveTab('seo')} className="min-h-[140px] bg-white p-6 text-left hover:bg-[#F8F8F4] focus:ring-4 focus:ring-inset focus:ring-accent/35">
-                    <Search size={20} className="text-accent" /><p className="mt-6 font-serif text-2xl">SEO</p><p className="mt-2 text-xs leading-relaxed text-gray-500">Аудит, превью в Google и Telegram.</p>
-                  </button>
-                  <button onClick={() => setActiveTab('history')} className="min-h-[140px] bg-white p-6 text-left hover:bg-[#F8F8F4] focus:ring-4 focus:ring-inset focus:ring-accent/35">
-                    <History size={20} className="text-accent" /><p className="mt-6 font-serif text-2xl">История</p><p className="mt-2 text-xs leading-relaxed text-gray-500">Что менялось и откат правки.</p>
-                  </button>
+                </div>
+
+                <div className="border border-primary/10 bg-white p-6 md:p-8">
+                  <div className="flex items-center justify-between gap-4">
+                    <h2 className="font-serif text-3xl">Мероприятия и новости</h2>
+                    <button type="button" onClick={() => changeAdminTab('news')} className="adm-quiet">Открыть</button>
+                  </div>
+                  <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+                    {([['Черновики', draftNews], ['Запланировано', scheduledNews], ['Опубликовано', liveNews]] as [string, number][]).map(([label, value]) => (
+                      <button key={label} type="button" onClick={() => changeAdminTab('news')} className="adm-stat p-4 text-left sm:p-5">
+                        <span className="block font-serif text-4xl leading-none">{value}</span>
+                        <span className="mt-2 block text-sm text-primary/60">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h2 className="mb-3 px-1 font-serif text-2xl">Быстрые действия</h2>
+                <div className="adm-tiles grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+                  {[
+                    { icon: <BookOpen size={19} />, title: 'Книга', text: 'Карточка, обложка и ссылка Shopify.', tab: 'books' as AdminTab },
+                    { icon: <Newspaper size={19} />, title: 'Мероприятие', text: 'Новость, встреча или анонс.', tab: 'news' as AdminTab },
+                    { icon: <Store size={19} />, title: 'Где купить', text: 'Магазины и наши книги в них.', tab: 'stores' as AdminTab },
+                    { icon: <Search size={19} />, title: 'SEO', text: 'Превью в Google и Telegram.', tab: 'seo' as AdminTab },
+                    { icon: <History size={19} />, title: 'История', text: 'Что менялось и откат правки.', tab: 'history' as AdminTab },
+                  ].map(item => (
+                    <button key={item.title} type="button" onClick={() => changeAdminTab(item.tab)} className="adm-stat p-5 text-left">
+                      <span className="text-accent-hover">{item.icon}</span>
+                      <span className="mt-4 block font-serif text-2xl leading-none">{item.title}</span>
+                      <span className="mt-2 block text-xs leading-relaxed text-primary/50">{item.text}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
             </section>
@@ -2573,7 +2499,7 @@ export const AdminPage: React.FC = () => {
                 </div>
                 <p className="text-[10px] leading-relaxed text-gray-400">Готовность: название, автор, обложка, описание и Shopify-ссылка.</p>
               </div>
-              <div className="divide-y divide-gray-100">
+              <div className="adm-list">
                 {filteredAdminBooks.map(book => {
                   const readiness = getBookEditorReadiness(book);
                   return (
@@ -2581,7 +2507,7 @@ export const AdminPage: React.FC = () => {
                     key={book.id}
                     onClick={() => selectAdminBook(book.id)}
                     aria-current={selectedBookId === book.id ? 'true' : undefined}
-                    className={`w-full min-h-[84px] text-left p-3 hover:bg-gray-50 flex gap-3 items-center border-l-2 ${selectedBookId === book.id ? 'bg-[#F5F2EB] border-accent' : 'border-transparent'}`}
+                    className={`adm-row w-full min-h-[84px] text-left p-3 flex gap-3 items-center ${selectedBookId === book.id ? 'is-on' : ''}`}
                   >
                     {book.coverUrl ? (
                       <img src={book.coverUrl} alt="" className="w-10 h-14 object-cover flex-shrink-0 border border-gray-100" />
@@ -2625,10 +2551,11 @@ export const AdminPage: React.FC = () => {
             <section className="admin-editor overflow-hidden bg-white border border-primary/10 p-4 md:p-6">
               {bookDraft ? (
                 <div className="space-y-8">
-                  <div className="sticky top-0 z-20 bg-white -mx-4 px-4 py-4 md:-mx-6 md:px-6 border-b border-gray-100 flex flex-col lg:flex-row justify-between lg:items-center gap-3">
-                    <div>
-                      <h3 className="text-3xl font-serif">Редактор книги</h3>
-                      {bookDirty && <span className="text-[10px] font-mono text-amber-600 uppercase tracking-widest">● Есть несохранённые изменения · Ctrl+S</span>}
+                  <div className="sticky top-0 z-20 bg-white -mx-4 px-4 py-4 md:-mx-6 md:px-6 border-b border-gray-100 flex flex-col 2xl:flex-row justify-between 2xl:items-center gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[13px] text-primary/50">Редактор книги</p>
+                      <h3 className="mt-0.5 truncate text-3xl font-serif">{bookDraft.title || 'Новая книга'}</h3>
+                      {bookDirty && <span className="text-xs text-amber-700">● Есть несохранённые изменения · Ctrl+S</span>}
                     </div>
                     <div className="flex flex-wrap gap-2 items-center">
                       {deleteConfirm === `book:${bookDraft.id}` ? (
@@ -3205,13 +3132,13 @@ export const AdminPage: React.FC = () => {
                   className="w-full border border-gray-200 px-3 py-2 text-xs bg-[#F8F8F5] outline-none focus:border-primary"
                 />
               </div>
-              <div className="divide-y divide-gray-100">
+              <div className="adm-list">
                 {filteredAdminNews.map(item => (
                   <button
                     key={item.id}
                     onClick={() => selectAdminNews(item.id)}
                     aria-current={selectedNewsId === item.id ? 'true' : undefined}
-                    className={`w-full min-h-[80px] border-l-2 p-4 text-left hover:bg-gray-50 ${selectedNewsId === item.id ? 'border-accent bg-[#F5F2EB]' : 'border-transparent'}`}
+                    className={`adm-row w-full min-h-[80px] p-4 text-left ${selectedNewsId === item.id ? 'is-on' : ''}`}
                   >
                     <div className="flex gap-3">
                       {item.imageUrl ? <img src={item.imageUrl} alt="" className="h-12 w-12 shrink-0 border border-primary/10 object-cover" /> : <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-dashed border-primary/20 bg-[#F8F8F5] font-mono text-[9px] text-gray-400">NO IMG</span>}
@@ -3236,10 +3163,11 @@ export const AdminPage: React.FC = () => {
             <section className="overflow-hidden bg-white border border-primary/10 p-4 md:p-6">
               {newsDraft ? (
                 <div className="space-y-6">
-                  <div className="sticky top-0 z-10 -mx-4 flex flex-col justify-between gap-3 border-b border-gray-100 bg-white px-4 py-4 md:-mx-6 md:px-6 lg:flex-row lg:items-center">
-                    <div>
-                      <h3 className="text-3xl font-serif">Редактор новости</h3>
-                      {newsDirty && <span className="text-[10px] font-mono text-amber-600 uppercase tracking-widest">● НЕСОХРАНЁННЫЕ ИЗМЕНЕНИЯ · CTRL+S</span>}
+                  <div className="sticky top-0 z-10 -mx-4 flex flex-col justify-between gap-3 border-b border-gray-100 bg-white px-4 py-4 md:-mx-6 md:px-6 2xl:flex-row 2xl:items-center">
+                    <div className="min-w-0">
+                      <p className="text-[13px] text-primary/50">Редактор мероприятия</p>
+                      <h3 className="mt-0.5 truncate text-3xl font-serif">{newsDraft.title || 'Новое мероприятие'}</h3>
+                      {newsDirty && <span className="text-xs text-amber-700">● Есть несохранённые изменения · Ctrl+S</span>}
                     </div>
                     <div className="flex flex-wrap gap-2 items-center">
                       {deleteConfirm === `news:${newsDraft.id}` ? (
