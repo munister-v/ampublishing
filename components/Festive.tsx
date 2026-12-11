@@ -279,30 +279,31 @@ function daysLabel(n: number, lang: string): string {
 }
 
 /** Тонкая строка под первым экраном: поздравление, сколько дней до Нового года, ссылка на подарки. */
+const PAINTING_CAPTION: Record<string, string> = {
+  ru: 'Алексей Саврасов. Зимний пейзаж, 1871',
+  en: 'Alexei Savrasov. Winter Landscape, 1871',
+  de: 'Alexei Sawrassow. Winterlandschaft, 1871',
+};
+
 export const NewYearLine: React.FC = () => {
   const { t, language } = useApp();
   if (!isFestive()) return null;
   const now = new Date();
   const left = now.getMonth() === 11 ? Math.ceil((new Date(now.getFullYear() + 1, 0, 1).getTime() - now.getTime()) / 864e5) : 0;
   return (
-    <Link to="/catalog" className="group relative isolate block overflow-hidden border-b border-primary/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent">
-      <img src={`${import.meta.env.BASE_URL}images/winter/savrasov-1871.jpg`} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[35%_64%] transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]" />
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,16,30,.85)_0%,rgba(8,16,30,.55)_50%,rgba(8,16,30,.1)_100%)]" />
-      <span className="flex min-h-[190px] flex-col items-start justify-center gap-6 px-5 pb-10 pt-8 md:min-h-[230px] md:flex-row md:items-center md:justify-between md:px-12 md:pb-8">
-        <span className="min-w-0">
-          <span className="block font-serif text-[1.9rem] leading-[1.05] text-white md:text-[3rem]">{t('festive.strip_title') as string}</span>
-          {left > 0 && (
-            <span className="mt-4 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.18em] text-white/70">
-              <i aria-hidden="true" className="inline-block h-[5px] w-[5px] rotate-45 bg-accent" />
-              {UNTIL[language] ?? UNTIL.en} · {daysLabel(left, language)}
-            </span>
-          )}
-        </span>
-        <span className="flex shrink-0 items-center gap-3 rounded-full border border-white/40 px-5 py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-white transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-primary">
-          {t('festive.strip_cta') as string}
-        </span>
-      </span>
-      <span aria-hidden="true" className="absolute bottom-2.5 right-5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55 md:right-12">А. Саврасов · Зимний пейзаж · 1871</span>
-    </Link>
+    <section className="relative isolate overflow-hidden bg-primary text-white" aria-labelledby="ny-title">
+      <img src={`${import.meta.env.BASE_URL}images/winter/savrasov-1871.jpg`} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[35%_64%]" />
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,16,30,.15)_0%,rgba(8,16,30,.75)_100%)] md:bg-[linear-gradient(90deg,rgba(8,16,30,.8)_0%,rgba(8,16,30,.45)_55%,rgba(8,16,30,.15)_100%)]" />
+      <div className="flex min-h-[300px] flex-col justify-end gap-7 px-5 pb-10 pt-16 md:min-h-[320px] md:flex-row md:items-end md:justify-between md:px-12 md:pb-14">
+        <div className="min-w-0">
+          <h2 id="ny-title" className="max-w-[13ch] font-serif text-[2.3rem] leading-[1.02] tracking-[-0.01em] md:text-[3.6rem]">{t('festive.strip_title') as string}</h2>
+          {left > 0 ? (
+            <p className="mt-4 text-[15px] text-white/75 md:text-base">{UNTIL[language] ?? UNTIL.en} {daysLabel(left, language)}</p>
+          ) : null}
+        </div>
+        <Link to="/catalog" className="btn btn-light shrink-0 self-start md:self-end">{t('festive.strip_cta') as string}</Link>
+      </div>
+      <p aria-hidden="true" className="absolute right-5 top-4 text-[12px] text-white/55 md:right-12 md:top-6">{PAINTING_CAPTION[language] ?? PAINTING_CAPTION.en}</p>
+    </section>
   );
 };
