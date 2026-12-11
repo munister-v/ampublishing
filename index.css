@@ -349,14 +349,15 @@
     @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300;
   }
   .btn { border-radius: 9999px !important; }
-  /* Надпись над заголовком: тонкая золотая черта и капитель Cormorant */
+  /* Метка над заголовком: тихая пилюля, без черты и капители */
   .eyebrow {
-    @apply inline-flex items-center gap-3 font-serif text-[12px] uppercase leading-none text-[#8A6A36] sm:gap-3.5 sm:text-[13.5px];
-    font-weight: 600; letter-spacing: 0.18em; font-variant-numeric: lining-nums; white-space: nowrap;
+    @apply inline-flex items-center rounded-full border border-primary/20 px-3 py-1.5 text-[11px] font-semibold uppercase leading-none tracking-[0.12em] text-primary/70;
+    border-radius: 9999px !important; white-space: nowrap;
   }
-  @media (min-width: 640px) { .eyebrow { letter-spacing: 0.24em; } }
-  .eyebrow::before { content: ''; display: block; flex: none; width: 1.75rem; height: 1px; background: currentColor; opacity: .7; }
-  .eyebrow-light { @apply text-[#E2C58C]; }
+  .eyebrow-light { @apply border-white/25 text-white/80; }
+  .press-seal { animation: sealIn 1.2s cubic-bezier(.16,1,.3,1) .5s both; }
+  @keyframes sealIn { from { opacity: 0; transform: rotate(-24deg) scale(.9); } to { opacity: 1; transform: rotate(-8deg); } }
+  @media (prefers-reduced-motion: reduce) { .press-seal { animation: none; transform: rotate(-8deg); } }
 
   /* Заголовок первого экрана: две строки, вторая со сдвигом и золотом, строки поднимаются из-под маски */
   .hero-title { font-size: clamp(3.9rem, 10.5vw, 8.6rem); line-height: .86; letter-spacing: -0.035em; font-weight: 500; }
@@ -373,6 +374,12 @@
   @keyframes heroRise { from { transform: translateY(105%); } to { transform: translateY(0); } }
   @keyframes heroSheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
   @media (prefers-reduced-motion: reduce) { .hero-line > span, .hero-gold { animation: none; } }
+
+  /* Оттиск: строки ложатся на бумагу одна за другой, как с валика */
+  .press-line { animation: pressIn 1s cubic-bezier(.16,1,.3,1) both; }
+  .press-line-2 { animation-delay: .28s; }
+  @keyframes pressIn { from { opacity: 0; transform: translateY(14px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+  @media (prefers-reduced-motion: reduce) { .press-line { animation: none; } }
   .btn-sm { @apply min-h-[40px] gap-2 px-5 text-[11.5px]; }
   .btn-dark { @apply bg-primary text-white hover:bg-accent hover:text-primary; }
   .btn-line { @apply border border-primary/30 text-primary hover:border-primary hover:bg-primary hover:text-white; }

@@ -234,7 +234,7 @@ export const ProductPage: React.FC = () => {
 
                {secondaryPurchaseLinks.length > 0 ? (
                  <section id="buy-elsewhere" className="border-t border-primary/15 py-8 md:py-10 scroll-mt-32">
-                    <p className="eyebrow mb-5">
+                    <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-primary/55">
                        {t('product.buy_elsewhere_title')}
                     </p>
                     <div className="flex flex-wrap gap-3">

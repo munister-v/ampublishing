@@ -14,6 +14,7 @@ import { getAuthorShowcaseContent } from '../services/authorShowcase';
 import { HeroBooks } from '../components/HeroBooks';
 import { Snow, NewYearLine, isFestive } from '../components/Festive';
 import { getShopifyPurchaseLink } from '../utils/purchaseLinks';
+import { PressSeal, PressTitle } from '../components/PressTitle';
 
 const APP_STORE_URL = 'https://apps.apple.com/us/app/am-publishing/id6820372256?itscg=30200&itsct=apps_box_link&mttnsubad=6820372256';
 const DATE_LOCALE: Record<string, string> = { ru: 'ru-RU', en: 'en-GB', de: 'de-DE' };
@@ -165,7 +166,7 @@ export const HomePage: React.FC = () => {
 
                 {/* карточка книги: на широком экране справа от обложки */}
                 <div key={`card-${heroBook.id}`} style={{ ['--rx' as string]: '22px' }} className="rx hidden w-[270px] animate-fade-in bg-white/80 p-6 shadow-[0_30px_60px_-30px_rgba(14,23,38,.5)] ring-1 ring-white/70 backdrop-blur-md lg:block xl:w-[290px]">
-                  <p className="eyebrow !text-[12px] !tracking-[0.2em]">{heroBook.isPreorder ? t('common.preorder_badge') : t('common.badge_new')}</p>
+                  <p className="eyebrow">{heroBook.isPreorder ? t('common.preorder_badge') : t('common.badge_new')}</p>
                   <p className="mt-2 font-serif text-[1.9rem] leading-[1.05]">{heroBook.title}</p>
                   <p className="mt-1.5 font-mono text-[11.5px] uppercase tracking-[0.14em] text-primary/65">{heroBook.author}</p>
                   {heroBook.price > 0 ? <p className="mt-4 font-serif text-2xl leading-none">{heroBook.price.toFixed(2)} €</p> : null}
@@ -202,21 +203,14 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="relative z-10 flex flex-col justify-center px-5 pb-12 pt-4 md:px-12 lg:col-span-5 lg:py-20 xl:pl-20">
-            <p className={kicker}>{t('home.established')}</p>
+            <PressSeal className="h-[84px] w-[84px] md:h-[104px] md:w-[104px]" />
             {(() => {
               const full = `${t('home.hero_title_1')}${heroLine2 ? ` ${heroLine2}` : ''}`;
               const cut = full.indexOf(' ');
               const first = cut > 0 ? full.slice(0, cut) : full;
               const rest = cut > 0 ? full.slice(cut + 1) : '';
               return (
-                <h1 className="hero-title mt-7 font-serif text-primary" aria-label={full}>
-                  <span aria-hidden="true" className="hero-line"><span style={{ animationDelay: '120ms' }}>{first}</span></span>
-                  {rest ? (
-                    <span aria-hidden="true" className="hero-line pl-[0.62em]">
-                      <span className="hero-gold" style={{ animationDelay: '320ms' }}>{rest}</span>
-                    </span>
-                  ) : null}
-                </h1>
+                <PressTitle first={first} second={rest || undefined} className="mt-6 w-full max-w-[34rem] lg:max-w-[40rem]" />
               );
             })()}
             <p className="mt-7 max-w-[30rem] text-[17px] leading-relaxed text-primary/75 md:text-lg">{String(t('home.hero_subtitle')).replace(/\s*\n\s*/g, ' ')}</p>
