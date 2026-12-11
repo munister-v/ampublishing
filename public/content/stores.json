@@ -1,9 +1,33 @@
 {
   "countries": [
-    { "code": "DE", "stores": [
-      { "id": "mostik", "name": "Mostik.de", "url": "https://mostik.de/collections/vendors?q=AM%20Publishing" },
-      { "id": "murawei", "name": "Murawei", "url": "https://murawei.de/" }
-    ] },
-    { "code": "PL", "stores": [] }
+    {
+      "code": "DE",
+      "stores": [
+        {
+          "id": "mostik",
+          "name": "Mostik.de",
+          "url": "https://mostik.de/collections/vendors?q=AM%20Publishing",
+          "logo": "/images/stores/mostik.png",
+          "books": [
+            "v-tantse-delyuziy",
+            "ambook-001",
+            "orden-ne-spravedlivosti"
+          ]
+        },
+        {
+          "id": "murawei",
+          "name": "Murawei",
+          "url": "https://murawei.de/",
+          "books": [
+            "orden-ne-spravedlivosti",
+            "ambook-001"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PL",
+      "stores": []
+    }
   ]
 }

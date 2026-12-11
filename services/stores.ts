@@ -11,6 +11,8 @@ export type Store = {
   logo?: string;
   city?: string;
   hidden?: boolean;
+  /** id наших книг, которые есть в этом магазине: их обложки показываются в карточке */
+  books?: string[];
 };
 
 export type StoreCountry = {
