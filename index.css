@@ -349,6 +349,14 @@
     @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300;
   }
   .btn { border-radius: 9999px !important; }
+  /* Надпись над заголовком: тонкая золотая черта и капитель Cormorant */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-serif text-[12px] uppercase leading-none text-[#8A6A36] sm:gap-3.5 sm:text-[13.5px];
+    font-weight: 600; letter-spacing: 0.18em; font-variant-numeric: lining-nums; white-space: nowrap;
+  }
+  @media (min-width: 640px) { .eyebrow { letter-spacing: 0.24em; } }
+  .eyebrow::before { content: ''; display: block; flex: none; width: 1.75rem; height: 1px; background: currentColor; opacity: .7; }
+  .eyebrow-light { @apply text-[#E2C58C]; }
   .btn-sm { @apply min-h-[40px] gap-2 px-5 text-[11.5px]; }
   .btn-dark { @apply bg-primary text-white hover:bg-accent hover:text-primary; }
   .btn-line { @apply border border-primary/30 text-primary hover:border-primary hover:bg-primary hover:text-white; }

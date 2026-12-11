@@ -15,6 +15,17 @@ import { CollapsibleOnPhone } from '../components/CollapsibleOnPhone';
 import { StickyBuyBar } from '../components/StickyBuyBar';
 import { getPrimaryBookVariant } from '../utils/bookVariants';
 
+/** Картина за обложкой: своя у каждой книги, все из общественного достояния (Wikimedia Commons). */
+const PAINTINGS: Record<string, { file: string; pos: string; caption: string }> = {
+  'seryy-dol': { file: 'friedrich.jpg', pos: '50% 60%', caption: 'К. Д. Фридрих · Аббатство в дубовом лесу · 1810' },
+  'v-tantse-delyuziy': { file: 'monet.jpg', pos: '40% 50%', caption: 'К. Моне · Сорока · 1869' },
+  'orden-ne-spravedlivosti': { file: 'bruegel.jpg', pos: '55% 50%', caption: 'П. Брейгель · Охотники на снегу · 1565' },
+  'ambook-001': { file: 'caillebotte.jpg', pos: '60% 50%', caption: 'Г. Кайботт · Парижская улица. Дождь · 1877' },
+};
+const PAINTING_LIST = Object.values(PAINTINGS);
+const paintingFor = (id: string) =>
+  PAINTINGS[id] ?? PAINTING_LIST[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % PAINTING_LIST.length];
+
 export const ProductPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -92,7 +103,7 @@ export const ProductPage: React.FC = () => {
         />
       )}
       {/* HEADER NAV */}
-      <div className="border-b border-primary/15 px-4 py-2 flex justify-between items-center bg-white sticky top-[58px] md:top-[76px] z-20">
+      <div className="border-b border-primary/10 px-5 md:px-12 py-1 flex justify-between items-center bg-[#F5F2EB]/90 backdrop-blur-md sticky top-[58px] md:top-[76px] z-20">
          {/* Пришли с другой страницы сайта (главная, новости) — «Назад» возвращает туда же;
              по прямой ссылке остаётся ход в каталог. */}
          <Link
@@ -110,25 +121,36 @@ export const ProductPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-primary/15">
          
          {/* LEFT: IMAGE (Sticky) */}
-         <div className="lg:border-r border-primary/15 bg-[#EBE6DB] relative h-[58vh] sm:h-[64vh] lg:h-[calc(100vh-120px)] lg:sticky lg:top-[120px] flex items-center justify-center p-5 md:p-8 lg:p-20 overflow-hidden">
-             <div className="relative h-full w-full animate-fade-in">
+         <div className="relative flex h-[min(64svh,560px)] items-center justify-center overflow-hidden bg-[#1b1f24] p-8 sm:h-[68vh] md:p-10 lg:sticky lg:top-[120px] lg:h-[calc(100vh-120px)] lg:p-20">
+             {(() => {
+               const art = paintingFor(book.id);
+               return (
+                 <>
+                   <img src={`${import.meta.env.BASE_URL}images/paintings/${art.file}`} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: art.pos }} />
+                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(10,14,20,.05)_0%,rgba(10,14,20,.45)_100%)]" />
+                   <p className="pointer-events-none absolute bottom-3 left-4 right-4 text-right font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/80 [text-shadow:0_1px_6px_rgba(0,0,0,.6)]">{art.caption}</p>
+                 </>
+               );
+             })()}
+             <div className="relative aspect-[2/3] w-[56%] max-w-[300px] animate-fade-in sm:w-auto sm:max-w-none sm:h-[78%] lg:h-full lg:max-h-[560px]">
                 <img
                   src={book.coverUrl}
                   alt={book.title}
                   fetchPriority="high"
                   decoding="async"
-                  className="w-full h-full object-contain"
+                  className="h-full w-full object-contain shadow-[0_40px_70px_-25px_rgba(0,0,0,.75),0_4px_14px_rgba(0,0,0,.3)]"
                 />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[6%] bg-[linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.15)_50%,rgba(0,0,0,0))]" />
              </div>
          </div>
 
          {/* RIGHT: INFO (Scrollable) */}
-         <div className="bg-white flex flex-col lg:min-h-[calc(100vh-120px)] border-t lg:border-t-0 border-primary">
+         <div className="flex flex-col lg:min-h-[calc(100vh-120px)]">
             
             <div className="p-6 md:p-16 flex-1">
                <div className="mb-10">
                   <div className="flex flex-wrap items-center gap-3 mb-5">
-                     <span className="text-accent font-mono text-xs uppercase tracking-widest">{book.genre[0]}</span>
+                     <span className="eyebrow">{book.genre[0]}</span>
                      {book.isPreorder ? (
                        <span className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-widest text-accent">
                          <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" aria-hidden="true" />
@@ -171,10 +193,9 @@ export const ProductPage: React.FC = () => {
                          <a
                            href={shopifyLink.url}
                            onClick={handleShopClick}
-                           className="w-full min-h-[58px] px-6 py-4 flex items-center justify-center gap-3 bg-primary text-white hover:bg-accent hover:text-primary transition-colors duration-300 uppercase font-bold text-sm tracking-[0.16em] border border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                           className="btn btn-dark w-full min-h-[56px]"
                          >
                            {actionLabel}
-                           <ExternalLink size={17} aria-hidden="true" />
                          </a>
                          <p className="text-center font-mono text-[12px] leading-relaxed uppercase tracking-[0.12em] text-primary/60">
                            {t('product.shop_checkout_note')}
@@ -184,14 +205,14 @@ export const ProductPage: React.FC = () => {
                        secondaryPurchaseLinks.length > 0 ? (
                          <button
                             onClick={scrollToBuy}
-                            className="w-full min-h-[56px] bg-primary text-white hover:bg-accent transition-colors uppercase font-bold text-sm tracking-widest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="btn btn-dark w-full min-h-[56px]"
                          >
                             {t('product.where_to_buy')}
                          </button>
                        ) : (
                          <a
                             href={`mailto:info@ampublishing.org?subject=${encodeURIComponent(`${t('product.ask_price')}: ${book.title}`)}`}
-                            className="w-full min-h-[56px] flex items-center justify-center bg-primary text-white hover:bg-accent transition-colors uppercase font-bold text-sm tracking-widest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="btn btn-dark w-full min-h-[56px]"
                          >
                             {t('product.ask_price')}
                          </a>
@@ -213,7 +234,7 @@ export const ProductPage: React.FC = () => {
 
                {secondaryPurchaseLinks.length > 0 ? (
                  <section id="buy-elsewhere" className="border-t border-primary/15 py-8 md:py-10 scroll-mt-32">
-                    <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-accent mb-4">
+                    <p className="eyebrow mb-5">
                        {t('product.buy_elsewhere_title')}
                     </p>
                     <div className="flex flex-wrap gap-3">
@@ -223,9 +244,9 @@ export const ProductPage: React.FC = () => {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 border border-primary px-5 py-3 text-xs uppercase tracking-[0.18em] font-bold hover:bg-primary hover:text-white transition-colors"
+                            className="btn btn-sm btn-line"
                           >
-                             {link.label} <ExternalLink size={12} />
+                             {link.label}
                           </a>
                        ))}
                     </div>

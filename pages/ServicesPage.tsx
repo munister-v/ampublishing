@@ -23,7 +23,7 @@ const ServiceBlock: React.FC<{
     {/* Левая колонка: номер + название */}
     <div className="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-primary/15 bg-[#F8F8F5] flex flex-col justify-between gap-8">
       <div>
-        <span className="block font-mono text-[12px] uppercase tracking-[0.28em] text-gray-400 mb-6">
+        <span className="eyebrow mb-7">
           {String(index + 1).padStart(2, '0')}
         </span>
         <h2 className="font-serif text-3xl lg:text-4xl leading-tight">{item.title}</h2>
@@ -225,7 +225,7 @@ export const ServicesPage: React.FC = () => {
         {/* КАК ЗАКАЗАТЬ */}
         <section className="print-invert bg-primary text-white border border-primary grid grid-cols-1 lg:grid-cols-2">
           <div className="p-8 lg:p-14 border-b lg:border-b-0 lg:border-r border-white/15">
-            <span className="block font-mono text-[12px] uppercase tracking-[0.28em] text-accent mb-6">
+            <span className="eyebrow eyebrow-light mb-7">
               {services.orderTitle}
             </span>
             {services.orderIntro ? (

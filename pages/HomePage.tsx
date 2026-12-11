@@ -42,9 +42,11 @@ export const HomePage: React.FC = () => {
   const carouselBooks = [...freshBooks, ...books.filter(b => !freshBooks.includes(b) && b.coverUrl)].slice(0, 10);
   const shelfRef = useRef<HTMLDivElement>(null);
   const [shelfProgress, setShelfProgress] = useState(0);
+  const [shelfStart, setShelfStart] = useState(0);
   const onShelfScroll = () => {
     const el = shelfRef.current; if (!el) return;
         setShelfProgress(el.scrollWidth > el.clientWidth ? (el.scrollLeft + el.clientWidth) / el.scrollWidth : 1);
+    setShelfStart(el.clientWidth / el.scrollWidth);
   };
   useEffect(() => { onShelfScroll(); }, [carouselBooks.length]);
   const scrollShelf = (dir: number) => {
@@ -113,18 +115,19 @@ export const HomePage: React.FC = () => {
 
   const heroBook = heroPool[heroIndex];
   const fest = isFestive();
-  const kicker = 'font-mono text-[11.5px] uppercase tracking-[0.18em] text-primary/60';
+  const kicker = 'eyebrow';
   const pill = 'inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
-  const SectionHead: React.FC<{ eyebrow?: string; title: string; to?: string; cta?: string; id?: string }> = ({ eyebrow, title, to, cta, id }) => (
+  const SectionHead: React.FC<{ eyebrow?: string; title: string; to?: string; cta?: string; id?: string; extra?: React.ReactNode }> = ({ title, to, cta, id, extra }) => (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-5 pt-14 md:px-12 md:pt-24">
       <div>
         <h2 id={id} className="font-serif text-[2.6rem] leading-none tracking-[-0.015em] md:text-[4.2rem]">{title}</h2>
       </div>
       {to ? (
-        <Link to={to} className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 transition-colors hover:text-primary">
-          {cta}
+        <Link to={to} className="group ml-auto inline-flex min-h-[44px] shrink-0 items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 transition-colors hover:text-primary">
+          <span className="border-b border-primary/25 pb-0.5 transition-colors group-hover:border-primary">{cta}</span>
         </Link>
       ) : null}
+      {extra}
     </div>
   );
 
@@ -152,18 +155,17 @@ export const HomePage: React.FC = () => {
 
             {heroBook ? (
               <div className="absolute inset-0 flex items-center justify-center gap-10 pb-10 lg:justify-end lg:gap-[5%] lg:pb-0 lg:pr-[5%] xl:gap-[7%]">
-                <Link key={heroBook.id} to={`/product/${heroBook.id}`} aria-label={`${heroBook.title} - ${heroBook.author}`} className="group relative block animate-fade-in [perspective:1600px]">
-                  <span className="relative block aspect-[2/3] w-[150px] transition-transform duration-700 ease-out [transform-style:preserve-3d] [transform:rotateY(-20deg)_rotateX(4deg)] group-hover:[transform:rotateY(-6deg)_rotateX(1deg)] sm:w-[180px] lg:w-[250px] xl:w-[280px]">
+                <Link key={heroBook.id} to={`/product/${heroBook.id}`} aria-label={`${heroBook.title} - ${heroBook.author}`} className="group relative block animate-fade-in">
+                  <span className="relative block aspect-[2/3] w-[150px] transition-transform duration-700 ease-out group-hover:-translate-y-2 sm:w-[180px] lg:w-[250px] xl:w-[280px]">
                     <img src={heroBook.coverUrl} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover shadow-[0_46px_70px_-30px_rgba(14,23,38,.8)]" />
                     <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[8%] bg-[linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.2)_45%,rgba(0,0,0,0))]" />
-                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(105deg,rgba(255,255,255,0)_38%,rgba(255,255,255,.3)_50%,rgba(255,255,255,0)_62%)] mix-blend-soft-light" />
-                  </span>
-                  <span aria-hidden="true" className="absolute -bottom-6 left-[6%] right-0 h-7 rounded-[50%] bg-[#0E1726]/45 blur-xl" />
+                                      </span>
+                  <span aria-hidden="true" className="absolute -bottom-5 left-[4%] right-[4%] h-6 rounded-full bg-[#0E1726]/35 blur-xl" />
                 </Link>
 
                 {/* карточка книги: на широком экране справа от обложки */}
                 <div key={`card-${heroBook.id}`} style={{ ['--rx' as string]: '22px' }} className="rx hidden w-[270px] animate-fade-in bg-white/80 p-6 shadow-[0_30px_60px_-30px_rgba(14,23,38,.5)] ring-1 ring-white/70 backdrop-blur-md lg:block xl:w-[290px]">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A6A36]">{heroBook.isPreorder ? t('common.preorder_badge') : t('common.badge_new')}</p>
+                  <p className="eyebrow !text-[12px] !tracking-[0.2em]">{heroBook.isPreorder ? t('common.preorder_badge') : t('common.badge_new')}</p>
                   <p className="mt-2 font-serif text-[1.9rem] leading-[1.05]">{heroBook.title}</p>
                   <p className="mt-1.5 font-mono text-[11.5px] uppercase tracking-[0.14em] text-primary/65">{heroBook.author}</p>
                   {heroBook.price > 0 ? <p className="mt-4 font-serif text-2xl leading-none">{heroBook.price.toFixed(2)} €</p> : null}
@@ -244,8 +246,15 @@ export const HomePage: React.FC = () => {
       {/* 2. НОВИНКИ */}
       {carouselBooks.length > 0 && (
         <section aria-labelledby="home-new-title">
-          <SectionHead id="home-new-title" title={t('home.new_arrivals') as string} to="/catalog" cta={t('home.view_all') as string} />
-          <div className="relative pb-14 pt-10 md:pb-20 md:pt-12">
+          <SectionHead id="home-new-title" title={t('home.new_arrivals') as string} to="/catalog" cta={t('home.view_all') as string} extra={carouselBooks.length > 4 ? <div className="hidden gap-2 md:flex">
+              <button type="button" onClick={() => scrollShelf(-1)} disabled={shelfProgress <= shelfStart + 0.01} aria-label={t('product.spread_prev') as string} className="flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-25">
+                <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => scrollShelf(1)} disabled={shelfProgress >= 0.99} aria-label={t('product.spread_next') as string} className="flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-25">
+                <ArrowRight size={16} strokeWidth={1.6} aria-hidden="true" />
+              </button>
+            </div> : null} />
+          <div className="relative pb-16 pt-10 md:pb-24 md:pt-12">
             <div ref={shelfRef} onScroll={onShelfScroll} className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth scroll-px-5 px-5 [scrollbar-width:none] md:scroll-px-12 md:gap-8 md:px-12 [&::-webkit-scrollbar]:hidden" aria-label={t('home.new_arrivals') as string}>
               {carouselBooks.map((book, i) => (
                 <div key={book.id} className="w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-[calc((100%-6rem)/4)]">
@@ -254,21 +263,6 @@ export const HomePage: React.FC = () => {
               ))}
               <span aria-hidden="true" className="w-px shrink-0" />
             </div>
-            {carouselBooks.length > 1 ? (
-              <div className="mt-8 flex items-center gap-5 px-5 md:px-12">
-                <div className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-primary/10">
-                  <span className="absolute inset-y-0 left-0 rounded-full bg-primary transition-[width] duration-300" style={{ width: `${Math.max(12, shelfProgress * 100)}%` }} />
-                </div>
-                <div className="flex gap-2">
-                  <button type="button" onClick={() => scrollShelf(-1)} disabled={shelfProgress <= 0.02} aria-label={t('product.spread_prev') as string} className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/25 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white disabled:pointer-events-none disabled:opacity-30">
-                    <ArrowLeft size={18} aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={() => scrollShelf(1)} disabled={shelfProgress >= 0.98} aria-label={t('product.spread_next') as string} className="flex h-12 w-12 items-center justify-center rounded-full border border-primary/25 text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white disabled:pointer-events-none disabled:opacity-30">
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            ) : null}
           </div>
         </section>
       )}
