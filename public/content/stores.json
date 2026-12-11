@@ -1,6 +1,9 @@
 {
   "countries": [
-    { "code": "PL", "stores": [] },
-    { "code": "DE", "stores": [] }
+    { "code": "DE", "stores": [
+      { "id": "mostik", "name": "Mostik.de", "url": "https://mostik.de/collections/vendors?q=AM%20Publishing" },
+      { "id": "murawei", "name": "Murawei", "url": "https://murawei.de/" }
+    ] },
+    { "code": "PL", "stores": [] }
   ]
 }

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { analytics } from '../services/analytics';
 import { countryLabel, Store, useStores, visibleCountries } from '../services/stores';
@@ -10,28 +9,23 @@ const host = (url: string) => {
 };
 
 const StoreCard: React.FC<{ store: Store; country: string; openLabel: string }> = ({ store, country, openLabel }) => (
-  <li className="border-b border-r border-primary/10">
+  <li className="border-b border-primary/15">
     <a
       href={store.url}
       target="_blank"
       rel="noopener"
       onClick={() => analytics.track('store_click', { store: store.name, country, destination: store.url })}
       aria-label={`${store.name}${store.city ? `, ${store.city}` : ''} – ${openLabel}`}
-      className="group flex h-full min-h-[150px] md:min-h-[190px] flex-col justify-between gap-8 bg-white/60 px-5 py-6 transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary md:px-7"
+      className="group flex min-h-[96px] items-center justify-between gap-6 py-6 transition-colors focus-visible:outline-none md:min-h-[120px]"
     >
-      <span className="flex h-14 items-center">
-        {store.logo ? (
-          <img src={store.logo} alt="" loading="lazy" decoding="async" className="max-h-full max-w-[70%] object-contain" />
-        ) : (
-          <span className="font-serif text-2xl leading-tight md:text-[1.7rem]">{store.name}</span>
-        )}
-      </span>
-      <span className="flex items-end justify-between gap-3">
+      <span className="flex min-w-0 items-center gap-5">
+        {store.logo ? <img src={store.logo} alt="" loading="lazy" decoding="async" className="h-10 w-auto max-w-[120px] object-contain" /> : null}
         <span className="min-w-0">
-          {store.logo ? <span className="block font-serif text-lg leading-snug">{store.name}</span> : null}
-          <span className="block truncate font-mono text-[12px] uppercase tracking-[0.14em] text-primary/65">{store.city || host(store.url)}</span>
+          <span className="block font-serif text-[2rem] leading-none transition-colors duration-300 group-hover:text-[#8A6A36] md:text-[2.8rem]">{store.name}</span>
+          <span className="mt-2 block truncate text-[13px] text-primary/55">{store.city ? `${store.city} · ` : ''}{host(store.url)}</span>
         </span>
       </span>
+      <span className="btn btn-sm btn-line shrink-0 group-hover:border-primary group-hover:bg-primary group-hover:text-white group-focus-visible:border-primary group-focus-visible:bg-primary group-focus-visible:text-white">{openLabel}</span>
     </a>
   </li>
 );
@@ -43,16 +37,16 @@ export const WhereToBuyPage: React.FC = () => {
 
   return (
     <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
-      <header className="border-b border-primary/15 bg-white px-5 py-12 md:px-12 md:py-20">
-        <h1 className="font-serif text-4xl leading-none md:text-6xl">{t('stores.title')}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-primary/60 md:text-xl">{t('stores.lead')}</p>
+      <header className="border-b border-primary/10 px-5 pb-12 pt-14 md:px-12 md:pb-20 md:pt-24">
+        <h1 className="font-serif text-[2.8rem] leading-[0.95] tracking-[-0.015em] md:text-[5rem]">{t('stores.title')}</h1>
+        <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-primary/70 md:text-xl">{t('stores.lead')}</p>
         {countries.length > 1 ? (
           <nav className="mt-8 flex flex-wrap gap-2" aria-label={t('stores.countries')}>
             {countries.map(c => (
               <a
                 key={c.code}
                 href={`#${c.code.toLowerCase()}`}
-                className="inline-flex min-h-[44px] items-center rounded-full border border-primary/25 px-5 font-mono text-[12px] uppercase tracking-[0.14em] transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                className="btn btn-sm btn-line"
               >
                 {countryLabel(c, language)}
               </a>
@@ -68,12 +62,11 @@ export const WhereToBuyPage: React.FC = () => {
           <p className="px-5 py-12 font-serif text-2xl md:px-12">{t('stores.empty')}</p>
         ) : (
           countries.map(c => (
-            <section key={c.code} id={c.code.toLowerCase()} className="scroll-mt-24 border-b border-primary/15" aria-labelledby={`st-${c.code}`}>
-              <h2 id={`st-${c.code}`} className="flex items-baseline gap-3 border-b border-primary/15 px-5 py-8 font-serif text-3xl md:px-12 md:py-10 md:text-4xl">
+            <section key={c.code} id={c.code.toLowerCase()} className="scroll-mt-24 grid grid-cols-1 gap-x-12 px-5 py-12 md:px-12 md:py-16 lg:grid-cols-12" aria-labelledby={`st-${c.code}`}>
+              <h2 id={`st-${c.code}`} className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-primary/55 lg:col-span-3 lg:mb-0 lg:pt-10">
                 {countryLabel(c, language)}
-                <span className="font-mono text-[12px] text-primary/55">{c.stores.length}</span>
               </h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="border-t border-primary/15 lg:col-span-9">
                 {c.stores.map(s => (
                   <StoreCard key={s.id} store={s} country={c.code} openLabel={t('stores.open')} />
                 ))}
@@ -82,11 +75,11 @@ export const WhereToBuyPage: React.FC = () => {
           ))
         )}
 
-        <section className="flex flex-col items-start justify-between gap-5 bg-white px-5 py-10 sm:flex-row sm:items-center md:px-12 md:py-12">
-          <p className="max-w-xl font-serif text-2xl leading-snug">{t('stores.direct')}</p>
+        <section className="flex flex-col items-start justify-between gap-6 border-t border-primary/10 px-5 py-14 sm:flex-row sm:items-center md:px-12 md:py-20">
+          <p className="max-w-xl font-serif text-[2rem] leading-tight md:text-[2.6rem]">{t('stores.direct')}</p>
           <Link
             to="/catalog"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-primary px-6 font-mono text-[12px] uppercase tracking-[0.16em] text-white transition-colors hover:bg-secondary"
+            className="btn btn-dark shrink-0"
           >
             {t('nav.catalog')}
           </Link>
