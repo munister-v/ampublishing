@@ -84,14 +84,17 @@ export const HomePage: React.FC = () => {
   // Блок приложения: четыре возможности по очереди показываются на одном экране
   // телефона. Листается сам, пока над блоком нет курсора и фокуса.
   const [appStep, setAppStep] = useState(0);
-  const appHold = useRef(false);
+  // Пока курсор или фокус в блоке, экран не листается; шкала у пункта показывает, сколько осталось.
+  const [appPaused, setAppPaused] = useState(false);
+  const appMotion = !prefersReducedMotion();
   useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const id = window.setInterval(() => {
-      if (!appHold.current && !document.hidden) setAppStep(i => (i + 1) % APP_SHOTS.length);
+    if (!appMotion || appPaused) return;
+    const id = window.setTimeout(() => {
+      if (!document.hidden) setAppStep(i => (i + 1) % APP_SHOTS.length);
+      else setAppStep(i => i);
     }, APP_STEP_MS);
-    return () => window.clearInterval(id);
-  }, []);
+    return () => window.clearTimeout(id);
+  }, [appStep, appPaused, appMotion]);
   useEffect(() => {
     if (prefersReducedMotion()) return;
     let raf = 0;
@@ -299,10 +302,10 @@ export const HomePage: React.FC = () => {
       <section
         className="relative"
         aria-labelledby="home-app-title"
-        onPointerEnter={() => { appHold.current = true; }}
-        onPointerLeave={() => { appHold.current = false; }}
-        onFocusCapture={() => { appHold.current = true; }}
-        onBlurCapture={() => { appHold.current = false; }}
+        onPointerEnter={() => setAppPaused(true)}
+        onPointerLeave={() => setAppPaused(false)}
+        onFocusCapture={() => setAppPaused(true)}
+        onBlurCapture={() => setAppPaused(false)}
       >
         <div className="relative">
           {/* «Масленица» Кустодиева во всю ширину: телефон на картине, текст на бумажной карточке */}
@@ -325,22 +328,40 @@ export const HomePage: React.FC = () => {
             <Reveal className="relative -mt-20 lg:mt-0 lg:w-[min(46%,560px)]">
               <div className="rx bg-[#F5F2EB]/95 p-7 shadow-[0_30px_70px_-30px_rgba(14,23,38,.55)] backdrop-blur-md sm:p-10 lg:p-12" style={{ ['--rx' as string]: '24px' }}>
               <h2 id="home-app-title" className="font-serif text-[2.4rem] leading-[1] tracking-[-0.01em] text-balance md:text-[3.4rem]">{t('home.app_title')}</h2>
-              <ul className="mt-8 border-t border-primary/15">
+              <ol className="mt-7 -ml-2 space-y-0.5">
                 {[1, 2, 3, 4].map((n, i) => {
                   const active = appStep === i;
                   return (
-                    <li key={n} className="border-b border-primary/15">
-                      <button type="button" onClick={() => setAppStep(i)} aria-pressed={active} className="flex w-full items-baseline gap-4 py-4 text-left">
-                        <span aria-hidden className={`font-serif text-[1.15rem] leading-none [font-variant-numeric:lining-nums] transition-colors duration-500 ${active ? 'text-[#8A6A36]' : 'text-primary/30'}`}>{String(n).padStart(2, '0')}</span>
-                        <span className="min-w-0">
-                          <span className={`block text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-500 ${active ? 'text-primary' : 'text-primary/55'}`}>{t(`home.app_f${n}_title`)}</span>
-                          <span className={`block overflow-hidden text-[15px] leading-relaxed text-primary/70 transition-all duration-500 ${active ? 'mt-2 max-h-28 opacity-100' : 'max-h-0 opacity-0'}`}>{t(`home.app_f${n}_text`)}</span>
+                    <li key={n}>
+                      <button
+                        type="button"
+                        onClick={() => setAppStep(i)}
+                        aria-pressed={active}
+                        style={{ ['--rx' as string]: '14px' }}
+                        className="rx group relative block w-full py-3 pl-7 pr-3 text-left transition-colors duration-300 hover:bg-primary/[0.035] focus-visible:bg-primary/[0.05] focus-visible:outline-none"
+                      >
+                        <span aria-hidden="true" className="absolute bottom-3.5 left-3 top-3.5 w-[2px] overflow-hidden rounded-full bg-primary/10" style={{ borderRadius: '2px' }}>
+                          {active ? (
+                            <span
+                              key={`${appStep}-${appPaused}`}
+                              className={`absolute inset-x-0 top-0 block bg-[#A57A35] ${appMotion && !appPaused ? 'app-progress' : 'h-full'}`}
+                              style={{ animationDuration: `${APP_STEP_MS}ms` }}
+                            />
+                          ) : null}
+                        </span>
+                        <span className={`block font-serif text-[1.45rem] leading-tight transition-colors duration-500 md:text-[1.6rem] ${active ? 'text-primary' : 'text-primary/40 group-hover:text-primary/70'}`}>
+                          {t(`home.app_f${n}_title`)}
+                        </span>
+                        <span className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${active ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                          <span className="overflow-hidden">
+                            <span className="block pt-1.5 text-[15px] leading-relaxed text-primary/70">{t(`home.app_f${n}_text`)}</span>
+                          </span>
                         </span>
                       </button>
                     </li>
                   );
                 })}
-              </ul>
+              </ol>
               <div className="mt-8 flex flex-nowrap items-center gap-2.5">
                 <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label={t('footer.app_alt') as string} className="inline-block shrink-0 leading-none transition-transform hover:-translate-y-0.5">
                   <img src={`${base}app/app-store-badge-black.svg`} alt={t('footer.app_alt') as string} width={132} height={44} className="h-[44px] w-auto" loading="lazy" />

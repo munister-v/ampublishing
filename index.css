@@ -355,6 +355,9 @@
     border-radius: 9999px !important; white-space: nowrap;
   }
   .eyebrow-light { @apply border-white/25 text-white/80; }
+  .app-progress { animation-name: appFill; animation-timing-function: linear; animation-fill-mode: both; }
+  @keyframes appFill { from { height: 0%; } to { height: 100%; } }
+
   /* Печать «ставится» после заголовка: с лёгким нажимом и поворотом */
   .press-seal { animation: sealIn .9s cubic-bezier(.2,1.4,.4,1) .75s both; }
   @keyframes sealIn { from { opacity: 0; transform: rotate(-30deg) scale(1.35); } to { opacity: .94; transform: rotate(-10deg) scale(1); } }
