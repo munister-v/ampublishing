@@ -389,3 +389,42 @@
   .btn-line { @apply border border-primary/30 text-primary hover:border-primary hover:bg-primary hover:text-white; }
   .btn-light { @apply bg-white text-primary hover:bg-accent; }
 }
+
+/* ── Админка в стиле сайта: белые мягкие карточки на кремовом, тёмно-синие кнопки-таблетки ── */
+.admin-ui .adm-topbar { background: #fff; color: #0E1726; border-bottom: 1px solid rgba(14, 23, 38, .08); }
+.admin-ui .adm-aside { background: #fff; color: #0E1726; border-right: 1px solid rgba(14, 23, 38, .08); }
+@media (min-width: 768px) { .admin-ui .adm-aside { margin: 12px 0 12px 12px; height: calc(100vh - 24px); border: 1px solid rgba(14, 23, 38, .08); border-radius: 24px !important; } }
+.admin-ui .adm-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px !important; border: 1px solid rgba(14, 23, 38, .15); background: #fff; color: #0E1726; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.admin-ui .adm-quiet:hover { border-color: rgba(14, 23, 38, .45); }
+.admin-ui .adm-danger { color: #9b2c2c; border-color: rgba(155, 44, 44, .3); }
+.admin-ui .adm-danger:hover { background: #fdf0f0; border-color: rgba(155, 44, 44, .55); }
+.admin-ui .adm-nav { text-transform: none; letter-spacing: 0; }
+
+/* карточки и поля */
+.admin-ui [class~="bg-white"][class~="border"], .admin-ui section[class~="bg-white"], .admin-ui header[class~="bg-white"] { border-radius: 22px !important; border-color: rgba(14, 23, 38, .08); }
+.admin-ui [class~="border"]:not([class~="bg-white"]):not(button):not(a):not(input):not(select):not(textarea):not(span):not(kbd) { border-radius: 16px !important; }
+.admin-ui input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .admin-ui select, .admin-ui textarea { border-radius: 14px !important; }
+.admin-ui textarea { border-radius: 16px !important; }
+.admin-ui span[class~="border"] { border-radius: 999px !important; }
+.admin-ui kbd { border-radius: 6px !important; }
+
+/* кнопки: таблетки, без крика капсом */
+.admin-ui main button[class~="uppercase"], .admin-ui main a[class~="uppercase"], .admin-ui main label[class~="uppercase"] { border-radius: 999px !important; text-transform: none; letter-spacing: .01em; font-size: 13px; font-weight: 600; }
+.admin-ui main button[class~="uppercase"] svg, .admin-ui main a[class~="uppercase"] svg { flex: none; }
+.admin-ui main button[class~="bg-primary"]:hover, .admin-ui main a[class~="bg-primary"]:hover { background-color: #1b2a44; color: #fff; }
+.admin-ui main button[class*="hover:bg-accent"]:hover, .admin-ui main a[class*="hover:bg-accent"]:hover { background-color: #1b2a44; color: #fff; }
+.admin-ui main [class~="uppercase"][class*="tracking-"]:not(button):not(a) { letter-spacing: .08em; }
+.admin-ui main [class~="font-mono"] { font-family: 'Manrope', sans-serif; }
+.admin-ui main img { border-radius: 8px !important; }
+
+/* верхняя полоса сохранения */
+.admin-ui main > div.sticky { border-radius: 0 0 18px 18px !important; }
+.admin-ui [class~="fixed"][class~="bottom-0"][class~="border-t"] { border-radius: 22px 22px 0 0 !important; border: 0; box-shadow: 0 -10px 30px rgba(14, 23, 38, .1); }
+.admin-ui .adm-tiles > * { background: #fff; border: 1px solid rgba(14, 23, 38, .1); border-radius: 18px !important; }
+.admin-ui .adm-tiles > .bg-red-50 { background: #fef2f2; }
+.admin-ui .adm-pad { padding: 16px; }
+.admin-ui .adm-tiles > button:hover, .admin-ui .adm-tiles > a:hover { border-color: rgba(14, 23, 38, .35); }
+.admin-ui *::-webkit-scrollbar { width: 8px; height: 8px; }
+.admin-ui *::-webkit-scrollbar-track { background: transparent; }
+.admin-ui *::-webkit-scrollbar-thumb { background: rgba(14, 23, 38, .22); border-radius: 8px !important; }
+.admin-ui .adm-aside { scrollbar-width: thin; scrollbar-color: rgba(14, 23, 38, .22) transparent; }

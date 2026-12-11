@@ -2071,13 +2071,13 @@ export const AdminPage: React.FC = () => {
           onClick={() => setSidebarOpen(false)}
         />
       )}
-      <div className="md:hidden sticky top-0 z-30 bg-primary text-white border-b border-white/10">
+      <div className="md:hidden sticky top-0 z-30 adm-topbar">
         <div className="flex items-center justify-between px-4 py-3">
           <div>
             <h2 className="font-serif text-2xl">AM Admin</h2>
-            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-white/60">Управление контентом</p>
+            <p className="text-xs text-primary/55">Управление контентом</p>
           </div>
-          <button onClick={() => setSidebarOpen(prev => !prev)} className="p-2 border border-white/20">
+          <button onClick={() => setSidebarOpen(prev => !prev)} className="h-11 w-11 inline-flex items-center justify-center rounded-full border border-primary/15 bg-white">
             {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
@@ -2088,27 +2088,27 @@ export const AdminPage: React.FC = () => {
   transition-transform duration-200 ease-in-out
   ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
   md:sticky md:top-0 md:h-screen md:w-72 md:max-w-none md:flex-shrink-0 md:translate-x-0
-  bg-primary text-white
+  adm-aside
 `}>
-        <div className="hidden md:block p-8 border-b border-white/10">
+        <div className="hidden md:block px-7 pt-8 pb-5">
           <h2 className="font-serif text-3xl">AM Admin</h2>
-          <p className="text-[10px] font-mono opacity-60 uppercase tracking-[0.24em] mt-2">Управление контентом</p>
+          <p className="mt-1.5 text-xs text-primary/55">Управление контентом</p>
         </div>
 
         <div className="px-5 pt-5">
           <button
             onClick={() => setPaletteOpen(true)}
-            className="flex min-h-[44px] w-full items-center gap-3 border border-white/15 bg-white/[.04] px-3 text-left text-xs text-white/55 transition-colors hover:border-accent/60 hover:text-white"
+            className="flex min-h-[44px] w-full items-center gap-3 rounded-full border border-primary/12 bg-[#F5F2EB] px-4 text-left text-xs text-primary/55 transition-colors hover:border-primary/30 hover:text-primary"
           >
             <Search size={15} />
             <span className="flex-1">Быстрый поиск…</span>
-            <kbd className="inline-flex items-center gap-0.5 border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/45"><CommandIcon size={10} />K</kbd>
+            <kbd className="inline-flex items-center gap-0.5 rounded-md border border-primary/15 px-1.5 py-0.5 font-mono text-[10px] text-primary/45"><CommandIcon size={10} />K</kbd>
           </button>
         </div>
         <nav className="space-y-6 p-5" aria-label="Разделы админки">
           {([
             {
-              label: 'Рабочий стол',
+              label: 'Главное',
               items: [{ id: 'command', label: 'Обзор', icon: <Sparkles size={17} /> }],
             },
             {
@@ -2142,23 +2142,23 @@ export const AdminPage: React.FC = () => {
             },
           ] as { label: string; items: { id: AdminTab; label: string; icon: React.ReactNode; badge?: number; count?: number }[] }[]).map(group => (
             <div key={group.label}>
-              <p className="mb-2 px-3 font-mono text-[9px] font-bold uppercase tracking-[0.22em] text-white/35">{group.label}</p>
-              <div className="space-y-1">
+              <p className="mb-1.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary/40">{group.label}</p>
+              <div className="space-y-0.5">
                 {group.items.map(item => (
                   <button
                     key={item.id}
                     onClick={() => changeAdminTab(item.id)}
                     aria-current={activeTab === item.id ? 'page' : undefined}
-                    className={`flex min-h-[48px] w-full items-center gap-3 border-l-2 px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
+                    className={`adm-nav flex min-h-[44px] w-full items-center gap-3 rounded-full px-4 py-2.5 text-left text-[14px] font-medium transition-colors ${
                       activeTab === item.id
-                        ? 'border-accent bg-white/10 text-white'
-                        : 'border-transparent text-white/65 hover:border-white/30 hover:bg-white/5 hover:text-white'
+                        ? 'bg-primary text-white'
+                        : 'text-primary/70 hover:bg-[#F5F2EB] hover:text-primary'
                     }`}
                   >
                     {item.icon}
                     <span>{item.label}</span>
-                    {Boolean(item.badge) && <span className="ml-auto min-w-[20px] bg-accent px-1.5 py-0.5 text-center text-[9px] font-bold text-primary">{item.badge}</span>}
-                    {!item.badge && item.count !== undefined && database ? <span className="ml-auto font-mono text-[10px] font-normal tabular-nums text-white/35">{item.count}</span> : null}
+                    {Boolean(item.badge) && <span className="ml-auto min-w-[20px] rounded-full bg-accent px-1.5 py-0.5 text-center text-[10px] font-bold text-primary">{item.badge}</span>}
+                    {!item.badge && item.count !== undefined && database ? <span className="ml-auto text-[11px] font-normal tabular-nums opacity-50">{item.count}</span> : null}
                   </button>
                 ))}
               </div>
@@ -2166,16 +2166,16 @@ export const AdminPage: React.FC = () => {
           ))}
         </nav>
 
-        <div className="px-6 pb-6">
-          <div className="bg-white/5 border border-white/10 p-4 mb-4">
-            <p className="text-[10px] uppercase font-mono tracking-[0.22em] text-white/50 mb-3">Язык редактирования</p>
+        <div className="px-5 pb-5">
+          <div className="rounded-2xl bg-[#F5F2EB] p-4 mb-3">
+            <p className="text-xs font-semibold text-primary/60 mb-2.5">Язык редактирования</p>
             <div className="grid grid-cols-3 gap-2">
               {(['ru', 'en', 'de'] as Language[]).map(lang => (
                 <button
                   key={lang}
                   onClick={() => changeAdminLanguage(lang)}
-                  className={`py-2 text-[10px] uppercase tracking-[0.2em] border relative ${
-                    selectedLanguage === lang ? 'bg-accent text-primary border-accent font-bold' : 'border-white/20 text-white/70 hover:bg-white/10'
+                  className={`py-2 text-[11px] uppercase tracking-[0.14em] rounded-full border relative ${
+                    selectedLanguage === lang ? 'bg-primary text-white border-primary font-bold' : 'border-primary/15 bg-white text-primary/70 hover:border-primary/40'
                   }`}
                 >
                   {lang}
@@ -2183,20 +2183,20 @@ export const AdminPage: React.FC = () => {
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-[10px] leading-relaxed text-white/40">
+            <p className="mt-2.5 text-[11px] leading-relaxed text-primary/50">
               {selectedLanguage === 'ru'
                 ? '✓ Основной. Сохрани — CI переведёт EN/DE автоматически.'
                 : `Правка ${selectedLanguage.toUpperCase()} напрямую (обход авто-перевода CI).`}
             </p>
           </div>
-          <div className="bg-white/5 border border-white/10 p-4">
-            <p className="text-[10px] uppercase font-mono tracking-[0.22em] text-white/50 mb-3">Резервная копия</p>
-            <div className="grid grid-cols-1 gap-3">
-              <button onClick={handleExport} className="flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-widest border border-white/15 hover:bg-white/10">
+          <div className="rounded-2xl bg-[#F5F2EB] p-4">
+            <p className="text-xs font-semibold text-primary/60 mb-2.5">Резервная копия</p>
+            <div className="grid grid-cols-1 gap-2">
+              <button onClick={handleExport} className="adm-quiet">
                 <Download size={14} />
                 Экспорт данных
               </button>
-              <label className="flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-widest border border-white/15 hover:bg-white/10 cursor-pointer">
+              <label className="adm-quiet cursor-pointer">
                 <Upload size={14} />
                 Импорт резервной копии
                 <input type="file" accept="application/json" className="hidden" onChange={handleImport} />
@@ -2205,17 +2205,17 @@ export const AdminPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-6 mt-auto border-t border-white/10 flex gap-3">
+        <div className="mt-auto flex gap-2 border-t border-primary/8 p-5">
           <button
             onClick={loadAdminData}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-widest border border-white/15 hover:bg-white/10"
+            className="adm-quiet flex-1"
           >
             {isRefreshing ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
             Обновить
           </button>
           <button
             onClick={logout}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-3 text-xs uppercase tracking-widest border border-red-500/40 text-red-200 hover:bg-red-900/20"
+            className="adm-quiet adm-danger flex-1"
           >
             <LogOut size={14} />
             Выйти
@@ -2329,7 +2329,7 @@ export const AdminPage: React.FC = () => {
             (!isNewBook && bookRequiredErrors.length) ||
             (!isNewNews && newsRequiredErrors.length);
           return (
-            <div className="mb-6 grid grid-cols-2 gap-px border border-primary/10 bg-primary/10 lg:grid-cols-5">
+            <div className="adm-tiles mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
               <div className="bg-white border border-primary/10 p-4 flex-1 min-w-[110px]">
                 <p className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Книги</p>
                 <p className="mt-1 font-serif text-3xl">{totalBooks}</p>
@@ -2454,7 +2454,7 @@ export const AdminPage: React.FC = () => {
 
               <div className="bg-white border border-primary/10">
                 <div className="p-6 md:p-8 border-b border-primary/10"><p className="text-[10px] uppercase tracking-[0.2em] font-mono text-gray-400">Быстрый старт</p><h2 className="font-serif text-3xl mt-2">Что редактируем сейчас?</h2></div>
-                <div className="grid md:grid-cols-3 xl:grid-cols-5 gap-px bg-primary/10">
+                <div className="adm-tiles adm-pad grid md:grid-cols-3 xl:grid-cols-5 gap-3">
                   <button onClick={() => setActiveTab('books')} className="min-h-[140px] bg-white p-6 text-left hover:bg-[#F8F8F4] focus:ring-4 focus:ring-inset focus:ring-accent/35">
                     <BookOpen size={20} className="text-accent" /><p className="mt-6 font-serif text-2xl">Книгу</p><p className="mt-2 text-xs leading-relaxed text-gray-500">Карточка, обложка и ссылка Shopify.</p>
                   </button>
@@ -2753,7 +2753,7 @@ export const AdminPage: React.FC = () => {
                         <span className="mt-1 block font-mono text-[9px] uppercase tracking-widest text-gray-500">готовность карточки</span>
                       </div>
                     </div>
-                    <div className="mt-5 grid grid-cols-1 gap-px border border-primary/10 bg-primary/10 sm:grid-cols-2 xl:grid-cols-5">
+                    <div className="adm-tiles mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
                       {bookSetupChecks.map(item => (
                         <div key={item.label} className="flex min-h-[52px] items-center gap-2 bg-white px-3 py-3 text-xs">
                           {item.ok

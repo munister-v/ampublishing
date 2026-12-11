@@ -41,37 +41,37 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="min-h-dvh bg-[#F5F2EB] flex items-center justify-center p-6">
-      <div className="bg-white border border-primary p-12 max-w-md w-full shadow-2xl relative overflow-hidden">
+      <div style={{ ["--rx" as string]: "28px" }} className="bg-white border border-primary/10 rx p-8 md:p-12 max-w-md w-full shadow-[0_24px_60px_rgba(14,23,38,0.08)] relative overflow-hidden">
 
         <div className="absolute top-0 right-0 p-4 opacity-10">
           <BrandLogo className="w-32 h-32 text-primary" />
         </div>
 
         <div className="relative z-10">
-          <h1 className="text-3xl font-serif mb-2">Admin Panel</h1>
-          <p className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-8">Internal System Access</p>
+          <h1 className="text-4xl font-serif mb-2">Вход в админку</h1>
+          <p className="text-sm text-primary/55 mb-8">Управление каталогом и сайтом</p>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-[10px] uppercase font-bold tracking-widest mb-2">Email</label>
+              <label className="block text-xs font-semibold text-primary/70 mb-2">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                className="w-full bg-[#F8F9FA] border-b-2 border-gray-200 p-3 outline-none focus:border-accent transition-colors"
+                className="w-full min-h-[48px] bg-[#F8F9FA] border border-primary/15 rounded-full px-5 outline-none focus:border-primary transition-colors"
                 required
                 placeholder="admin@ampublishing.org"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase font-bold tracking-widest mb-2">
-                {isSetupMode ? 'GitHub PAT (first-time setup)' : 'Password'}
+              <label className="block text-xs font-semibold text-primary/70 mb-2">
+                {isSetupMode ? 'GitHub PAT (первый вход)' : 'Пароль'}
               </label>
               <input
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                className="w-full bg-[#F8F9FA] border-b-2 border-gray-200 p-3 outline-none focus:border-accent transition-colors font-mono text-sm"
+                className="w-full min-h-[48px] bg-[#F8F9FA] border border-primary/15 rounded-full px-5 outline-none focus:border-primary transition-colors text-sm"
                 required
                 placeholder={isSetupMode ? 'ghp_...' : '••••••••'}
                 autoComplete="current-password"
@@ -79,7 +79,7 @@ export const LoginPage: React.FC = () => {
               {isSetupMode && (
                 <p className="mt-2 text-[10px] text-gray-500 leading-relaxed flex gap-1 items-start">
                   <KeyRound size={11} className="mt-0.5 flex-shrink-0" />
-                  First login — enter your GitHub PAT. Set a permanent password in Admin → Settings afterwards.
+                  Первый вход: введите GitHub PAT, потом задайте постоянный пароль в разделе «Система».
                 </p>
               )}
             </div>
@@ -87,18 +87,18 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className={`w-full bg-primary text-white py-4 uppercase font-bold text-xs tracking-[0.2em] hover:bg-accent transition-colors flex items-center justify-center gap-3 ${loading ? 'opacity-80 cursor-wait' : ''}`}
+              className={`w-full bg-primary text-white min-h-[52px] rounded-full font-semibold text-sm hover:bg-[#1b2a44] transition-colors flex items-center justify-center gap-3 ${loading ? 'opacity-80 cursor-wait' : ''}`}
             >
               {loading ? (
-                <>Authenticating <Loader2 size={14} className="animate-spin" /></>
+                <>Входим <Loader2 size={14} className="animate-spin" /></>
               ) : (
-                <>Access System <Lock size={14} /></>
+                <>Войти <Lock size={14} /></>
               )}
             </button>
           </form>
 
-          <div className="mt-8 pt-8 border-t border-gray-100 text-center">
-            <p className="text-[10px] text-gray-400 font-mono">Restricted area. Credentials are held only in this browser session.</p>
+          <div className="mt-8 pt-6 border-t border-gray-100 text-center">
+            <p className="text-xs text-primary/45">Доступ только для редакции. Данные для входа хранятся только в этом браузере.</p>
           </div>
         </div>
       </div>
