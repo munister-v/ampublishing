@@ -658,13 +658,13 @@ const ImageField: React.FC<{
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className={`inline-flex items-center gap-2 px-4 py-2 border text-[10px] uppercase tracking-[0.18em] cursor-pointer transition-colors flex-shrink-0 ${isUploading ? 'border-gray-200 text-gray-400 cursor-wait' : 'border-gray-300 hover:bg-gray-50'}`}>
+        <label className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 border text-[13px] font-medium cursor-pointer transition-colors flex-shrink-0 ${isUploading ? 'border-gray-200 text-gray-400 cursor-wait' : 'border-gray-300 hover:bg-gray-50'}`}>
           {isUploading ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
           {statusLabel[uploadStatus] ?? 'Загрузить фото'}
           <input type="file" accept="image/*" className="hidden" onChange={handleFileChange} disabled={isUploading} />
         </label>
         <button type="button" onClick={handlePasteClipboard} disabled={isUploading}
-          className="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 hover:bg-gray-50 text-[10px] uppercase tracking-[0.18em] disabled:opacity-40" title="Вставить изображение из буфера обмена (Ctrl+C → Ctrl+V)">
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-2 border border-gray-300 hover:bg-gray-50 text-[13px] font-medium disabled:opacity-40" title="Вставить изображение из буфера обмена (Ctrl+C → Ctrl+V)">
           <Clipboard size={13} />
           Вставить
         </button>
@@ -3733,12 +3733,12 @@ export const AdminPage: React.FC = () => {
 
               {siteDraft && (
                 <section className="bg-white border border-primary/10 shadow-sm overflow-hidden">
-                  <div className="px-6 py-5 border-b border-primary/10 bg-primary text-white flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div className="px-6 py-5 border-b border-primary/10 bg-[#F5F2EB] text-primary flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent">Конструктор страницы</p>
+                      <p className="text-[13px] text-primary/55">Конструктор страницы</p>
                       <h3 className="font-serif text-2xl mt-1">Структура, видимость и изображения</h3>
                     </div>
-                    <p className="text-xs text-white/55 max-w-md">Порядок меняется стрелками. Любой блок можно скрыть без удаления контента.</p>
+                    <p className="text-xs text-primary/55 max-w-md">Порядок меняется стрелками. Любой блок можно скрыть без удаления контента.</p>
                   </div>
                   <div className="p-5 md:p-6 space-y-6">
                     <div className="border border-primary/10">
@@ -4452,11 +4452,7 @@ export const AdminPage: React.FC = () => {
         {/* ── Radio section ─────────────────────────────────────────────── */}
         {activeTab === 'radio' && (
           <section className="space-y-6 max-w-2xl">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="font-serif text-3xl mb-1">Радио</h2>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-gray-400">Анонсы · Чат · Закрепы</p>
-              </div>
+            <div className="flex items-center justify-end empty:hidden">
               {radioAuthed && (
                 <button onClick={() => { clearRadioAdminToken(); setRadioAuthed(false); }}
                   className="font-mono text-[10px] uppercase tracking-widest border border-gray-200 px-3 py-2 hover:bg-gray-100 transition-colors flex items-center gap-2">
