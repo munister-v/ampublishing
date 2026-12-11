@@ -1027,7 +1027,7 @@ const StatusPanel: React.FC = () => {
           <p className="p-6 text-sm text-gray-400 font-mono">No writes yet this session.</p>
         ) : (
           <table className="w-full text-left">
-            <thead className="bg-[#F4F4F0]">
+            <thead className="bg-[#F5F2EB]">
               <tr className="font-mono text-[9px] uppercase tracking-widest text-gray-500">
                 <th className="px-4 py-3">Time</th>
                 <th className="px-4 py-3">File</th>
@@ -1079,7 +1079,7 @@ const StatusPanel: React.FC = () => {
         </div>
         {runsError && <p className="px-6 py-3 text-sm text-red-600">{runsError}</p>}
         <table className="w-full text-left">
-          <thead className="bg-[#F4F4F0]">
+          <thead className="bg-[#F5F2EB]">
             <tr className="font-mono text-[9px] uppercase tracking-widest text-gray-500">
               <th className="px-4 py-3">When</th>
               <th className="px-4 py-3">Workflow</th>
@@ -2040,14 +2040,14 @@ export const AdminPage: React.FC = () => {
   ];
 
   return (
-    <div className="admin-ui min-h-screen bg-[#F4F4F0] flex flex-col md:flex-row text-primary md:h-screen md:overflow-hidden">
+    <div className="admin-ui min-h-screen bg-[#F5F2EB] flex flex-col md:flex-row text-primary md:h-screen md:overflow-hidden">
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} commands={paletteCommands} />
       {shortcutsOpen ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-primary/40 p-4 backdrop-blur-sm" onClick={() => setShortcutsOpen(false)}>
           <div role="dialog" aria-modal="true" aria-label="Горячие клавиши" className="w-full max-w-md border border-primary/20 bg-white p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-3xl">Горячие клавиши</h2>
-              <button onClick={() => setShortcutsOpen(false)} aria-label="Закрыть" className="p-2 hover:bg-[#F4F4F0]"><X size={16} /></button>
+              <button onClick={() => setShortcutsOpen(false)} aria-label="Закрыть" className="p-2 hover:bg-[#F5F2EB]"><X size={16} /></button>
             </div>
             <dl className="mt-5 divide-y divide-primary/10 text-sm">
               {[
@@ -2581,7 +2581,7 @@ export const AdminPage: React.FC = () => {
                     key={book.id}
                     onClick={() => selectAdminBook(book.id)}
                     aria-current={selectedBookId === book.id ? 'true' : undefined}
-                    className={`w-full min-h-[84px] text-left p-3 hover:bg-gray-50 flex gap-3 items-center border-l-2 ${selectedBookId === book.id ? 'bg-[#F4F4F0] border-accent' : 'border-transparent'}`}
+                    className={`w-full min-h-[84px] text-left p-3 hover:bg-gray-50 flex gap-3 items-center border-l-2 ${selectedBookId === book.id ? 'bg-[#F5F2EB] border-accent' : 'border-transparent'}`}
                   >
                     {book.coverUrl ? (
                       <img src={book.coverUrl} alt="" className="w-10 h-14 object-cover flex-shrink-0 border border-gray-100" />
@@ -2698,7 +2698,7 @@ export const AdminPage: React.FC = () => {
                       <a
                         key={item.href}
                         href={item.href}
-                        className="inline-flex min-h-[44px] shrink-0 items-center border border-gray-200 px-3 text-[10px] font-bold uppercase tracking-widest text-gray-600 hover:border-primary hover:bg-[#F4F4F0] hover:text-primary"
+                        className="inline-flex min-h-[44px] shrink-0 items-center border border-gray-200 px-3 text-[10px] font-bold uppercase tracking-widest text-gray-600 hover:border-primary hover:bg-[#F5F2EB] hover:text-primary"
                       >
                         {item.label}
                       </a>
@@ -2739,7 +2739,7 @@ export const AdminPage: React.FC = () => {
                     </div>
                   ) : null}
 
-                  <section className="border border-primary bg-[#F4F4F0] p-5 md:p-6" aria-labelledby="book-setup-title">
+                  <section className="border border-primary bg-[#F5F2EB] p-5 md:p-6" aria-labelledby="book-setup-title">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                       <div className="max-w-2xl">
                         <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-accent">{isNewBook ? 'Новая книга · быстрый сценарий' : 'Карточка книги · готовность'}</p>
@@ -3211,7 +3211,7 @@ export const AdminPage: React.FC = () => {
                     key={item.id}
                     onClick={() => selectAdminNews(item.id)}
                     aria-current={selectedNewsId === item.id ? 'true' : undefined}
-                    className={`w-full min-h-[80px] border-l-2 p-4 text-left hover:bg-gray-50 ${selectedNewsId === item.id ? 'border-accent bg-[#F4F4F0]' : 'border-transparent'}`}
+                    className={`w-full min-h-[80px] border-l-2 p-4 text-left hover:bg-gray-50 ${selectedNewsId === item.id ? 'border-accent bg-[#F5F2EB]' : 'border-transparent'}`}
                   >
                     <div className="flex gap-3">
                       {item.imageUrl ? <img src={item.imageUrl} alt="" className="h-12 w-12 shrink-0 border border-primary/10 object-cover" /> : <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-dashed border-primary/20 bg-[#F8F8F5] font-mono text-[9px] text-gray-400">NO IMG</span>}
@@ -4218,7 +4218,7 @@ export const AdminPage: React.FC = () => {
             {/* Desktop table view */}
             <div className="hidden md:block overflow-auto">
               <table className="w-full text-left">
-                <thead className="bg-[#F4F4F0]">
+                <thead className="bg-[#F5F2EB]">
                   <tr className="font-mono text-[10px] uppercase tracking-widest text-gray-500">
                     <th className="p-4">Заказ</th>
                     <th className="p-4">Покупатель</th>
@@ -4257,7 +4257,7 @@ export const AdminPage: React.FC = () => {
                       <td className="p-4 font-bold">{order.total.toFixed(2)} {order.currency}</td>
                       <td className="p-4">
                         <div className="space-y-2">
-                          <span className="inline-flex px-3 py-1 text-[10px] uppercase tracking-[0.18em] bg-[#F4F4F0] border border-gray-200">
+                          <span className="inline-flex px-3 py-1 text-[10px] uppercase tracking-[0.18em] bg-[#F5F2EB] border border-gray-200">
                             {order.paymentMethod || 'card'}
                           </span>
                           <div className="text-[10px] uppercase tracking-[0.16em] text-gray-500">

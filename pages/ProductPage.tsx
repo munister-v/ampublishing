@@ -28,7 +28,7 @@ export const ProductPage: React.FC = () => {
 
   if (!book) {
     return (
-      <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px] min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+      <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px] min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
         <p className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-6">404</p>
         <h1 className="font-serif text-3xl md:text-4xl text-primary mb-8">{t('product.not_found')}</h1>
         <Link to="/catalog" className="inline-flex min-h-[48px] items-center gap-2 border border-primary px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-primary hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
@@ -81,7 +81,7 @@ export const ProductPage: React.FC = () => {
   const aboutParas = (book.story?.about ?? []).filter(p => p.trim() !== '' && !isLabelLine(p));
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       {shopifyLink && (
         <StickyBuyBar
           targetId="buy-box"
@@ -110,7 +110,7 @@ export const ProductPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-primary/15">
          
          {/* LEFT: IMAGE (Sticky) */}
-         <div className="lg:border-r border-primary/15 bg-[#EDEBE4] relative h-[58vh] sm:h-[64vh] lg:h-[calc(100vh-120px)] lg:sticky lg:top-[120px] flex items-center justify-center p-5 md:p-8 lg:p-20 overflow-hidden">
+         <div className="lg:border-r border-primary/15 bg-[#EBE6DB] relative h-[58vh] sm:h-[64vh] lg:h-[calc(100vh-120px)] lg:sticky lg:top-[120px] flex items-center justify-center p-5 md:p-8 lg:p-20 overflow-hidden">
              <div className="relative h-full w-full animate-fade-in">
                 <img
                   src={book.coverUrl}
@@ -474,7 +474,7 @@ export const ProductPage: React.FC = () => {
 
           {/* Order note */}
           {book.story.orderNote ? (
-            <div className="p-8 md:p-16 border-b border-primary/15 bg-[#F4F4F0]">
+            <div className="p-8 md:p-16 border-b border-primary/15 bg-[#F5F2EB]">
               <p className="text-sm text-gray-600 leading-relaxed max-w-2xl">{book.story.orderNote}</p>
             </div>
           ) : null}

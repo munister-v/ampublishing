@@ -85,7 +85,7 @@ export const ServiceOrderPage: React.FC = () => {
 
   if (result) {
     return (
-      <div className="bg-[#F4F4F0] pt-[76px] flex items-center justify-center p-6">
+      <div className="bg-[#F5F2EB] pt-[76px] flex items-center justify-center p-6">
         <div className="max-w-xl w-full bg-white border border-primary p-12 text-center animate-fade-up">
           <div className={`w-20 h-20 mx-auto flex items-center justify-center rounded-full mb-8 ${result.delivered ? 'bg-primary text-white' : 'bg-amber-100 text-amber-700'}`}>
             {result.delivered ? <Check size={40} /> : <AlertTriangle size={36} />}
@@ -121,7 +121,7 @@ export const ServiceOrderPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
 
       {/* HEADER */}
       <div className="bg-primary text-white py-20 px-6 border-b border-primary relative overflow-hidden">

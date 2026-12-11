@@ -17,7 +17,7 @@ export class AdminErrorBoundary extends React.Component<{ children?: React.React
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <main className="min-h-dvh bg-[#F4F4F0] p-6 text-primary flex items-center justify-center">
+      <main className="min-h-dvh bg-[#F5F2EB] p-6 text-primary flex items-center justify-center">
         <section className="w-full max-w-2xl border border-primary bg-white p-8 md:p-12">
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-red-600">Ошибка интерфейса</p>
           <h1 className="mt-4 font-serif text-4xl">Админка не смогла открыться</h1>

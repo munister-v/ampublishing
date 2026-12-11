@@ -486,7 +486,7 @@ export const ServicesEditor: React.FC<{
           <div className="divide-y divide-gray-100">
             {items.map((item, index) => (
               <div key={item.id}
-                className={`flex items-center gap-2 p-3 ${selected?.id === item.id ? 'bg-[#F4F4F0]' : 'hover:bg-gray-50'}`}>
+                className={`flex items-center gap-2 p-3 ${selected?.id === item.id ? 'bg-[#F5F2EB]' : 'hover:bg-gray-50'}`}>
                 <button onClick={() => setSelectedId(item.id)} className="flex-1 text-left min-w-0">
                   <p className={`font-serif text-lg leading-tight truncate ${item.enabled === false ? 'text-gray-400 line-through' : ''}`}>
                     {item.title || item.id}
@@ -571,7 +571,7 @@ export const ServicesEditor: React.FC<{
 
       {/* ── Предпросмотр ── */}
       {previewOpen ? (
-        <section className="bg-[#F4F4F0] border border-primary/20 p-6 md:p-10 space-y-6">
+        <section className="bg-[#F5F2EB] border border-primary/20 p-6 md:p-10 space-y-6">
           <div>
             <h2 className="font-serif text-4xl">{content.title}</h2>
             <p className="text-gray-500 mt-2">{content.subtitle}</p>

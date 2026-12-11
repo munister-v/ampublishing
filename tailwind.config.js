@@ -10,19 +10,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#040F1E',
+        primary: '#0E1726',
         secondary: '#11223A',
         accent: '#C9A66B',
         'accent-hover': '#B08D55',
         soft: '#E8EDF2',
-        bg: '#F4F4F0',
+        bg: '#F5F2EB',
         surface: '#FFFFFF',
         line: 'rgba(4, 15, 30, 0.12)',
       },
       fontFamily: {
         sans: ['Manrope', 'sans-serif'],
         serif: ['Cormorant Garamond', 'serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
+        // Подписи и метки набираются тем же Manrope капсом: системный моноширинный выглядел как код.
+        mono: ['Manrope', 'sans-serif'],
       },
       spacing: {
         '128': '32rem',

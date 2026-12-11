@@ -162,7 +162,7 @@ export const ServicesPage: React.FC = () => {
 
   if (!services) {
     return (
-      <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px] min-h-[60vh] flex items-center justify-center">
+      <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px] min-h-[60vh] flex items-center justify-center">
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-gray-400">
           {isLoadingData ? '…' : ''}
         </p>
@@ -174,7 +174,7 @@ export const ServicesPage: React.FC = () => {
   const checklist = (services.orderChecklist || []).filter(Boolean);
 
   return (
-    <div className="print-page bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="print-page bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       {/* HERO */}
       <header className="print-invert bg-primary text-white py-20 md:py-28 px-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[100px] translate-x-1/3 -translate-y-1/3 pointer-events-none" />

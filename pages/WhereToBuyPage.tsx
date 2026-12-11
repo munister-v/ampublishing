@@ -43,7 +43,7 @@ export const WhereToBuyPage: React.FC = () => {
   const countries = visibleCountries(data);
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       <header className="border-b border-primary/15 bg-white px-5 py-12 md:px-12 md:py-20">
         <h1 className="font-serif text-4xl leading-none md:text-6xl">{t('stores.title')}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-primary/60 md:text-xl">{t('stores.lead')}</p>

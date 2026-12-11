@@ -134,7 +134,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({ isOpen, onClose, onSel
 
   return (
     <ModalOverlay>
-      <div className="p-8 text-center bg-[#F4F4F0]">
+      <div className="p-8 text-center bg-[#F5F2EB]">
         
         {step === 'detecting' && (
           <div className="py-12">

@@ -238,7 +238,7 @@ export const SeoCenter: React.FC<{
               role="tab"
               aria-selected={section === id}
               onClick={() => setSection(id)}
-              className={`min-h-[40px] px-4 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${section === id ? 'bg-primary text-white' : 'text-gray-500 hover:bg-[#F4F4F0] hover:text-primary'}`}
+              className={`min-h-[40px] px-4 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors ${section === id ? 'bg-primary text-white' : 'text-gray-500 hover:bg-[#F5F2EB] hover:text-primary'}`}
             >
               {label}
             </button>
@@ -306,7 +306,7 @@ export const SeoCenter: React.FC<{
                 <button
                   key={path}
                   onClick={() => setSelectedPage(path)}
-                  className={`flex w-full items-center justify-between border-l-2 px-4 py-3 text-left text-sm transition-colors ${selectedPage === path ? 'border-accent bg-[#F4F4F0] font-semibold' : 'border-transparent hover:bg-[#FAFAF7]'}`}
+                  className={`flex w-full items-center justify-between border-l-2 px-4 py-3 text-left text-sm transition-colors ${selectedPage === path ? 'border-accent bg-[#F5F2EB] font-semibold' : 'border-transparent hover:bg-[#FAFAF7]'}`}
                 >
                   <span>{PAGE_LABELS[path] || path}</span>
                   {overridden ? <span className="h-1.5 w-1.5 rounded-full bg-accent" title="Есть свои настройки" /> : null}
@@ -324,7 +324,7 @@ export const SeoCenter: React.FC<{
                 </div>
                 <div className="flex border border-primary/15">
                   {LANGS.map(lang => (
-                    <button key={lang} onClick={() => setPageLang(lang)} className={`min-h-[36px] px-4 font-mono text-[11px] uppercase ${pageLang === lang ? 'bg-primary text-white' : 'hover:bg-[#F4F4F0]'}`}>{lang}</button>
+                    <button key={lang} onClick={() => setPageLang(lang)} className={`min-h-[36px] px-4 font-mono text-[11px] uppercase ${pageLang === lang ? 'bg-primary text-white' : 'hover:bg-[#F5F2EB]'}`}>{lang}</button>
                   ))}
                 </div>
               </div>

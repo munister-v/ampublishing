@@ -24,7 +24,7 @@ export const ImpressumPage: React.FC = () => {
     const text = t('static.impressum.text') as string;
     
     return (
-        <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+        <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
             <SectionHeader title={t('static.impressum.title')} bgClass="bg-[#0b1623]" />
             <div className="container mx-auto px-6 py-20 max-w-3xl">
                 <div className="bg-white p-12 border border-primary shadow-sm">
@@ -46,7 +46,7 @@ export const TermsPage: React.FC = () => {
     const isArray = Array.isArray(sections);
 
     return (
-        <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+        <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
             <SectionHeader title={t('static.terms.title')} subtitle={t('static.terms.subtitle')} bgClass="bg-[#1a2b42]" />
             
             <div className="container mx-auto px-6 py-20 max-w-4xl">
@@ -94,7 +94,7 @@ export const PrivacyPage: React.FC = () => {
     };
 
     return (
-        <div className="bg-[#F4F4F0] text-primary pt-[58px] md:pt-[76px]">
+        <div className="bg-[#F5F2EB] text-primary pt-[58px] md:pt-[76px]">
             <SectionHeader title={t('static.privacy.title')} bgClass="bg-[#11223A]" />
             
             <div className="container mx-auto px-6 py-16 md:py-24">
@@ -275,7 +275,7 @@ export const OurAuthorsPage: React.FC = () => {
   const catalogAuthors = authors.filter(author => !showcasedNames.has(author.toLowerCase()));
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       <SectionHeader
         title={t('static.our_authors.title')}
         subtitle={t('static.our_authors.subtitle')}
@@ -286,7 +286,7 @@ export const OurAuthorsPage: React.FC = () => {
         {authorShowcase.map((item, index) => (
           <article key={item.id} className="border-b border-primary/15">
             <div className={`grid grid-cols-1 lg:grid-cols-12 ${index % 2 === 1 ? 'lg:[&>*:first-child]:order-2 lg:[&>*:last-child]:order-1' : ''}`}>
-              <div className="relative h-[420px] overflow-hidden bg-[#EDEBE4] sm:h-[520px] lg:col-span-5 lg:h-auto lg:min-h-[600px]">
+              <div className="relative h-[420px] overflow-hidden bg-[#EBE6DB] sm:h-[520px] lg:col-span-5 lg:h-auto lg:min-h-[600px]">
                 <img
                   src={item.imageUrl}
                   alt={`${item.nameMain} ${item.nameAccent}`}
@@ -422,7 +422,7 @@ export const AboutPage: React.FC = () => {
       );
     })(),
     story: (
-      <section className="bg-[#F4F1EA] py-20 md:py-32">
+      <section className="bg-[#F5F2EB] py-20 md:py-32">
         <div className="container mx-auto px-5 md:px-8">
           <div className={`grid lg:grid-cols-12 gap-10 lg:gap-16 items-center ${layout.missionImageSide === 'left' ? '' : 'lg:[&>*:first-child]:order-2'}`}>
             <div className="lg:col-span-6">
@@ -515,7 +515,7 @@ export const AboutPage: React.FC = () => {
       </section>
     ),
     team: (
-      <section className="bg-[#F4F1EA] py-20 md:py-28">
+      <section className="bg-[#F5F2EB] py-20 md:py-28">
         <div className="container mx-auto px-5 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
             <div>
@@ -631,7 +631,7 @@ export const NewsPage: React.FC = () => {
 
   if (!item) {
     return (
-      <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px] min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
+      <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px] min-h-[70vh] flex flex-col items-center justify-center px-6 text-center">
         <p className="font-mono text-xs uppercase tracking-widest text-gray-500 mb-6">404</p>
         <h1 className="font-serif text-3xl md:text-4xl text-primary mb-8">{L.notFound}</h1>
         <Link to="/media" className="inline-flex items-center gap-2 border border-primary px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-primary hover:text-white transition-colors">
@@ -644,7 +644,7 @@ export const NewsPage: React.FC = () => {
   const body = (item.body && item.body.trim()) ? item.body : item.preview;
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       <article className="container mx-auto px-6 py-16 md:py-24 max-w-3xl">
         <Link to="/media" className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-accent transition-colors mb-6">
           <ArrowLeft size={14} /> {L.back}

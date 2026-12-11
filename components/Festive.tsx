@@ -255,7 +255,7 @@ export const SnowDrift: React.FC = () => {
   if (!isFestive()) return null;
   return (
     <svg aria-hidden="true" viewBox="0 0 400 20" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-4 w-full md:h-5">
-      <path d="M0 0H400V7C385 15 372 15 357 8C342 1 330 4 316 11C300 19 288 17 272 9C258 2 246 5 232 12C216 19 204 16 190 9C176 2 164 5 150 12C134 19 122 16 108 9C94 2 82 5 68 12C52 19 40 16 26 9C16 4 8 5 0 9Z" fill="#F4F4F0" />
+      <path d="M0 0H400V7C385 15 372 15 357 8C342 1 330 4 316 11C300 19 288 17 272 9C258 2 246 5 232 12C216 19 204 16 190 9C176 2 164 5 150 12C134 19 122 16 108 9C94 2 82 5 68 12C52 19 40 16 26 9C16 4 8 5 0 9Z" fill="#F5F2EB" />
       <circle cx="60" cy="14" r="1.1" fill="#F3E3BE" fillOpacity=".8" />
       <circle cx="210" cy="17" r="1" fill="#F3E3BE" fillOpacity=".8" />
       <circle cx="330" cy="15" r="1.1" fill="#F3E3BE" fillOpacity=".8" />
@@ -287,8 +287,8 @@ export const NewYearLine: React.FC = () => {
   const left = now.getMonth() === 11 ? Math.ceil((new Date(now.getFullYear() + 1, 0, 1).getTime() - now.getTime()) / 864e5) : 0;
   return (
     <Link to="/catalog" className="group relative isolate block overflow-hidden border-b border-primary/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent">
-      <img src={`${import.meta.env.BASE_URL}images/winter/shishkin-1890.jpg`} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_58%] transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]" />
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,16,30,.82)_0%,rgba(8,16,30,.55)_55%,rgba(8,16,30,.2)_100%)]" />
+      <img src={`${import.meta.env.BASE_URL}images/winter/savrasov-1871.jpg`} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[35%_64%] transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]" />
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,16,30,.85)_0%,rgba(8,16,30,.55)_50%,rgba(8,16,30,.1)_100%)]" />
       <span className="flex min-h-[190px] flex-col items-start justify-center gap-6 px-5 pb-10 pt-8 md:min-h-[230px] md:flex-row md:items-center md:justify-between md:px-12 md:pb-8">
         <span className="min-w-0">
           <span className="block font-serif text-[1.9rem] leading-[1.05] text-white md:text-[3rem]">{t('festive.strip_title') as string}</span>
@@ -304,7 +304,7 @@ export const NewYearLine: React.FC = () => {
           <ArrowRight size={14} aria-hidden="true" />
         </span>
       </span>
-      <span aria-hidden="true" className="absolute bottom-2.5 right-5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55 md:right-12">И. Шишкин · Зима · 1890</span>
+      <span aria-hidden="true" className="absolute bottom-2.5 right-5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/55 md:right-12">А. Саврасов · Зимний пейзаж · 1871</span>
     </Link>
   );
 };

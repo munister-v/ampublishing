@@ -172,12 +172,12 @@ export const CatalogPage: React.FC = () => {
   const allFormats: Format[] = ['hardcover', 'paperback', 'digital', 'special_edition'];
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       
       {/* 1. CATALOG HEADER */}
-      <div className="border-b border-primary/15 px-5 py-8 sm:p-6 md:p-12 bg-white flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-20">
+      <div className="border-b border-primary/10 px-5 py-10 md:px-12 md:py-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-20">
         <div>
-            <h1 className="text-5xl md:text-7xl font-serif uppercase leading-[0.95] text-primary break-words">
+            <h1 className="text-[2.8rem] md:text-[4.6rem] font-serif leading-[0.95] tracking-[-0.015em] text-primary break-words">
                 {searchQuery ? t('catalog.title_search') : t('catalog.title_all')}
             </h1>
             <div className="flex items-center gap-4 mt-6">
@@ -246,7 +246,7 @@ export const CatalogPage: React.FC = () => {
       <div className="flex flex-col md:flex-row border-b border-primary md:min-h-[calc(100vh-80px)] relative">
         
         {/* 2. SIDEBAR FILTERS (Sticky) */}
-        {showFilters && <aside className="hidden md:block w-[300px] xl:w-[360px] border-r border-primary bg-[#F4F4F0] flex-shrink-0 relative z-10">
+        {showFilters && <aside className="hidden md:block w-[300px] xl:w-[360px] border-r border-primary bg-[#F5F2EB] flex-shrink-0 relative z-10">
            <div className="sticky top-[76px] h-[calc(100vh-76px)] overflow-y-auto custom-scrollbar p-8">
               
               {/* Removed Active Filters Block as requested */}
@@ -335,14 +335,14 @@ export const CatalogPage: React.FC = () => {
         </div>}
 
         {/* 3. PRODUCT GRID / LIST */}
-        <div className="flex-1 bg-white">
+        <div className="flex-1">
            {isFiltering ? (
                <div className={`${viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3' : 'flex flex-col'}`}>
                    {Array.from({length: 6}).map((_, i) => <ProductSkeleton key={i} />)}
                </div>
            ) : visibleBooks.length > 0 ? (
                <>
-                   <div className={`${viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3' : 'flex flex-col'}`}>
+                   <div className={`${viewMode === 'grid' ? 'grid grid-cols-2 gap-x-5 gap-y-12 px-5 py-10 sm:gap-x-8 md:px-12 md:py-14 lg:grid-cols-3 xl:grid-cols-4' : 'flex flex-col'}`}>
                       {visibleBooks.map(book => (
                          <ProductCard key={book.id} book={book} viewMode={viewMode} />
                       ))}
@@ -350,7 +350,7 @@ export const CatalogPage: React.FC = () => {
                    
                    {/* Load More / Pagination */}
                    {filteredBooks.length > visibleBooks.length && (
-                       <div className="p-12 border-t border-primary flex justify-center bg-[#F4F4F0]">
+                       <div className="p-12 border-t border-primary flex justify-center bg-[#F5F2EB]">
                            <button 
                              onClick={handleLoadMore}
                              className="flex items-center gap-3 border border-primary px-8 py-4 uppercase font-bold text-xs tracking-[0.2em] hover:bg-primary hover:text-white transition-all group"
@@ -379,7 +379,7 @@ export const CatalogPage: React.FC = () => {
 
        {/* 4. MOBILE FILTERS OVERLAY */}
        {mobileFiltersOpen && (
-         <div className="fixed inset-0 z-50 bg-[#F4F4F0] flex flex-col animate-fade-in">
+         <div className="fixed inset-0 z-50 bg-[#F5F2EB] flex flex-col animate-fade-in">
             <div className="flex justify-between items-center p-6 border-b border-primary bg-white">
                <h2 className="text-3xl font-serif">{t('catalog.filters.title')}</h2>
                <button onClick={() => setMobileFiltersOpen(false)} className="p-2 border border-transparent hover:border-primary"><X size={24}/></button>

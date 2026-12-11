@@ -41,19 +41,19 @@ const LanguageMenu: React.FC<{ language: 'ru' | 'en' | 'de'; onSelect: (lang: 'r
   }, [open]);
 
   return (
-    <div ref={ref} className="relative hidden md:flex w-[68px] border-r border-primary">
+    <div ref={ref} className="relative hidden md:flex">
       <button
         onClick={() => setOpen(value => !value)}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${label}: ${LANGUAGE_NAMES[language]}`}
-        className={`flex w-full items-center justify-center gap-1 font-mono text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-300 ${open ? 'bg-primary text-white' : 'hover:bg-primary/[0.05]'}`}
+        className={`flex h-11 items-center justify-center gap-1 rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${open ? 'bg-primary text-white' : 'text-primary/70 hover:bg-primary/[0.06] hover:text-primary'}`}
       >
         {language}
         <ChevronDown size={12} strokeWidth={1.5} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open ? (
-        <div role="menu" className="absolute right-0 top-full z-50 mt-px w-44 border border-primary bg-[#F4F4F0] shadow-[0_18px_40px_-18px_rgba(4,15,30,0.45)] animate-fade-in">
+        <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-xl border border-primary/10 bg-[#F5F2EB] shadow-[0_18px_40px_-18px_rgba(14,23,38,0.45)] animate-fade-in">
           {(['ru', 'en', 'de'] as const).map(lang => (
             <button
               key={lang}
@@ -140,56 +140,36 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-40 bg-[#F4F4F0] border-b border-primary text-primary h-[58px] md:h-[76px]">
-        <div className="w-full h-full flex items-stretch">
-          
-          {/* Logo */}
-          <Link to="/" className="w-[118px] md:w-[190px] border-r border-primary flex items-center justify-center group relative overflow-hidden flex-shrink-0 px-3 pressable">
-             <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out-quart" />
-             <div className="relative z-10 w-full h-9 md:h-12">
-                <BrandLogo className="w-full h-full object-contain absolute inset-0 transition-opacity duration-500 group-hover:opacity-0" />
-                <BrandLogo white className="w-full h-full object-contain absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-             </div>
+      <header className="fixed left-0 top-0 z-40 h-[58px] w-full border-b border-primary/10 bg-[#F5F2EB]/90 text-primary backdrop-blur-md md:h-[76px]">
+        <div className="flex h-full w-full items-center gap-4 px-4 md:px-8 xl:px-12">
+          <Link to="/" aria-label="AM Publishing" className="flex h-full shrink-0 items-center pressable">
+            <BrandLogo className="h-8 w-auto md:h-10" />
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex flex-1 items-stretch border-r border-primary">
+          <nav className="hidden flex-1 items-center justify-center gap-6 lg:flex xl:gap-9" aria-label={t('nav.menu_open')}>
             {headerNav.map((item) => (
-              <React.Fragment key={item.id}>
-                <NavLink
-                  to={item.path}
-                  className={({ isActive }) =>
-                    `flex-auto flex items-center justify-center whitespace-nowrap px-2 xl:px-3 text-[11.5px] xl:text-[12px] uppercase tracking-[0.07em] xl:tracking-[0.22em] font-bold relative group overflow-hidden ${
-                      isActive ? 'text-white' : 'text-primary'
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <div className={`absolute inset-0 bg-primary ${isActive ? 'translate-y-0' : 'translate-y-full'} transition-transform duration-300`} />
-                      <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out-quart" />
-                      <span className="relative z-10 group-hover:text-white transition-colors duration-500">
-                        {t(item.labelKey)}
-                      </span>
-                    </>
-                  )}
-                </NavLink>
-              </React.Fragment>
+              <NavLink
+                key={item.id}
+                to={item.path}
+                className={({ isActive }) =>
+                  `relative whitespace-nowrap py-2 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-accent after:transition-transform after:duration-500 ${
+                    isActive ? 'text-primary after:scale-x-100' : 'text-primary/60 after:scale-x-0 hover:text-primary hover:after:scale-x-100'
+                  }`
+                }
+              >
+                {t(item.labelKey)}
+              </NavLink>
             ))}
           </nav>
 
-          {/* Tools Grid — on phones it takes the free width, so the shop
-              button can carry its label instead of a lone arrow. */}
-          <div className="flex flex-1 items-stretch justify-end lg:flex-none">
-             <button 
+          <div className="ml-auto flex items-center gap-1 md:gap-2 lg:ml-0">
+            <button
               onClick={() => setSearchOpen(!searchOpen)}
               aria-label={t('nav.search_open')}
-              className={`w-[56px] md:w-[76px] md:border-l lg:border-l-0 border-r border-primary flex items-center justify-center transition-colors duration-500 relative group overflow-hidden ${searchOpen ? 'text-white' : ''}`}
+              aria-expanded={searchOpen}
+              className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300 ${searchOpen ? 'bg-primary text-white' : 'hover:bg-primary/[0.06]'}`}
             >
-              <div className={`absolute inset-0 bg-primary transition-transform duration-500 ease-out-quart ${searchOpen ? 'translate-y-0' : 'translate-y-full group-hover:translate-y-0'}`}></div>
-              <div className="relative z-10 group-hover:text-white transition-colors duration-500">
-                 {searchOpen ? <X size={18} strokeWidth={1} /> : <Search size={18} strokeWidth={1} />}
-              </div>
+              {searchOpen ? <X size={18} strokeWidth={1.5} /> : <Search size={18} strokeWidth={1.5} />}
             </button>
 
             <LanguageMenu language={language} onSelect={setLanguage} label={t('nav.language')} />
@@ -198,21 +178,18 @@ export const Header: React.FC = () => {
               href={SHOPIFY_STORE_URL}
               onClick={() => analytics.track('shopify_buy_click', { source: 'header', destination: SHOPIFY_STORE_URL })}
               aria-label={t('nav.shop')}
-              className="flex-1 max-w-[180px] md:flex-none md:max-w-none md:w-[148px] min-h-[44px] flex items-center justify-center gap-2 relative group overflow-hidden border-primary bg-accent text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary"
+              className="ml-1 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-accent hover:text-primary md:h-11 md:px-5"
             >
-              <div className="absolute inset-0 bg-primary translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
-              <span className="relative z-10 text-[12px] font-bold uppercase tracking-[0.18em] group-hover:text-white transition-colors duration-300">
-                {t('nav.shop')}
-              </span>
-              <ArrowUpRight className="relative z-10 group-hover:text-white transition-colors duration-300" size={16} strokeWidth={1.5} aria-hidden="true" />
+              {t('nav.shop')}
+              <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
             </a>
 
-             <button 
+            <button
               onClick={() => setMobileMenuOpen(true)}
               aria-label={t('nav.menu_open')}
-              className="lg:hidden w-[56px] border-l border-primary flex items-center justify-center bg-primary text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary/[0.06] lg:hidden"
             >
-              <Menu size={20} />
+              <Menu size={20} strokeWidth={1.5} />
             </button>
           </div>
         </div>
@@ -309,7 +286,7 @@ export const Header: React.FC = () => {
                   setMobileMenuOpen(false);
                   analytics.track('shopify_buy_click', { source: 'mobile_menu', destination: SHOPIFY_STORE_URL });
                 }}
-                className="mt-5 min-h-[56px] bg-accent text-primary px-5 py-4 text-sm font-bold uppercase tracking-[0.2em] flex items-center justify-between border border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-6 min-h-[52px] rounded-full bg-accent text-primary px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] flex items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {t('nav.shop')}
                 <ArrowUpRight size={20} aria-hidden="true" />

@@ -125,7 +125,7 @@ export const CommandPalette: React.FC<{
                   aria-selected={index === active}
                   onMouseMove={() => setActive(index)}
                   onClick={() => execute(command)}
-                  className={`flex w-full items-center gap-3 px-5 py-2.5 text-left ${index === active ? 'bg-[#F4F4F0]' : ''}`}
+                  className={`flex w-full items-center gap-3 px-5 py-2.5 text-left ${index === active ? 'bg-[#F5F2EB]' : ''}`}
                 >
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center border ${index === active ? 'border-accent bg-accent/15 text-primary' : 'border-primary/10 text-gray-500'}`}>{command.icon}</span>
                   <span className="min-w-0 flex-1">

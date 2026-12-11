@@ -42,7 +42,7 @@ const Toggle: React.FC<{ checked: boolean; onChange: (v: boolean) => void; label
     type="button"
     onClick={() => onChange(!checked)}
     className={`w-full flex items-center gap-4 p-4 border text-left transition-colors ${
-      checked ? 'border-primary bg-[#F4F4F0]' : 'border-gray-200 hover:border-gray-300'
+      checked ? 'border-primary bg-[#F5F2EB]' : 'border-gray-200 hover:border-gray-300'
     }`}
   >
     <span className={`w-5 h-5 border border-primary flex items-center justify-center ${checked ? 'bg-primary text-white' : ''}`}>
@@ -311,7 +311,7 @@ export const IntegrationsPanel: React.FC<{
       {/* ─────────── SHOPIFY ─────────── */}
       {section === 'shopify' ? (
         <section className="bg-white border border-primary/10 p-5 md:p-6 space-y-6">
-          <div className="border border-primary bg-[#F4F4F0] p-4 md:p-5">
+          <div className="border border-primary bg-[#F5F2EB] p-4 md:p-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">Основной способ подключения</p>

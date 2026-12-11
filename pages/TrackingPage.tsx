@@ -28,7 +28,7 @@ export const TrackingPage: React.FC = () => {
   const email = siteSettings?.contacts.email || 'info@ampublishing.org';
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       <header className="bg-primary text-white py-20 md:py-24 px-6">
         <div className="container mx-auto max-w-4xl">
           <Truck size={32} className="text-accent mb-6" />

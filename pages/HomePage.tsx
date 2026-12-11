@@ -92,12 +92,12 @@ export const HomePage: React.FC = () => {
 
   const heroBook = heroBooks[0];
   const fest = isFestive();
-  const kicker = 'font-mono text-[12px] uppercase tracking-[0.18em] text-primary/65';
-  const pill = 'inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 font-mono text-[12px] uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  const kicker = 'font-mono text-[11.5px] uppercase tracking-[0.18em] text-primary/60';
+  const pill = 'inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
   const SectionHead: React.FC<{ eyebrow?: string; title: string; to?: string; cta?: string; id?: string }> = ({ eyebrow, title, to, cta, id }) => (
-    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-primary/15 px-5 pb-6 pt-12 md:px-12 md:pb-7 md:pt-16">
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-5 pt-14 md:px-12 md:pt-24">
       <div>
-        <h2 id={id} className="font-serif text-4xl leading-none md:text-6xl">{title}</h2>
+        <h2 id={id} className="font-serif text-[2.6rem] leading-none tracking-[-0.015em] md:text-[4.2rem]">{title}</h2>
       </div>
       {to ? (
         <Link to={to} className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 transition-colors hover:text-primary">
@@ -108,49 +108,53 @@ export const HomePage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
       {/* Тонкая полоса прогресса под шапкой */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-[58px] z-40 h-[2px] md:top-[76px]">
         <div ref={progressRef} className="h-full origin-left bg-accent will-change-transform" style={{ transform: 'scaleX(var(--sp, 0))' }} />
       </div>
 
-      {/* 1. ПЕРВЫЙ ЭКРАН: одна колонка текста, одна обложка, ровные отступы */}
-      <section className="border-b border-primary/15">
-        <div className="grid grid-cols-1 lg:min-h-[min(78vh,780px)] lg:grid-cols-12">
-          <div className="flex flex-col justify-between px-5 py-10 md:px-12 md:py-14 lg:col-span-7 lg:border-r lg:border-primary/15">
-            <p className={kicker}>{t('home.established')}</p>
-            <div className="py-16 md:py-24">
-              <h1 className="font-serif text-[2.9rem] uppercase leading-[0.96] text-primary text-balance sm:text-7xl lg:text-[5.4vw] xl:text-[5vw]">
-                {t('home.hero_title_1')}{heroLine2 ? <><br />{heroLine2}</> : null}
-              </h1>
-              <p className="mt-7 max-w-md whitespace-pre-line text-[16px] leading-relaxed text-primary/65 md:text-[17px]">{t('home.hero_subtitle')}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/our-authors" className={`${pill} bg-primary text-white hover:bg-secondary`}>{t('nav.our_authors')} <ArrowRight size={14} aria-hidden="true" /></Link>
-              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className={`${pill} border border-primary/25 text-primary hover:border-primary`}>{t('home.hero_app_cta')} <ArrowUpRight size={14} aria-hidden="true" /></a>
-            </div>
+      {/* 1. ПЕРВЫЙ ЭКРАН: текст на бумаге, справа зимний лес Шишкина и новая книга */}
+      <section className="relative overflow-hidden border-b border-primary/10">
+        <div className="relative grid grid-cols-1 lg:min-h-[min(calc(100svh-76px),860px)] lg:grid-cols-12">
+          {/* картина или тёплый фон: на телефоне сверху, на широком экране справа под текстом */}
+          <div className="relative order-first h-[min(52svh,460px)] min-h-[340px] overflow-hidden lg:absolute lg:inset-y-0 lg:left-[34%] lg:right-0 lg:h-auto">
+            {fest ? (
+              <img src={`${base}images/winter/shishkin-1890.jpg`} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[60%_55%]" />
+            ) : (
+              <div className="absolute inset-0 bg-[#EBE6DB]" />
+            )}
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#F5F2EB_0%,rgba(245,242,235,0)_30%)] lg:bg-[linear-gradient(90deg,#F5F2EB_0%,rgba(245,242,235,.75)_22%,rgba(245,242,235,0)_48%)]" />
+            {fest && <Snow density={0.5} max={30} />}
+            {heroBook ? (
+              <div className="absolute inset-0 flex items-center justify-center pt-2 lg:justify-end lg:pr-[12%]">
+                <Link to={`/product/${heroBook.id}`} aria-label={`${heroBook.title} - ${heroBook.author}`} className="group relative block [perspective:1600px]">
+                  <span className="relative block aspect-[2/3] w-[150px] transition-transform duration-700 ease-out [transform-style:preserve-3d] [transform:rotateY(-18deg)_rotateX(3deg)] group-hover:[transform:rotateY(-8deg)_rotateX(1deg)] sm:w-[180px] lg:w-[260px] xl:w-[290px]">
+                    <img src={heroBook.coverUrl} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover shadow-[0_40px_60px_-30px_rgba(14,23,38,.75)]" />
+                    <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[8%] bg-[linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.18)_45%,rgba(0,0,0,0))]" />
+                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(105deg,rgba(255,255,255,0)_40%,rgba(255,255,255,.22)_52%,rgba(255,255,255,0)_64%)] mix-blend-soft-light" />
+                    <span aria-hidden="true" className="absolute right-0 top-[1.2%] bottom-[1.2%] w-[12px] origin-right [transform:rotateY(-90deg)] bg-[repeating-linear-gradient(90deg,#f4efe4_0,#f4efe4_1px,#d9d1c0_1px,#d9d1c0_2px)]" />
+                  </span>
+                  <span aria-hidden="true" className="absolute -bottom-5 left-[8%] right-[2%] h-6 rounded-[50%] bg-[#0E1726]/40 blur-xl" />
+                </Link>
+              </div>
+            ) : null}
+            {fest && <p className="pointer-events-none absolute bottom-4 right-5 hidden font-mono text-[11px] uppercase tracking-[0.16em] text-primary/70 lg:block">И. Шишкин · Зима · 1890</p>}
           </div>
 
-          <div className={`relative flex flex-col items-center justify-center overflow-hidden px-8 py-12 md:py-16 lg:col-span-5 ${fest ? 'bg-[radial-gradient(circle_at_50%_38%,#1b3560_0%,#0b1d38_58%,#050e19_100%)]' : 'bg-[#EDEBE4]'}`}>
-            {fest && (
-              <>
-                <Snow density={0.55} max={26} />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-accent/30 sm:inset-4" />
-              </>
-            )}
-            {heroBook ? (
-              <>
-                <Link to={`/product/${heroBook.id}`} aria-label={`${heroBook.title} - ${heroBook.author}`} className={`relative block aspect-[2/3] w-[58%] max-w-[300px] transition-transform duration-500 hover:-translate-y-1 ${fest ? 'shadow-[0_34px_60px_-24px_rgba(0,0,0,.85)]' : 'shadow-[0_32px_60px_-30px_rgba(4,15,30,.6)]'}`}>
-                  <img src={heroBook.coverUrl} alt="" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
-                </Link>
-                <div className={`relative mt-8 w-full max-w-[300px] border-t pt-4 ${fest ? 'border-white/20 text-white' : 'border-primary/15'}`}>
-                  <p className="font-serif text-2xl leading-tight">{heroBook.title}</p>
-                  <p className={`mt-1 font-mono text-[12px] uppercase tracking-[0.14em] ${fest ? 'text-white/60' : 'text-primary/65'}`}>{heroBook.author}</p>
-                </div>
-              </>
-            ) : (
-              <img src={heroImageUrl} alt="" fetchPriority="high" decoding="async" className="aspect-[2/3] w-[58%] max-w-[300px] object-cover shadow-[0_32px_60px_-30px_rgba(4,15,30,.6)]" />
-            )}
+          <div className="relative z-10 flex flex-col justify-center px-5 pb-12 pt-2 md:px-12 lg:col-span-6 lg:py-20 xl:pl-20">
+            <p className={kicker}>{t('home.established')}</p>
+            <h1 className="mt-6 font-serif text-[3.4rem] leading-[0.92] tracking-[-0.02em] text-primary text-balance sm:text-7xl lg:text-[6.2rem] xl:text-[7rem]">
+              {t('home.hero_title_1')}{heroLine2 ? <> {heroLine2}</> : null}
+            </h1>
+            <p className="mt-7 max-w-[30rem] text-[17px] leading-relaxed text-primary/70 md:text-lg">{String(t('home.hero_subtitle')).replace(/\s*\n\s*/g, ' ')}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Link to="/our-authors" className={`${pill} bg-primary text-white hover:bg-accent hover:text-primary`}>{t('nav.our_authors')} <ArrowRight size={14} aria-hidden="true" /></Link>
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-[44px] items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-primary/75 transition-colors hover:text-primary">
+                <span className="border-b border-primary/25 pb-0.5 transition-colors group-hover:border-primary">{t('home.hero_app_cta')}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -170,10 +174,10 @@ export const HomePage: React.FC = () => {
       {newBooks.length > 0 && (
         <section aria-labelledby="home-new-title">
           <SectionHead id="home-new-title" title={t('home.new_arrivals') as string} to="/catalog" cta={t('home.view_all') as string} />
-          <div {...shelf.hold}>
-            <div className={`flex snap-x snap-mandatory overflow-x-auto scroll-smooth overscroll-x-contain [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4 border-b border-primary/15 transition-opacity duration-500 ${shelf.fading ? 'opacity-0' : 'opacity-100'}`}>
+          <div {...shelf.hold} className="px-5 pb-14 pt-10 md:px-12 md:pb-20 md:pt-12">
+            <div className={`-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-4 transition-opacity duration-500 ${shelf.fading ? 'opacity-0' : 'opacity-100'}`}>
               {newBooks.map((book, i) => (
-                <Reveal key={book.id} delay={i * 90} className="w-[78%] shrink-0 snap-start sm:w-auto">
+                <Reveal key={book.id} delay={i * 90} className="w-[72%] shrink-0 snap-start sm:w-auto">
                   <ProductCard book={book} />
                 </Reveal>
               ))}
@@ -184,22 +188,23 @@ export const HomePage: React.FC = () => {
 
       {/* 3. АВТОРЫ */}
       {showcase.length > 0 && (
-        <section className="border-b border-primary/15 bg-white" aria-labelledby="home-authors-title">
+        <section className="border-t border-primary/10" aria-labelledby="home-authors-title">
           <SectionHead id="home-authors-title" title={t('home.authors_title') as string} to="/our-authors" cta={t('home.authors_cta') as string} />
-          <div className="grid grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 px-5 pb-16 pt-10 md:gap-x-8 md:px-12 md:pb-24 md:pt-12 lg:grid-cols-4">
             {showcase.map((a, i) => {
               const name = `${a.nameMain} ${a.nameAccent}`;
               return (
-                <Reveal key={a.id} delay={i * 80} className={`${i % 2 === 0 ? 'border-r border-primary/10' : ''} ${i < 2 ? 'border-b border-primary/10 lg:border-b-0' : ''} ${i < 3 ? 'lg:border-r lg:border-primary/10' : 'lg:border-r-0'}`}>
-                  <Link to="/our-authors" className="group flex h-full flex-col items-start gap-5 px-5 py-10 transition-colors duration-500 hover:bg-primary/[0.025] md:px-8 md:py-12">
-                    {a.imageUrl ? (
-                      <img src={a.imageUrl.startsWith('/') ? `${base}${a.imageUrl.slice(1)}` : a.imageUrl} alt={name} loading="lazy" decoding="async" className="h-24 w-24 rounded-full object-cover object-top grayscale transition duration-700 group-hover:grayscale-0 md:h-28 md:w-28" />
-                    ) : (
-                      <span aria-hidden="true" className="flex h-24 w-24 items-center justify-center rounded-full bg-primary font-serif text-3xl text-accent md:h-28 md:w-28 md:text-4xl">{a.initial}{a.nameAccent[0]}</span>
-                    )}
-                    <div>
-                      <p className="font-serif text-[1.4rem] leading-tight md:text-[1.75rem]">{name}</p>
-                    </div>
+                <Reveal key={a.id} delay={i * 80}>
+                  <Link to="/our-authors" className="group block">
+                    <span className="block aspect-[4/5] overflow-hidden bg-[#EBE6DB]">
+                      {a.imageUrl ? (
+                        <img src={a.imageUrl.startsWith('/') ? `${base}${a.imageUrl.slice(1)}` : a.imageUrl} alt={name} loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_20%] grayscale transition duration-[900ms] ease-out group-hover:scale-[1.03] group-hover:grayscale-0" />
+                      ) : (
+                        <span aria-hidden="true" className="flex h-full w-full items-center justify-center font-serif text-6xl text-primary/30">{a.initial}{a.nameAccent[0]}</span>
+                      )}
+                    </span>
+                    <span className="mt-4 block font-serif text-[1.35rem] leading-tight md:text-[1.6rem]">{name}</span>
+                    {a.tags[0] ? <span className="mt-1 block font-mono text-[11.5px] uppercase tracking-[0.14em] text-primary/60">{a.tags[0]}</span> : null}
                   </Link>
                 </Reveal>
               );
@@ -244,15 +249,7 @@ export const HomePage: React.FC = () => {
             </div>
           </Reveal>
 
-          <div ref={phonesRef} className={`relative flex items-center justify-center overflow-hidden px-5 pb-24 pt-12 lg:col-span-6 lg:min-h-[700px] lg:justify-end lg:py-16 lg:pr-[7%] ${fest ? 'bg-[#0b1423]' : 'bg-[#EDEBE4]'}`} aria-hidden="true">
-            {fest && (
-              <>
-                <img src={`${base}images/winter/savrasov-1871.jpg`} alt="" loading="lazy" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[30%_62%]" />
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,14,26,0)_0%,rgba(7,14,26,.35)_100%),linear-gradient(0deg,rgba(7,14,26,.75)_0%,rgba(7,14,26,0)_22%)]" />
-                <Snow density={0.55} max={26} />
-                <p className="pointer-events-none absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.16em] text-white/70 md:bottom-7 md:left-8">А. Саврасов · Зимний пейзаж · 1871</p>
-              </>
-            )}
+          <div ref={phonesRef} className={`relative flex items-center justify-center overflow-hidden px-5 pb-24 pt-12 lg:col-span-6 lg:min-h-[700px] lg:py-16 bg-[#EBE6DB]`} aria-hidden="true">
             <div className="relative" style={{ transform: 'translate3d(0, calc(var(--p, 0) * -18px), 0)' }}>
               <PhoneFrame src={`${base}images/app/${APP_SHOTS[0]}.jpg`} className="w-[210px] sm:w-[270px] lg:w-[290px]">
                 {APP_SHOTS.map((shot, i) => (
@@ -265,7 +262,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. АВТОРАМ */}
-      <section className="border-b border-primary/15 bg-white" aria-labelledby="home-manuscript-title">
+      <section className="border-y border-primary/10" aria-labelledby="home-manuscript-title">
         <div className="grid grid-cols-1 md:grid-cols-12 md:items-end">
           <Reveal className="px-5 py-14 sm:px-12 md:col-span-8 md:py-20">
             <h2 id="home-manuscript-title" className="font-serif text-4xl leading-[1] text-balance md:text-6xl">{t('home.manuscript_title')}</h2>
@@ -297,12 +294,12 @@ export const HomePage: React.FC = () => {
 
       {/* 7. НОВОСТИ */}
       {news.length > 0 && (
-        <section className="bg-white" aria-labelledby="home-news-title">
+        <section aria-labelledby="home-news-title">
           <SectionHead id="home-news-title" title={t('nav.media') as string} to="/media" cta={t('home.view_all') as string} />
           {news.slice(0, 3).map((n) => (
             <Reveal key={n.id}>
               <Link to={`/news/${n.id}`} className="group block">
-                <div className="flex gap-5 border-b border-primary/15 px-5 py-6 transition-colors duration-500 group-hover:bg-primary/[0.025] md:gap-10 md:px-12 md:py-9">
+                <div className="flex gap-5 border-b border-primary/10 px-5 py-6 transition-colors duration-500 group-hover:bg-white/60 md:gap-10 md:px-12 md:py-9">
                   <time dateTime={n.date} className="hidden w-52 shrink-0 pt-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 md:block">{formatNewsDate(n.date, language)}</time>
                   <div className="min-w-0 flex-1">
                     <time dateTime={n.date} className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65 md:hidden">{formatNewsDate(n.date, language)}</time>

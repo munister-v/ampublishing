@@ -130,7 +130,7 @@ export const CommunitiesPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#F4F4F0] pt-[58px] text-primary md:pt-[76px]">
+    <div className="bg-[#F5F2EB] pt-[58px] text-primary md:pt-[76px]">
       <header className="border-b border-primary bg-primary px-5 py-12 text-white md:px-12 md:py-16">
         <p className="mb-4 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">Евросоюз на русском</p>
         <h1 className="max-w-4xl text-balance font-serif text-5xl leading-[1] md:text-7xl">Карта русскоязычных сообществ</h1>
