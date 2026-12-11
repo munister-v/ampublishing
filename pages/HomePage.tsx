@@ -203,26 +203,23 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="relative z-10 flex flex-col justify-center px-5 pb-12 pt-4 md:px-12 lg:col-span-5 lg:py-20 xl:pl-20">
-            <PressSeal className="h-[84px] w-[84px] md:h-[104px] md:w-[104px]" />
             {(() => {
               const full = `${t('home.hero_title_1')}${heroLine2 ? ` ${heroLine2}` : ''}`;
               const cut = full.indexOf(' ');
               const first = cut > 0 ? full.slice(0, cut) : full;
               const rest = cut > 0 ? full.slice(cut + 1) : '';
               return (
-                <PressTitle first={first} second={rest || undefined} className="mt-6 w-full max-w-[34rem] lg:max-w-[40rem]" />
+                <div className="relative mt-4 w-full max-w-[34rem] lg:max-w-[40rem]">
+                  <PressTitle first={first} second={rest || undefined} className="w-full" />
+                  {/* печать стоит в пустом углу над «с собой», краем заходит на строки, как штемпель на оттиске */}
+                  <PressSeal text={t('home.established') as string} className="absolute right-[-1%] top-[-12%] aspect-square w-[33%] mix-blend-multiply sm:right-[3%] lg:right-[1%] lg:top-[-14%] lg:w-[31%]" />
+                </div>
               );
             })()}
             <p className="mt-7 max-w-[30rem] text-[17px] leading-relaxed text-primary/75 md:text-lg">{String(t('home.hero_subtitle')).replace(/\s*\n\s*/g, ' ')}</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link to="/catalog" className="btn btn-dark">{t('nav.catalog')}</Link>
               <Link to="/our-authors" className="btn btn-line">{t('nav.our_authors')}</Link>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
-              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label={t('footer.app_alt') as string} className="inline-block leading-none transition-transform duration-200 hover:-translate-y-0.5">
-                <img src={`${base}app/app-store-badge-black.svg`} alt={t('footer.app_alt') as string} width={144} height={48} className="h-[48px] w-auto" />
-              </a>
-              <AndroidBadge height={48} />
             </div>
             {heroBook ? (
               <div style={{ ['--rx' as string]: '16px' }} className="rx mt-8 flex items-center justify-between gap-4 bg-white/70 p-4 ring-1 ring-primary/10 lg:hidden">

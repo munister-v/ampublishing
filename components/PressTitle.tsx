@@ -62,29 +62,41 @@ export const PressTitle: React.FC<{ first: string; second?: string; className?: 
   );
 };
 
-/** Печать издательства: надпись по кругу и монограмма, оттиск золотой краской. */
-export const PressSeal: React.FC<{ className?: string }> = ({ className = '' }) => {
+/**
+ * Печать издательства (как прежняя FoundedSeal: надпись по кругу медленно вращается,
+ * в центре знак AM), но оттиснутая краской: рваный край, зерно, золото и синий.
+ */
+export const PressSeal: React.FC<{ text: string; className?: string }> = ({ text, className = '' }) => {
   const id = React.useId().replace(/:/g, '');
+  const R = 78;
+  const length = 2 * Math.PI * R;
+  const unit = `${text.toUpperCase()} ✦ `;
+  const size = Math.max(10, Math.min(17, length / (unit.length * 0.92)));
   return (
-    <svg viewBox="0 0 200 200" aria-hidden="true" className={`press-seal ${className}`}>
-      <defs>
-        <path id={`ring-${id}`} d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
-        <filter id={`seal-${id}`} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="edge" />
-          <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" result="grain" />
-          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -14 10" result="holes" />
-          <feComposite in="rough" in2="holes" operator="in" />
-        </filter>
-      </defs>
-      <g filter={`url(#seal-${id})`} fill="#9A7232" stroke="#9A7232">
-        <circle cx="100" cy="100" r="96" fill="none" strokeWidth="2.2" />
-        <circle cx="100" cy="100" r="56" fill="none" strokeWidth="1.2" />
-        <text fontFamily="Manrope, sans-serif" fontSize="15.5" fontWeight={700} letterSpacing="4.6" stroke="none">
-          <textPath href={`#ring-${id}`} startOffset="0" textLength="458" lengthAdjust="spacing">AM PUBLISHING · BERLIN · MMXXVI ·</textPath>
-        </text>
-        <text x="100" y="117" textAnchor="middle" fontFamily="'Cormorant Garamond', serif" fontSize="50" fontWeight={600} stroke="none" letterSpacing="-1">AM</text>
-      </g>
-    </svg>
+    <div role="img" aria-label={text} className={`press-seal ${className}`}>
+      <svg viewBox="0 0 200 200" aria-hidden="true" className="h-full w-full overflow-visible">
+        <defs>
+          <path id={`ring-${id}`} d={`M100,100 m-${R},0 a${R},${R} 0 1,1 ${R * 2},0 a${R},${R} 0 1,1 -${R * 2},0`} />
+          <filter id={`seal-${id}`} x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="5" result="edge" />
+            <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="grain" />
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -15 10.6" result="holes" />
+            <feComposite in="rough" in2="holes" operator="in" />
+          </filter>
+        </defs>
+        <g filter={`url(#seal-${id})`}>
+          <circle cx="100" cy="100" r="97" fill="none" stroke="#A57A35" strokeWidth="2.4" />
+          <circle cx="100" cy="100" r="93" fill="none" stroke="#A57A35" strokeWidth="0.8" />
+          <circle cx="100" cy="100" r="61" fill="none" stroke="#A57A35" strokeWidth="1.4" strokeDasharray="0.6 5" strokeLinecap="round" />
+          <g className="motion-safe:animate-spin-slow [transform-origin:100px_100px]">
+            <text fontFamily="Manrope, sans-serif" fontWeight={800} fontSize={size} letterSpacing="2.2" fill="#0E1726">
+              <textPath href={`#ring-${id}`} textLength={length - 2} lengthAdjust="spacing">{unit}</textPath>
+            </text>
+          </g>
+          <image href="/logo-dark.svg" x="64" y="66" width="72" height="68" preserveAspectRatio="xMidYMid meet" />
+        </g>
+      </svg>
+    </div>
   );
 };

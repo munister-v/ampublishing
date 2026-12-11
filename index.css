@@ -355,9 +355,10 @@
     border-radius: 9999px !important; white-space: nowrap;
   }
   .eyebrow-light { @apply border-white/25 text-white/80; }
-  .press-seal { animation: sealIn 1.2s cubic-bezier(.16,1,.3,1) .5s both; }
-  @keyframes sealIn { from { opacity: 0; transform: rotate(-24deg) scale(.9); } to { opacity: 1; transform: rotate(-8deg); } }
-  @media (prefers-reduced-motion: reduce) { .press-seal { animation: none; transform: rotate(-8deg); } }
+  /* Печать «ставится» после заголовка: с лёгким нажимом и поворотом */
+  .press-seal { animation: sealIn .9s cubic-bezier(.2,1.4,.4,1) .75s both; }
+  @keyframes sealIn { from { opacity: 0; transform: rotate(-30deg) scale(1.35); } to { opacity: .94; transform: rotate(-10deg) scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .press-seal { animation: none; opacity: .94; transform: rotate(-10deg); } }
 
   /* Заголовок первого экрана: две строки, вторая со сдвигом и золотом, строки поднимаются из-под маски */
   .hero-title { font-size: clamp(3.9rem, 10.5vw, 8.6rem); line-height: .86; letter-spacing: -0.035em; font-weight: 500; }
