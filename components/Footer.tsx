@@ -6,6 +6,7 @@ import { ArrowUpRight, Instagram, Send } from 'lucide-react';
 import { PhoneFrame } from './PhoneFrame';
 import { AndroidBadge } from './AndroidBadge';
 import { FestiveGreeting, SnowDrift } from './Festive';
+import { STORES_PATH, useHasStores } from '../services/stores';
 
 /* Официальный бейдж Apple (public/app/app-store-badge-white.svg), без изменений.
    Параметры itscg/itsct – метка перехода с сайта в App Store Connect. */
@@ -13,6 +14,7 @@ const APP_STORE_URL = 'https://apps.apple.com/us/app/am-publishing/id6820372256?
 
 export const Footer: React.FC = () => {
   const { t } = useApp();
+  const hasStores = useHasStores();
 
   return (
     <footer className="relative overflow-hidden border-t border-white/20 bg-primary text-white">
@@ -56,6 +58,7 @@ export const Footer: React.FC = () => {
           <ul className="grid grid-cols-2 gap-x-6 font-serif text-xl">
             {([
               ['/catalog', t('nav.catalog')],
+              ...(hasStores ? [[STORES_PATH, t('nav.where_to_buy')]] : []),
               ['/our-authors', t('nav.our_authors')],
               ['/authors', t('nav.authors')],
               ['/about', t('nav.about')],
@@ -131,6 +134,7 @@ export const Footer: React.FC = () => {
           <h3 className="font-bold text-[12px] uppercase tracking-widest mb-6 md:mb-8 text-accent">{t('footer.directory')}</h3>
           <ul className="space-y-3 md:space-y-3.5 font-serif text-2xl md:text-[1.7rem]">
             <li><Link to="/catalog" className="hover:text-accent transition-all">{t('nav.catalog')}</Link></li>
+            {hasStores ? <li><Link to={STORES_PATH} className="hover:text-accent transition-all">{t('nav.where_to_buy')}</Link></li> : null}
             <li><Link to="/our-authors" className="hover:text-accent transition-all">{t('nav.our_authors')}</Link></li>
             <li><Link to="/authors" className="hover:text-accent transition-all">{t('nav.authors')}</Link></li>
             <li><Link to="/tracking" className="hover:text-accent transition-all">{t('tracking.title')}</Link></li>

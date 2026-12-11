@@ -10,6 +10,7 @@ import {
 import { RadioConfigForm } from './RadioConfigForm';
 import { ServicesEditor } from './ServicesEditor';
 import { AppContentEditor } from './AppContentEditor';
+import { StoresEditor } from './StoresEditor';
 import { IntegrationsPanel } from './IntegrationsPanel';
 import { SeoCenter, EntrySeoEditor } from './SeoCenter';
 import { ContentHistory } from './ContentHistory';
@@ -75,7 +76,7 @@ import {
   Search,
 } from 'lucide-react';
 
-type AdminTab = 'command' | 'copy' | 'books' | 'news' | 'authors' | 'about' | 'services' | 'site' | 'seo' | 'history' | 'payments' | 'integrations' | 'orders' | 'status' | 'radio' | 'app';
+type AdminTab = 'command' | 'copy' | 'books' | 'news' | 'authors' | 'about' | 'services' | 'site' | 'seo' | 'history' | 'payments' | 'integrations' | 'orders' | 'status' | 'radio' | 'app' | 'stores';
 
 const getBookEditorReadiness = (book: Book) => {
   const checks = [
@@ -98,6 +99,7 @@ const ADMIN_TAB_META: Record<AdminTab, { title: string; description: string }> =
   copy: { title: 'Тексты сайта', description: 'Переводимые заголовки, подписи и системные тексты.' },
   about: { title: 'О нас', description: 'Содержание и визуальная структура страницы издательства.' },
   services: { title: 'Услуги', description: 'Направления работы, состав услуг и условия сотрудничества.' },
+  stores: { title: 'Где купить', description: 'Книжные магазины по странам: логотип и ссылка на страницу издательства.' },
   site: { title: 'Навигация и футер', description: 'Меню, контакты, социальные ссылки и системные настройки.' },
   seo: { title: 'SEO-центр', description: 'Аудит, мета-теги страниц, превью в Google и Telegram, подтверждение владения.' },
   history: { title: 'История правок', description: 'Все изменения контента с разницей «до/после» и отменой в один клик.' },
@@ -2125,6 +2127,7 @@ export const AdminPage: React.FC = () => {
                 { id: 'copy', label: 'Тексты', icon: <FileText size={17} /> },
                 { id: 'about', label: 'О нас', icon: <Info size={17} /> },
                 { id: 'services', label: 'Услуги', icon: <Clipboard size={17} /> },
+                { id: 'stores', label: 'Где купить', icon: <Store size={17} /> },
                 { id: 'site', label: 'Навигация и футер', icon: <Layout size={17} /> },
                 { id: 'seo', label: 'SEO', icon: <Search size={17} /> },
               ],
@@ -3778,6 +3781,8 @@ export const AdminPage: React.FC = () => {
         ) : null}
 
         {activeTab === 'app' ? <AppContentEditor onToast={showToast} /> : null}
+
+        {activeTab === 'stores' ? <StoresEditor onToast={showToast} /> : null}
 
         {activeTab === 'services' ? (
           <ServicesEditor language={selectedLanguage} onToast={showToast} />

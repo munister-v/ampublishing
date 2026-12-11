@@ -20,6 +20,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { TrackingPage } from './pages/TrackingPage';
 import { AuthorsPage, AboutPage, MediaPage, PrivacyPage, ImpressumPage, TermsPage, OurAuthorsPage, NewsPage } from './pages/StaticPages';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { WhereToBuyPage } from './pages/WhereToBuyPage';
 // Heavy, rarely-visited screens load on demand so readers don't download the
 // whole CMS (≈half the bundle) just to open a book page.
 const LoginPage = lazy(() => import('./pages/LoginPage').then(m => ({ default: m.LoginPage })));
@@ -81,6 +82,7 @@ const AppContent: React.FC = () => {
           <Route path="/cart" element={<ShopifyRedirect />} />
           <Route path="/checkout" element={<ShopifyRedirect />} />
           
+          <Route path="/where-to-buy" element={<WhereToBuyPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/order" element={<ServiceOrderPage />} />
           <Route path="/tracking" element={<TrackingPage />} />

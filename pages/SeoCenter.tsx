@@ -21,6 +21,7 @@ const inputCls = 'w-full border border-gray-300 bg-white px-4 py-3 text-sm outli
 const PAGE_LABELS: Record<string, string> = {
   '/': 'Главная',
   '/catalog': 'Каталог',
+  '/where-to-buy': 'Где купить',
   '/our-authors': 'Наши авторы',
   '/authors': 'Авторам',
   '/about': 'О нас',

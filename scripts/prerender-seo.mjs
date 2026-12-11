@@ -65,6 +65,9 @@ const jsonLd = value => `<script type="application/ld+json">${JSON.stringify(val
 
 const settings = mergeSeoSettings(await readJson('seo.json', null));
 const site = await readJson('site-settings.json', null);
+const storeCountries = ((await readJson('stores.json', null))?.countries || [])
+  .map(country => ({ ...country, stores: (country.stores || []).filter(store => store?.name && store?.url && !store.hidden) }))
+  .filter(country => country.stores.length);
 const books = await readJson(`books.${LANG}.json`, []);
 const news = (await readJson(`news.${LANG}.json`, [])).filter(item => isPublicNews(item));
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
@@ -127,8 +130,8 @@ const headFor = ({ meta, canonicalPath, schemas, extraMeta = [] }) => {
 const PRERENDER_STYLE = `<style>.prerender{max-width:760px;margin:0 auto;padding:96px 24px;font-family:Manrope,system-ui,sans-serif;color:#040F1E;line-height:1.6;opacity:0;animation:prerender-in .2s 2.5s forwards}.prerender h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.4rem;line-height:1.1}.prerender img{max-width:240px;height:auto}.prerender a{color:inherit}@keyframes prerender-in{to{opacity:1}}</style>`;
 
 const navLinks = () => {
-  const items = (site?.headerNav || []).filter(item => item.enabled !== false && item.path?.startsWith('/'));
-  const labels = { '/catalog': 'Каталог', '/our-authors': 'Наши авторы', '/authors': 'Авторам', '/services': 'Услуги', '/about': 'О нас', '/media': 'Мероприятия', '/radio': 'Радио' };
+  const items = (site?.headerNav || []).filter(item => item.enabled !== false && item.path?.startsWith('/') && (item.path !== '/where-to-buy' || storeCountries.length));
+  const labels = { '/catalog': 'Каталог', '/where-to-buy': 'Где купить', '/our-authors': 'Наши авторы', '/authors': 'Авторам', '/services': 'Услуги', '/about': 'О нас', '/media': 'Мероприятия', '/radio': 'Радио' };
   return `<nav><a href="/">${esc(settings.siteName)}</a> · ${items.map(item => `<a href="${esc(item.path)}">${esc(labels[item.path] || item.path)}</a>`).join(' · ')}</nav>`;
 };
 
@@ -179,7 +182,12 @@ for (const route of [...Object.keys(ROUTE_SEO), '/shop'].sort((a, b) => b.split(
       : null;
   const list = meta.path === '/' || meta.path === '/catalog'
     ? `<ul>${bookLinks}</ul>`
-    : meta.path === '/media' ? `<ul>${newsLinks}</ul>` : '';
+    : meta.path === '/media' ? `<ul>${newsLinks}</ul>`
+    : meta.path === '/where-to-buy' ? storeCountries.map(country => {
+        let name = country.name || country.code;
+        try { name = country.name || new Intl.DisplayNames([LANG], { type: 'region' }).of(country.code) || country.code; } catch { /* old Node */ }
+        return `<h2>${esc(name)}</h2><ul>${country.stores.map(store => `<li><a href="${esc(store.url)}" rel="noopener">${esc(store.name)}</a>${store.city ? ` – ${esc(store.city)}` : ''}</li>`).join('')}</ul>`;
+      }).join('') : '';
   const head = headFor({ meta, canonicalPath: meta.path, schemas: [organization, website, breadcrumb(meta.path), listSchema] });
   const body = bodyFor(`<h1>${esc(meta.title)}</h1><p>${esc(meta.description)}</p>${list}`);
   await writeShell(route, renderPage({ html: baseHtml, head, body, home: meta.path === '/' }));

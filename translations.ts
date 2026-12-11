@@ -37,6 +37,7 @@ export const translations: Record<Language, TranslationTree> = {
         toast_load_error: "Не удалось загрузить контент",
     },
     nav: {
+      where_to_buy: "Где купить",
       catalog: "Каталог",
       new: "Новинки",
       bestsellers: "Бестселлеры",
@@ -312,6 +313,14 @@ export const translations: Record<Language, TranslationTree> = {
       age_desc: "Вы переходите в раздел с товарами для взрослых. Подтвердите, что вам уже исполнилось 18 лет.",
       age_no: "Нет, мне меньше",
       age_yes: "Да, мне есть 18",
+    },
+    stores: {
+      title: "Где купить",
+      lead: "Книжные магазины, где есть наши книги.",
+      countries: "Страны",
+      open: "открыть магазин",
+      empty: "Список магазинов скоро появится.",
+      direct: "Или купите у нас напрямую.",
     },
     services: {
         print: "Распечатать / PDF",
@@ -603,6 +612,7 @@ export const translations: Record<Language, TranslationTree> = {
         toast_load_error: "Could not load content",
     },
     nav: {
+      where_to_buy: "Where to buy",
       catalog: "Catalog",
       new: "New",
       bestsellers: "Bestseller",
@@ -948,6 +958,14 @@ export const translations: Record<Language, TranslationTree> = {
       col_total: "Total",
       delivery_next_step: "Calc. next step",
     },
+    stores: {
+      title: "Where to buy",
+      lead: "Bookshops that carry our books.",
+      countries: "Countries",
+      open: "open the shop",
+      empty: "The list of shops is coming soon.",
+      direct: "Or buy directly from us.",
+    },
     services: {
       print: "Print / PDF",
       form_link: "Fill in the form",
@@ -1174,6 +1192,7 @@ export const translations: Record<Language, TranslationTree> = {
         toast_load_error: "Inhalt konnte nicht geladen werden",
     },
     nav: {
+      where_to_buy: "Wo kaufen",
       catalog: "Katalog",
       new: "Neuheiten",
       bestsellers: "Bestseller",
@@ -1518,6 +1537,14 @@ export const translations: Record<Language, TranslationTree> = {
       col_qty: "Menge",
       col_total: "Gesamt",
       delivery_next_step: "Im nächsten Schritt",
+    },
+    stores: {
+      title: "Wo kaufen",
+      lead: "Buchhandlungen, die unsere Bücher führen.",
+      countries: "Länder",
+      open: "Shop öffnen",
+      empty: "Die Liste der Buchhandlungen folgt in Kürze.",
+      direct: "Oder direkt bei uns kaufen.",
     },
     services: {
       print: "Drucken / PDF",

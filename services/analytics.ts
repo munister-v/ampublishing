@@ -24,7 +24,8 @@ type EventName =
   | 'service_enquiry_click'
   | 'lead_submit'
   | 'shopify_buy_click'
-  | 'dhl_tracking_click';
+  | 'dhl_tracking_click'
+  | 'store_click';
 
 type LogEntry = { name: EventName; params: Record<string, any>; ts: number };
 

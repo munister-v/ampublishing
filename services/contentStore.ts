@@ -306,6 +306,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettings = {
   },
   headerNav: [
     { id: 'h-catalog', labelKey: 'nav.catalog', path: '/catalog', enabled: true },
+    { id: 'h-where', labelKey: 'nav.where_to_buy', path: '/where-to-buy', enabled: true },
     { id: 'h-our-authors', labelKey: 'nav.our_authors', path: '/our-authors', enabled: true },
     { id: 'h-authors', labelKey: 'nav.authors', path: '/authors', enabled: true },
     { id: 'h-services', labelKey: 'nav.services', path: '/services', enabled: true },
@@ -314,6 +315,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettings = {
   ],
   footerNav: [
     { id: 'f-catalog', labelKey: 'nav.catalog', path: '/catalog', enabled: true },
+    { id: 'f-where', labelKey: 'nav.where_to_buy', path: '/where-to-buy', enabled: true },
     { id: 'f-our-authors', labelKey: 'nav.our_authors', path: '/our-authors', enabled: true },
     { id: 'f-authors', labelKey: 'nav.authors', path: '/authors', enabled: true },
     { id: 'f-services', labelKey: 'nav.services', path: '/services', enabled: true },

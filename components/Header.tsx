@@ -6,6 +6,7 @@ import { useApp } from '../AppContext';
 import { setDocumentScrollLock } from '../utils/scrollLock';
 import { SHOPIFY_STORE_URL } from '../utils/purchaseLinks';
 import { analytics } from '../services/analytics';
+import { STORES_PATH, useHasStores } from '../services/stores';
 import { HeaderLights } from './Festive';
 
 export const BrandLogo: React.FC<{ className?: string; white?: boolean }> = ({ className = "w-10 h-10", white }) => (
@@ -89,7 +90,9 @@ export const Header: React.FC = () => {
     const hasNew = books.some(b => b.badges.includes('new'));
     return hasNew ? [...genres, { to: '/catalog?badges=new', label: t('nav.quick_links.new') as string }] : genres;
   }, [books, t]);
-  const headerNav = (siteSettings?.headerNav || []).filter(item => item.enabled !== false);
+  // «Где купить» появляется в меню, как только в админке добавлен первый магазин.
+  const hasStores = useHasStores();
+  const headerNav = (siteSettings?.headerNav || []).filter(item => item.enabled !== false && (item.path !== STORES_PATH || hasStores));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -156,7 +159,7 @@ export const Header: React.FC = () => {
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
-                    `flex-1 flex items-center justify-center whitespace-nowrap px-1 text-[12px] uppercase tracking-[0.1em] xl:tracking-[0.25em] font-bold relative group overflow-hidden ${
+                    `flex-auto flex items-center justify-center whitespace-nowrap px-2 xl:px-3 text-[11.5px] xl:text-[12px] uppercase tracking-[0.07em] xl:tracking-[0.22em] font-bold relative group overflow-hidden ${
                       isActive ? 'text-white' : 'text-primary'
                     }`
                   }

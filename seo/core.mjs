@@ -48,6 +48,12 @@ export const ROUTE_SEO = {
     en: { title: 'Book Catalog', description: 'Browse AM Publishing books: literary prose, psychological fiction, new releases and pre-orders.' },
     de: { title: 'Bücherkatalog', description: 'Alle Bücher von AM Publishing Berlin: literarische Prosa, psychologische Romane, Neuerscheinungen und Vorbestellungen.' },
   },
+  '/where-to-buy': {
+    changefreq: 'monthly', priority: '0.7',
+    ru: { title: 'Где купить книги AM Publishing', description: 'Книжные магазины в Европе, где продаются книги AM Publishing Berlin: по странам, со ссылками на страницу издательства в каждом магазине.' },
+    en: { title: 'Where to Buy AM Publishing Books', description: 'Bookshops across Europe that sell AM Publishing Berlin books, by country, with links to our page in each shop.' },
+    de: { title: 'Wo man AM Publishing Bücher kaufen kann', description: 'Buchhandlungen in Europa, die Bücher von AM Publishing Berlin führen, nach Ländern, mit Links zu unserer Verlagsseite im jeweiligen Shop.' },
+  },
   '/our-authors': {
     changefreq: 'monthly', priority: '0.8',
     ru: { title: 'Наши авторы', description: 'Авторы AM Publishing Berlin: современные литературные голоса, психологическая проза и автофикшн на русском языке.' },
@@ -125,9 +131,9 @@ export const ROUTE_SEO = {
 export const ROUTE_ALIASES = { '/shop': '/catalog' };
 
 export const BREADCRUMB_LABELS = {
-  ru: { catalog: 'Каталог', product: 'Каталог', authors: 'Авторам', 'our-authors': 'Авторы', about: 'О нас', media: 'Мероприятия', news: 'Мероприятия', radio: 'Радио', services: 'Услуги', order: 'Заявка', home: 'Главная' },
-  en: { catalog: 'Catalog', product: 'Catalog', authors: 'For Authors', 'our-authors': 'Authors', about: 'About', media: 'Events', news: 'Events', radio: 'Radio', services: 'Services', order: 'Request', home: 'Home' },
-  de: { catalog: 'Katalog', product: 'Katalog', authors: 'Für Autoren', 'our-authors': 'Autoren', about: 'Über uns', media: 'Veranstaltungen', news: 'Veranstaltungen', radio: 'Radio', services: 'Leistungen', order: 'Anfrage', home: 'Start' },
+  ru: { catalog: 'Каталог', product: 'Каталог', authors: 'Авторам', 'our-authors': 'Авторы', about: 'О нас', 'where-to-buy': 'Где купить', media: 'Мероприятия', news: 'Мероприятия', radio: 'Радио', services: 'Услуги', order: 'Заявка', home: 'Главная' },
+  en: { catalog: 'Catalog', product: 'Catalog', authors: 'For Authors', 'our-authors': 'Authors', about: 'About', 'where-to-buy': 'Where to buy', media: 'Events', news: 'Events', radio: 'Radio', services: 'Services', order: 'Request', home: 'Home' },
+  de: { catalog: 'Katalog', product: 'Katalog', authors: 'Für Autoren', 'our-authors': 'Autoren', about: 'Über uns', 'where-to-buy': 'Wo kaufen', media: 'Veranstaltungen', news: 'Veranstaltungen', radio: 'Radio', services: 'Leistungen', order: 'Anfrage', home: 'Start' },
 };
 
 const isObject = value => value && typeof value === 'object' && !Array.isArray(value);
