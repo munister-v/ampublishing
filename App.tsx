@@ -5,7 +5,6 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ToastContainer } from './components/Toast';
 import { CookieConsent, RegionModal, AgeGateModal } from './components/Modals';
-import { DevTools } from './components/DevTools';
 import { SnowFall } from './components/Festive';
 import { SEO } from './components/SEO';
 import { AppProvider, useApp } from './AppContext';
@@ -133,7 +132,6 @@ const AppContent: React.FC = () => {
         onConfirm={handleAgeConfirm}
         onDeny={handleAgeDeny}
       />
-      <DevTools /> 
     </div>
   );
 };

@@ -167,7 +167,7 @@ export const FestiveGreeting: React.FC<{ className?: string }> = ({ className })
   const { t } = useApp();
   if (!isFestive()) return null;
   return (
-    <span className={`font-serif text-[17px] normal-case italic tracking-normal text-accent ${className ?? ''}`}>
+    <span className={`font-serif text-[17px] normal-case tracking-normal text-accent ${className ?? ''}`}>
       {t('festive.greeting') as string}
     </span>
   );

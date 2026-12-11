@@ -70,23 +70,20 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Copyright strip — mobile */}
-        <div className="px-6 pb-7 pt-6 font-mono text-[12px] uppercase tracking-[0.16em] text-white/70">
-          <a
-            href="https://www.instagram.com/am.publishing?igsh=b2JoMDZqdDJzMXdj"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mb-6 flex min-h-12 items-center justify-between border border-white/15 px-4 text-[12px] text-white/70 transition-colors hover:border-accent/70 hover:text-accent active:bg-white/5"
-          >
+        {/* Низ подвала на телефоне: соцсети, правовые ссылки и копирайт без рамок */}
+        <div className="px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-8 text-white/70">
+          <a href="https://www.instagram.com/am.publishing?igsh=b2JoMDZqdDJzMXdj" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:text-accent">
+            <Instagram size={16} strokeWidth={1.8} aria-hidden />
             Instagram
-            <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden />
           </a>
-          <FestiveGreeting className="mb-4 block text-center" />
-          <span className="block pb-5 text-center">© 2026 AM Publishing · Berlin</span>
-          <div className="grid border-y border-white/10 text-center">
-            <Link to="/impressum" className="flex min-h-11 items-center justify-center border-b border-white/10 transition-colors hover:text-white">{t('footer.links.impressum')}</Link>
-            <Link to="/privacy" className="flex min-h-11 items-center justify-center border-b border-white/10 transition-colors hover:text-white">{t('footer.links.privacy')}</Link>
-            <Link to="/terms" className="flex min-h-11 items-center justify-center transition-colors hover:text-white">{t('footer.links.terms')}</Link>
+          <ul className="mt-6 flex flex-col gap-1 text-[14px] text-white/60">
+            <li><Link to="/impressum" className="inline-flex min-h-10 items-center transition-colors hover:text-white">{t('footer.links.impressum')}</Link></li>
+            <li><Link to="/privacy" className="inline-flex min-h-10 items-center transition-colors hover:text-white">{t('footer.links.privacy')}</Link></li>
+            <li><Link to="/terms" className="inline-flex min-h-10 items-center transition-colors hover:text-white">{t('footer.links.terms')}</Link></li>
+          </ul>
+          <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-6 text-[12px] text-white/50">
+            <span>© 2026 AM Publishing · Berlin</span>
+            <FestiveGreeting className="!text-[12px] !not-italic !font-sans !text-white/50" />
           </div>
         </div>
       </div>

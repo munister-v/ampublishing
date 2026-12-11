@@ -259,50 +259,57 @@ export const Header: React.FC = () => {
         </div>
       )}
 
-      {/* Mobile Menu (Existing) */}
+      {/* Меню на телефоне: светлая бумага, крупные пункты, магазин и языки внизу */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-primary text-white flex flex-col animate-fade-in gpu-accelerated">
-           <div className="h-[58px] border-b border-white/20 flex justify-end items-center px-4">
-             <button onClick={() => setMobileMenuOpen(false)} aria-label={t('nav.menu_close')} className="flex items-center gap-2 text-xs uppercase tracking-widest">
-                {t('common.close')} <X size={20} />
-             </button>
-           </div>
-           <nav className="flex-1 min-h-0 flex flex-col p-5 overflow-y-auto scroll-panel pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+        <div className="fixed inset-0 z-50 flex flex-col bg-[#F5F2EB] text-primary animate-fade-in" role="dialog" aria-modal="true" aria-label={t('nav.menu_open') as string}>
+          <div className="flex h-[58px] shrink-0 items-center justify-between border-b border-primary/10 px-4">
+            <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center"><img src="/logo-dark.svg" alt="AM Publishing" className="h-8 w-auto" draggable={false} /></Link>
+            <button type="button" onClick={() => setMobileMenuOpen(false)} aria-label={t('nav.menu_close')} className="flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 transition-colors hover:bg-primary hover:text-white">
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+          <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-4">
+            <ul>
               {headerNav.map((item, i) => (
-                <Link
-                  key={item.id}
-                  to={item.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-3xl sm:text-4xl font-serif py-4 border-b border-white/10 hover:pl-6 transition-all duration-700 ease-out-quart flex justify-between items-center group animate-fade-up gpu-accelerated"
-                  style={{ animationDelay: `${i * 100}ms` }}
-                >
-                  {t(item.labelKey)}
-                  <span className="text-xs font-mono opacity-0 group-hover:opacity-100 text-accent transition-opacity duration-700">0{i+1}</span>
-                </Link>
+                <li key={item.id} className="animate-fade-up" style={{ animationDelay: `${i * 60}ms` }}>
+                  <NavLink
+                    to={item.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) => `flex min-h-[60px] items-center justify-between border-b border-primary/10 font-serif text-[2rem] leading-none transition-colors ${isActive ? 'text-[#8A6A36]' : 'hover:text-[#8A6A36]'}`}
+                  >
+                    {t(item.labelKey)}
+                    <ArrowRight size={18} className="text-primary/30" aria-hidden="true" />
+                  </NavLink>
+                </li>
               ))}
+            </ul>
+            <div className="mt-auto pt-10">
               <a
                 href={SHOPIFY_STORE_URL}
                 onClick={() => {
                   setMobileMenuOpen(false);
                   analytics.track('shopify_buy_click', { source: 'mobile_menu', destination: SHOPIFY_STORE_URL });
                 }}
-                className="mt-6 min-h-[52px] rounded-full bg-accent text-primary px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] flex items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="btn btn-dark w-full"
               >
                 {t('nav.shop')}
-                <ArrowUpRight size={20} aria-hidden="true" />
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
-              <div className="mt-auto grid grid-cols-3 gap-px bg-white/20 border border-white/20 animate-fade-up delay-500 gpu-accelerated">
-                 {(['en', 'de', 'ru'] as const).map(lang => (
-                    <button 
-                      key={lang}
-                      onClick={() => setLanguage(lang)} 
-                      className={`py-4 uppercase font-bold text-xs transition-colors duration-500 ${language === lang ? 'bg-white text-primary' : 'bg-primary'}`}
-                    >
-                      {lang}
-                    </button>
-                 ))}
+              <div className="mt-6 flex items-center justify-center gap-2" role="group" aria-label="Language">
+                {(['ru', 'en', 'de'] as const).map(lang => (
+                  <button
+                    key={lang}
+                    type="button"
+                    onClick={() => setLanguage(lang)}
+                    aria-pressed={language === lang}
+                    className={`btn btn-sm min-w-[64px] ${language === lang ? 'bg-primary text-white' : 'text-primary/60 hover:text-primary'}`}
+                  >
+                    {lang}
+                  </button>
+                ))}
               </div>
-           </nav>
+            </div>
+          </nav>
         </div>
       )}
     </>
