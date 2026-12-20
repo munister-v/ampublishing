@@ -28,7 +28,7 @@ const mkVariant = (
 
 const coverUrl = 'https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/cover-ambook-001-copy-1783444144753.webp';
 const featureImageUrl = 'https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/story-ambook-001-copy-1783444164683.webp';
-const detailPageUrl = 'https://munister.com.ua/ambook.html';
+const detailPageUrl = 'https://munister.com/ambook.html';
 
 const baseThemes = [
   {
