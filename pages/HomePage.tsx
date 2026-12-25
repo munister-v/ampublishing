@@ -14,6 +14,7 @@ import { getAuthorShowcaseContent } from '../services/authorShowcase';
 import { HeroBooks } from '../components/HeroBooks';
 import { Snow, NewYearLine, isFestive } from '../components/Festive';
 import { getShopifyPurchaseLink } from '../utils/purchaseLinks';
+import { HeroScene, hasHeroScene } from '../components/HeroScene';
 import { PressSeal, PressTitle } from '../components/PressTitle';
 
 const APP_STORE_URL = 'https://apps.apple.com/us/app/am-publishing/id6820372256?itscg=30200&itsct=apps_box_link&mttnsubad=6820372256';
@@ -120,6 +121,7 @@ export const HomePage: React.FC = () => {
 
   const heroBook = heroPool[heroIndex];
   const fest = isFestive();
+  const scene = hasHeroScene(heroBook?.id);
   const kicker = 'eyebrow';
   const pill = 'inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
   const SectionHead: React.FC<{ eyebrow?: string; title: string; to?: string; cta?: string; id?: string; extra?: React.ReactNode }> = ({ title, to, cta, id, extra }) => (
@@ -143,33 +145,38 @@ export const HomePage: React.FC = () => {
         <div ref={progressRef} className="h-full origin-left bg-accent will-change-transform" style={{ transform: 'scaleX(var(--sp, 0))' }} />
       </div>
 
-      {/* 1. ПЕРВЫЙ ЭКРАН: текст на бумаге, справа зимний лес Шишкина, книга и её карточка */}
+      {/* 1. ПЕРВЫЙ ЭКРАН: текст на бумаге, справа сцена с книгой и её карточка */}
       <section className="relative overflow-hidden border-b border-primary/10">
         <div className="relative grid grid-cols-1 lg:min-h-[min(calc(100svh-76px),860px)] lg:grid-cols-12">
           <div className="relative order-first h-[min(56svh,480px)] min-h-[360px] overflow-hidden lg:absolute lg:inset-y-0 lg:left-[36%] lg:right-0 lg:h-auto">
-            {fest ? (
+            {scene ? (
+              <HeroScene books={heroPool} activeId={heroBook.id} winter={fest} />
+            ) : fest ? (
               <img src={`${base}images/winter/shishkin-1890.jpg`} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[60%_50%] [filter:saturate(1.25)_contrast(1.08)_brightness(1.02)]" />
             ) : (
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_40%,#F3E7CF_0%,#E7DCC6_55%,#DCCFB5_100%)]" />
             )}
             {/* тёплый низкий свет и голубоватая тень снизу: картина живее, чем просто бумага */}
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_12%,rgba(255,206,140,.45)_0%,rgba(255,206,140,0)_55%)] mix-blend-soft-light" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,rgba(64,92,140,.22),rgba(64,92,140,0))]" />
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#F5F2EB_0%,rgba(245,242,235,0)_22%)] lg:bg-[linear-gradient(90deg,#F5F2EB_0%,rgba(245,242,235,.55)_14%,rgba(245,242,235,0)_34%)]" />
+            {scene ? null : <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,rgba(64,92,140,.22),rgba(64,92,140,0))]" />}
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,#F5F2EB_0%,rgba(245,242,235,0)_12%)] lg:bg-none" />
+            {scene ? null : <div className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#F5F2EB_0%,rgba(245,242,235,.55)_14%,rgba(245,242,235,0)_34%)] lg:block" />}
             {fest && <Snow density={0.6} max={36} />}
 
             {heroBook ? (
-              <div className="absolute inset-0 flex items-center justify-center gap-10 pb-10 lg:justify-end lg:gap-[5%] lg:pb-0 lg:pr-[5%] xl:gap-[7%]">
-                <Link key={heroBook.id} to={`/product/${heroBook.id}`} aria-label={`${heroBook.title} - ${heroBook.author}`} className="group relative block animate-fade-in">
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-10 pb-10 lg:justify-end lg:gap-[5%] lg:pb-0 lg:pr-[5%] xl:gap-[7%]">
+                {scene ? null : (
+                <Link key={heroBook.id} to={`/product/${heroBook.id}`} aria-label={`${heroBook.title} - ${heroBook.author}`} className="group pointer-events-auto relative block animate-fade-in">
                   <span className="relative block aspect-[2/3] w-[150px] transition-transform duration-700 ease-out group-hover:-translate-y-2 sm:w-[180px] lg:w-[250px] xl:w-[280px]">
                     <img src={heroBook.coverUrl} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover shadow-[0_46px_70px_-30px_rgba(14,23,38,.8)]" />
                     <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[8%] bg-[linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.2)_45%,rgba(0,0,0,0))]" />
-                                      </span>
+                  </span>
                   <span aria-hidden="true" className="absolute -bottom-5 left-[4%] right-[4%] h-6 rounded-full bg-[#0E1726]/35 blur-xl" />
                 </Link>
+                )}
 
                 {/* карточка книги: на широком экране справа от обложки */}
-                <div key={`card-${heroBook.id}`} style={{ ['--rx' as string]: '22px' }} className="rx hidden w-[270px] animate-fade-in bg-white/80 p-6 shadow-[0_30px_60px_-30px_rgba(14,23,38,.5)] ring-1 ring-white/70 backdrop-blur-md lg:block xl:w-[290px]">
+                <div style={{ ['--rx' as string]: '22px' }} className="rx pointer-events-auto hidden w-[270px] animate-fade-in bg-white/80 p-6 shadow-[0_30px_60px_-30px_rgba(14,23,38,.5)] ring-1 ring-white/70 backdrop-blur-md min-[1340px]:block xl:w-[290px]">
                   <p className="eyebrow">{heroBook.isPreorder ? t('common.preorder_badge') : t('common.badge_new')}</p>
                   <p className="mt-2 font-serif text-[1.9rem] leading-[1.05]">{heroBook.title}</p>
                   <p className="mt-1.5 font-mono text-[11.5px] uppercase tracking-[0.14em] text-primary/65">{heroBook.author}</p>
@@ -194,11 +201,11 @@ export const HomePage: React.FC = () => {
 
             {/* на телефоне: переключатель обложек внизу картины */}
             {heroPool.length > 1 ? (
-              <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2 lg:hidden" role="group" aria-label={t('home.new_arrivals') as string}>
+              <div className="absolute inset-x-0 bottom-1 z-10 flex justify-center gap-2 min-[1340px]:hidden" role="group" aria-label={t('home.new_arrivals') as string}>
                 {heroPool.map((b, i) => (
                   <button key={b.id} type="button" onClick={() => setHeroPick(i)} aria-label={b.title} aria-pressed={i === heroIndex}
                     className="flex h-11 w-11 items-center justify-center">
-                    <span className={`block h-2 rounded-full transition-all duration-300 ${i === heroIndex ? 'w-6 bg-primary' : 'w-2 bg-primary/30'}`} />
+                    <span className={`block h-2 rounded-full transition-all duration-300 ${i === heroIndex ? 'w-6 bg-primary' : 'w-2 bg-primary/40'}`} />
                   </button>
                 ))}
               </div>
@@ -206,7 +213,7 @@ export const HomePage: React.FC = () => {
             {fest && <p className="pointer-events-none absolute bottom-4 right-5 hidden text-[12px] text-primary/70 lg:block">{({ ru: 'Иван Шишкин. Зима, 1890', en: 'Ivan Shishkin. Winter, 1890', de: 'Iwan Schischkin. Winter, 1890' } as Record<string, string>)[language] ?? 'Ivan Shishkin. Winter, 1890'}</p>}
           </div>
 
-          <div className="relative z-10 flex flex-col justify-center px-5 pb-12 pt-4 md:px-12 lg:col-span-5 lg:py-20 xl:pl-20">
+          <div className="relative z-10 flex flex-col justify-center px-5 pb-12 pt-4 md:px-12 lg:col-span-5 lg:py-10 min-[1340px]:py-16 xl:pl-20">
             {(() => {
               const full = `${t('home.hero_title_1')}${heroLine2 ? ` ${heroLine2}` : ''}`;
               const cut = full.indexOf(' ');
@@ -225,13 +232,31 @@ export const HomePage: React.FC = () => {
                 </div>
               );
             })()}
-            <p className="mt-7 max-w-[30rem] text-[17px] leading-relaxed text-primary/75 md:text-lg">{String(t('home.hero_subtitle')).replace(/\s*\n\s*/g, ' ')}</p>
+            {(() => {
+              // Текст из админки: первая строка про издательство, вторая от первого лица. Голос крупно, справка рядом с портретом.
+              const parts = String(t('home.hero_subtitle')).split(/\s*\n\s*/).filter(Boolean);
+              const voice = parts.slice(1).join(' ');
+              if (!voice) return <p className="mt-8 max-w-[30rem] text-[17px] leading-relaxed text-primary/75 md:text-lg">{parts[0]}</p>;
+              const cut = voice.indexOf(': ');
+              return (
+                <div className="mt-8 max-w-[31rem]">
+                  <p className="font-serif text-[1.6rem] leading-[1.18] text-primary [text-wrap:pretty] md:text-[1.85rem]">
+                    {cut > 0 ? voice.slice(0, cut + 1) : voice}
+                    {cut > 0 ? <span className="italic text-[#86611F]">{voice.slice(cut + 1)}</span> : null}
+                  </p>
+                  <div className="mt-6 flex items-center gap-4">
+                    <img src={`${base}images/maria-surkont.webp`} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover" />
+                    <p className="max-w-[19rem] text-[14px] leading-snug text-primary/75">{parts[0]}</p>
+                  </div>
+                </div>
+              );
+            })()}
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link to="/catalog" className="btn btn-dark">{t('nav.catalog')}</Link>
               <Link to="/our-authors" className="btn btn-line">{t('nav.our_authors')}</Link>
             </div>
             {heroBook ? (
-              <div style={{ ['--rx' as string]: '16px' }} className="rx mt-8 flex items-center justify-between gap-4 bg-white/70 p-4 ring-1 ring-primary/10 lg:hidden">
+              <div style={{ ['--rx' as string]: '16px' }} className="rx mt-8 flex items-center justify-between gap-4 bg-white/70 p-4 ring-1 ring-primary/10 min-[1340px]:hidden">
                 <span className="min-w-0">
                   <span className="block truncate font-serif text-[1.35rem] leading-tight">{heroBook.title}</span>
                   <span className="block truncate font-mono text-[11px] uppercase tracking-[0.14em] text-primary/65">{heroBook.author}</span>

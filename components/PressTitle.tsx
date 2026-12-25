@@ -1,8 +1,8 @@
 import React from 'react';
 
 /**
- * Заголовок первого экрана как оттиск с печатного станка: неровный край буквы,
- * зерно краски и вторая краска (золото), чуть сбитая по приводке.
+ * Заголовок первого экрана как тиснение на переплёте: первая строка вдавлена в бумагу
+ * чистой краской, вторая положена золотой фольгой, по которой один раз проходит свет.
  * Текст для читалок — в aria-label у h1, сам рисунок скрыт от них.
  */
 const BASE_W = 860;
@@ -18,14 +18,7 @@ export const PressTitle: React.FC<{ first: string; second?: string; className?: 
   const ink = `ink-${id}`;
   const gold = `gold-${id}`;
   const label = second ? `${first} ${second}` : first;
-  // Зерно задано в единицах рисунка: на узком экране оно мельчает и рябит, поэтому там непропечаток меньше.
-  const [narrow, setNarrow] = React.useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches);
-  React.useEffect(() => {
-    const mq = window.matchMedia('(max-width: 640px)');
-    const on = () => setNarrow(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
+  const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const line1 = React.useRef<SVGTextElement>(null);
   const line2 = React.useRef<SVGTextElement>(null);
   const [fit, setFit] = React.useState({ width: BASE_W, indent: INDENT });
@@ -45,43 +38,39 @@ export const PressTitle: React.FC<{ first: string; second?: string; className?: 
     return () => { off = true; document.fonts?.removeEventListener?.('loadingdone', measure); };
   }, [first, second]);
   React.useEffect(() => { onFit?.(BASE_W / fit.width); }, [fit.width, onFit]);
-  const inkHoles = narrow ? '-26 19.6' : '-16 11.4';
-  const goldHoles = narrow ? '-24 18' : '-15 10.8';
-
   return (
     <h1 aria-label={label} className={className}>
       <svg viewBox={`0 0 ${fit.width} 362`} role="presentation" aria-hidden="true" className="press-title block h-auto w-full overflow-visible">
         <defs>
-          {/* Чёрная краска: край буквы чуть рваный, внутри редкие непропечатки */}
-          <filter id={ink} x="-5%" y="-10%" width="110%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="edge" />
-            <feDisplacementMap in="SourceGraphic" in2="edge" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rough" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="grain" />
-            <feColorMatrix in="grain" type="matrix" values={`0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 ${inkHoles}`} result="holes" />
-            <feComposite in="rough" in2="holes" operator="in" result="speckled" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="2" result="tone" />
-            <feColorMatrix in="tone" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0.62" result="press" />
-            <feComposite in="speckled" in2="press" operator="in" />
-          </filter>
-          {/* Золото: мягче, с более крупным зерном */}
-          <filter id={gold} x="-5%" y="-10%" width="110%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7" result="edge" />
-            <feDisplacementMap in="SourceGraphic" in2="edge" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="grain" />
-            <feColorMatrix in="grain" type="matrix" values={`0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 ${goldHoles}`} result="holes" />
-            <feComposite in="rough" in2="holes" operator="in" />
-          </filter>
+          {/* фольга: свет ложится полосами наискосок, как на настоящем тиснении */}
+          <linearGradient id={gold} gradientUnits="userSpaceOnUse" x1={fit.indent} y1={330} x2={fit.indent + 560} y2={150}>
+            <stop offset="0" stopColor="#8A6226" />
+            <stop offset=".2" stopColor="#B8893F" />
+            <stop offset=".34" stopColor="#DDBB78" />
+            <stop offset=".44" stopColor="#A97A33" />
+            <stop offset=".64" stopColor="#8F672A" />
+            <stop offset=".8" stopColor="#CFA75F" />
+            <stop offset="1" stopColor="#94692A" />
+          </linearGradient>
+          <linearGradient id={ink} gradientUnits="userSpaceOnUse" x1={-260} y1={330} x2={-60} y2={270}>
+            <stop offset="0" stopColor="#FFF6DC" stopOpacity="0" />
+            <stop offset=".5" stopColor="#FFF6DC" stopOpacity=".95" />
+            <stop offset="1" stopColor="#FFF6DC" stopOpacity="0" />
+            {still ? null : <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${fit.width + 400} 0`} begin="1.1s" dur="1.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1" />}
+          </linearGradient>
         </defs>
 
-        <g className="press-line press-line-1" fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight={600} fontSize={212} letterSpacing={-2}>
-          {/* приводка: бледный оттиск золотом под чёрным */}
-          <text x={9} y={181} fill="#C9A25A" opacity={0.22} filter={`url(#${gold})`}>{first}</text>
-          <text ref={line1} x={4} y={178} fill="#0E1726" filter={`url(#${ink})`}>{first}</text>
+        <g className="press-line press-line-1" fontFamily="'Cormorant Garamond', Georgia, serif" fontWeight={600} fontSize={212} letterSpacing={-4}>
+          {/* светлый нижний край: буква вдавлена в бумагу */}
+          <text x={4} y={180} fill="#FFFFFF">{first}</text>
+          <text ref={line1} x={4} y={178} fill="#0E1726">{first}</text>
         </g>
         {second ? (
-          <g className="press-line press-line-2" fontFamily="'Cormorant Garamond', Georgia, serif" fontStyle="italic" fontWeight={500} fontSize={212} letterSpacing={-1}>
-            <text x={fit.indent + 4} y={332} fill="#0E1726" opacity={0.08} filter={`url(#${ink})`}>{second}</text>
-            <text ref={line2} x={fit.indent} y={328} fill="#A57A35" filter={`url(#${gold})`}>{second}</text>
+          <g className="press-line press-line-2" fontFamily="'Cormorant Garamond', Georgia, serif" fontStyle="italic" fontWeight={600} fontSize={212} letterSpacing={-3}>
+            <text x={fit.indent - 1} y={326.4} fill="#FFF3D2">{second}</text>
+            <text x={fit.indent + 1} y={329.8} fill="#5E3F12" opacity={0.75}>{second}</text>
+            <text ref={line2} x={fit.indent} y={328} fill={`url(#${gold})`}>{second}</text>
+            {still ? null : <text x={fit.indent} y={328} fill={`url(#${ink})`}>{second}</text>}
           </g>
         ) : null}
       </svg>
@@ -91,7 +80,7 @@ export const PressTitle: React.FC<{ first: string; second?: string; className?: 
 
 /**
  * Печать издательства (как прежняя FoundedSeal: надпись по кругу медленно вращается,
- * в центре знак AM), но оттиснутая краской: рваный край, зерно, золото и синий.
+ * в центре знак AM), тонкими линиями: золото и синий.
  */
 export const PressSeal: React.FC<{ text: string; className?: string }> = ({ text, className = '' }) => {
   const id = React.useId().replace(/:/g, '');
@@ -104,20 +93,12 @@ export const PressSeal: React.FC<{ text: string; className?: string }> = ({ text
       <svg viewBox="0 0 200 200" aria-hidden="true" className="h-full w-full overflow-visible">
         <defs>
           <path id={`ring-${id}`} d={`M100,100 m-${R},0 a${R},${R} 0 1,1 ${R * 2},0 a${R},${R} 0 1,1 -${R * 2},0`} />
-          <filter id={`seal-${id}`} x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="5" result="edge" />
-            <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough" />
-            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="grain" />
-            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -15 10.6" result="holes" />
-            <feComposite in="rough" in2="holes" operator="in" />
-          </filter>
         </defs>
-        <g filter={`url(#seal-${id})`}>
-          <circle cx="100" cy="100" r="97" fill="none" stroke="#A57A35" strokeWidth="2.4" />
-          <circle cx="100" cy="100" r="93" fill="none" stroke="#A57A35" strokeWidth="0.8" />
+        <g>
+          <circle cx="100" cy="100" r="97" fill="none" stroke="#A57A35" strokeWidth="1.2" />
           <circle cx="100" cy="100" r="61" fill="none" stroke="#A57A35" strokeWidth="1.4" strokeDasharray="0.6 5" strokeLinecap="round" />
           <g className="motion-safe:animate-spin-slow [transform-origin:100px_100px]">
-            <text fontFamily="Manrope, sans-serif" fontWeight={800} fontSize={size} letterSpacing="2.2" fill="#0E1726">
+            <text fontFamily="Manrope, sans-serif" fontWeight={600} fontSize={size} letterSpacing="2.2" fill="#0E1726">
               <textPath href={`#ring-${id}`} textLength={length - 2} lengthAdjust="spacing">{unit}</textPath>
             </text>
           </g>
