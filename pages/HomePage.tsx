@@ -260,6 +260,7 @@ export const HomePage: React.FC = () => {
                 <span className="min-w-0">
                   <span className="block truncate font-serif text-[1.35rem] leading-tight">{heroBook.title}</span>
                   <span className="block truncate font-mono text-[11px] uppercase tracking-[0.14em] text-primary/65">{heroBook.author}</span>
+                  {heroBook.price > 0 ? <span className="mt-1 block font-serif text-lg leading-none">{heroBook.price.toFixed(2)} €</span> : null}
                 </span>
                 <Link to={`/product/${heroBook.id}`} className="btn btn-sm btn-dark shrink-0">{t('product.about_book')}</Link>
               </div>

@@ -4,7 +4,7 @@
     "aliases": [],
     "title": "Seryi Dol",
     "author": "Nikolai Pokusch",
-    "price": 0,
+    "price": 16.99,
     "coverUrl": "https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/cover-seryy-dol-1785093167259.webp",
     "badges": [
       "new"
@@ -30,7 +30,7 @@
         "id": "seryy-dol-paperback",
         "format": "paperback",
         "language": "Russisch",
-        "price": 0,
+        "price": 16.99,
         "stock": 500,
         "isbn": ""
       }
@@ -116,7 +116,7 @@
     "aliases": [],
     "title": "Im Tanz der Wahnvorstellungen",
     "author": "Alexa Dragan",
-    "price": 0,
+    "price": 16.99,
     "coverUrl": "https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/cover-v-tantse-delyuziy-1784554037133.webp",
     "badges": [
       "new"
@@ -142,7 +142,7 @@
         "id": "v-tantse-delyuziy-paperback",
         "format": "paperback",
         "language": "Russisch",
-        "price": 0,
+        "price": 16.99,
         "stock": 500,
         "isbn": ""
       }
@@ -214,7 +214,7 @@
     "aliases": [],
     "title": "Der Orden der (Un-)Gerechtigkeit",
     "author": "Nadja Hedwig",
-    "price": 0,
+    "price": 14.99,
     "coverUrl": "https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/cover-orden-ne-spravedlivosti-1784019599879.webp",
     "badges": [
       "new"
@@ -241,7 +241,7 @@
         "id": "orden-ne-spravedlivosti-paperback",
         "format": "paperback",
         "language": "Russisch",
-        "price": 0,
+        "price": 14.99,
         "stock": 500,
         "isbn": ""
       }
@@ -323,7 +323,7 @@
     ],
     "title": "Alles, was bleibt",
     "author": "Sergey Kalinin",
-    "price": 0,
+    "price": 14.99,
     "coverUrl": "https://raw.githubusercontent.com/munister-v/ampublishing/main/public/images/uploads/cover-ambook-001-copy-1783444144753.webp",
     "badges": [
       "new"
