@@ -27,7 +27,7 @@ const selectClass = 'min-h-[44px] w-full appearance-none border border-primary b
 
 const Select: React.FC<{ label: string; value: string; onChange: (v: string) => void; disabled?: boolean; children: React.ReactNode }> = ({ label, value, onChange, disabled, children }) => (
   <label className="block">
-    <span className="mb-1 block font-mono text-[12px] uppercase tracking-[0.18em] text-primary/55">{label}</span>
+    <span className="mb-1 block font-mono text-[14px] text-primary/55">{label}</span>
     <span className="relative block">
       <select className={selectClass} value={value} disabled={disabled} onChange={e => onChange(e.target.value)}>{children}</select>
       <ChevronDown size={15} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-primary/50" aria-hidden="true" />
@@ -132,7 +132,7 @@ export const CommunitiesPage: React.FC = () => {
   return (
     <div className="bg-[#F5F2EB] pt-[58px] text-primary md:pt-[76px]">
       <header className="border-b border-primary bg-primary px-5 py-12 text-white md:px-12 md:py-16">
-        <p className="mb-4 font-sans text-[12px] font-bold uppercase tracking-[0.26em] text-accent">Евросоюз на русском</p>
+        <p className="mb-4 font-sans text-[14px] font-bold text-accent">Евросоюз на русском</p>
         <h1 className="max-w-4xl text-balance font-serif text-5xl leading-[1] md:text-7xl">Карта русскоязычных сообществ</h1>
         <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-white/75">
           Книжные, клубы по интересам, школы, театры, афиши и чаты в странах ЕС. Выберите страну на карте или найдите город и напишите сообществу в Instagram, Telegram или Facebook.
@@ -179,7 +179,7 @@ export const CommunitiesPage: React.FC = () => {
       <section className="border-b border-primary px-5 py-6 md:px-12" aria-label="Фильтры">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <label className="block lg:col-span-2">
-            <span className="mb-1 block font-mono text-[12px] uppercase tracking-[0.18em] text-primary/55">Поиск</span>
+            <span className="mb-1 block font-mono text-[14px] text-primary/55">Поиск</span>
             <span className="relative block">
               <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-primary/50" aria-hidden="true" />
               <input type="search" value={q} onChange={e => set({ q: e.target.value })} placeholder="Город, название, @аккаунт" className="min-h-[44px] w-full border border-primary bg-white pl-9 pr-3 text-[16px] sm:text-[14px]" />
@@ -238,7 +238,7 @@ export const CommunitiesPage: React.FC = () => {
           <ul className="grid grid-cols-1 gap-px border border-primary/20 bg-primary/20 md:grid-cols-2 xl:grid-cols-3">
             {list.slice(0, shown).map(c => (
               <li key={c.id} className="flex min-w-0 flex-col bg-white p-5">
-                <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-primary/55">
+                <p className="font-mono text-[14px] text-primary/55">
                   {[countryByCc[c.cc]?.name, c.city || 'вся страна'].join(' · ')}
                 </p>
                 <h3 className="mt-2 break-words font-serif text-[1.45rem] leading-tight">{c.name}</h3>
@@ -263,7 +263,7 @@ export const CommunitiesPage: React.FC = () => {
           </ul>
         )}
         {list.length > shown && (
-          <button className="mt-6 min-h-[48px] w-full border border-primary bg-white text-[13px] font-bold uppercase tracking-[0.18em] hover:bg-primary hover:text-white" onClick={() => setShown(s => s + PAGE)}>
+          <button className="mt-6 min-h-[48px] w-full border border-primary bg-white text-[14px] font-bold hover:bg-primary hover:text-white" onClick={() => setShown(s => s + PAGE)}>
             Показать ещё ({list.length - shown})
           </button>
         )}
@@ -279,7 +279,7 @@ export const CommunitiesPage: React.FC = () => {
                 <span className="font-serif text-xl">{c.name}</span>
                 <span className="font-mono text-[12px] text-primary/60">{counts.country[c.cc] || 0}</span>
               </summary>
-              <p className="mb-2 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/45">{c.unit}: {c.regions.length}</p>
+              <p className="mb-2 font-mono text-[14px] text-primary/45">{c.unit}: {c.regions.length}</p>
               <ul className="mb-4">
                 {c.regions.map(r => {
                   const n = counts.reg[`${c.cc}|${r.name}`] || 0;
@@ -316,7 +316,7 @@ export const CommunitiesPage: React.FC = () => {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           {[['Telegram', 'https://t.me/ampublishingberlin'], ['Instagram', 'https://www.instagram.com/am.publishing/'], ['Почта', 'mailto:am.hybridpublishing@gmail.com']].map(([label, href]) => (
-            <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 border border-accent px-5 text-[13px] font-bold uppercase tracking-[0.16em] text-accent hover:bg-accent hover:text-primary">
+            <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center gap-2 border border-accent px-5 text-[14px] font-bold text-accent hover:bg-accent hover:text-primary">
               {label}
             </a>
           ))}

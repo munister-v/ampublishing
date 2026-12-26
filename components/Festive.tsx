@@ -242,7 +242,7 @@ export const FestiveStrip: React.FC = () => {
         <span aria-hidden="true" className="shrink-0 text-lg text-accent">❄</span>
         <span className="min-w-0">
           <span className="block font-serif text-[1.35rem] leading-tight md:text-[1.7rem]">{t('festive.strip_title') as string}</span>
-          <span className="mt-0.5 block font-mono text-[12px] uppercase tracking-[0.16em] text-[#F3E3BE]/75">{t('festive.strip_cta') as string}</span>
+          <span className="mt-0.5 block font-mono text-[14px] text-[#F3E3BE]/75">{t('festive.strip_cta') as string}</span>
         </span>
       </span>
     </Link>

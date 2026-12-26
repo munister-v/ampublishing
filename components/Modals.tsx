@@ -60,13 +60,13 @@ export const CookieConsent: React.FC = () => {
         <div className="grid grid-cols-[1fr_auto] gap-2 md:flex md:gap-3 shrink-0">
           <button
             onClick={handleDecline}
-            className="min-h-[44px] border border-primary px-2 md:px-6 py-2 md:py-3 text-[12px] md:text-xs font-bold uppercase tracking-[0.04em] md:tracking-[0.2em] hover:bg-primary hover:text-white transition-colors md:whitespace-nowrap"
+            className="min-h-[44px] border border-primary px-2 md:px-6 py-2 md:py-3 text-[14px] md:text-[14px] font-bold hover:bg-primary hover:text-white transition-colors md:whitespace-nowrap"
           >
             {t('modal.decline')}
           </button>
           <button
             onClick={handleAccept}
-            className="min-h-[44px] bg-primary text-white px-6 md:px-8 py-2 md:py-3 text-[12px] md:text-xs font-bold uppercase tracking-[0.04em] md:tracking-[0.2em] hover:bg-accent transition-colors md:whitespace-nowrap"
+            className="min-h-[44px] bg-primary text-white px-6 md:px-8 py-2 md:py-3 text-[14px] md:text-[14px] font-bold hover:bg-accent transition-colors md:whitespace-nowrap"
           >
             {t('modal.accept')}
           </button>
@@ -149,23 +149,23 @@ export const RegionModal: React.FC<RegionModalProps> = ({ isOpen, onClose, onSel
                  <span className="text-2xl">{detected.id === 'de' ? '🇩🇪' : detected.id === 'eu' ? '🇪🇺' : '🌍'}</span>
              </div>
             <h3 className="text-2xl font-serif mb-3">{t('modal.region_confirm', { region: detected.name })}</h3>
-            <p className="text-xs font-mono text-gray-500 mb-8 uppercase tracking-wider">{t('modal.region_desc')}</p>
+            <p className="text-[14px] font-mono text-gray-500 mb-8">{t('modal.region_desc')}</p>
             
             <div className="space-y-3">
               <button 
                 onClick={() => { onSelect(detected.id); onClose(); }}
-                className="w-full bg-primary text-white py-4 uppercase tracking-[0.2em] text-xs font-bold hover:bg-accent transition-colors shadow-lg"
+                className="w-full bg-primary text-white py-4 text-[14px] font-bold hover:bg-accent transition-colors shadow-lg"
               >
                 {t('modal.yes_correct')}
               </button>
               <button 
                 onClick={() => setStep('select')}
-                className="w-full border border-primary text-primary py-4 uppercase tracking-[0.2em] text-xs font-bold hover:bg-white transition-colors"
+                className="w-full border border-primary text-primary py-4 text-[14px] font-bold hover:bg-white transition-colors"
               >
                 {t('modal.choose_other')}
               </button>
             </div>
-            <button onClick={onClose} className="mt-6 text-[12px] text-gray-400 underline uppercase tracking-widest hover:text-primary transition-colors">
+            <button onClick={onClose} className="mt-6 text-[14px] text-gray-400 underline hover:text-primary transition-colors">
               {t('modal.continue_anyway')}
             </button>
           </div>
@@ -175,7 +175,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({ isOpen, onClose, onSel
           <div className="animate-fade-in text-left">
             <div className="flex justify-between items-center mb-8 border-b border-primary/20 pb-4">
               <h3 className="text-xl font-serif">{t('modal.choose_region')}</h3>
-              <button onClick={() => setStep('confirm')} className="text-gray-400 hover:text-primary text-[12px] uppercase tracking-widest">{t('modal.back')}</button>
+              <button onClick={() => setStep('confirm')} className="text-gray-400 hover:text-primary text-[14px]">{t('modal.back')}</button>
             </div>
             <div className="space-y-2">
               {REGIONS.map(r => (
@@ -210,13 +210,13 @@ export const AgeGateModal: React.FC<{ isOpen: boolean; onConfirm: () => void; on
         <div className="flex gap-4">
           <button 
             onClick={onDeny}
-            className="flex-1 border border-primary text-primary py-4 uppercase tracking-widest text-xs hover:bg-gray-50 font-bold"
+            className="flex-1 border border-primary text-primary py-4 text-[14px] hover:bg-gray-50 font-bold"
           >
             {t('modal.age_no')}
           </button>
           <button 
             onClick={onConfirm}
-            className="flex-1 bg-primary text-white py-4 uppercase tracking-widest text-xs hover:bg-accent transition-colors font-bold"
+            className="flex-1 bg-primary text-white py-4 text-[14px] hover:bg-accent transition-colors font-bold"
           >
             {t('modal.age_yes')}
           </button>

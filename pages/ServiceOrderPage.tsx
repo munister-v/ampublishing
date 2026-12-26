@@ -1,6 +1,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Send, AlertTriangle, Loader2, Mail } from 'lucide-react';
+import { PageHead } from '../components/PageHead';
 import { useApp } from '../AppContext';
 import { Link, useSearchParams } from 'react-router-dom';
 import { submitLead, SpamRejection, DuplicateRejection, type LeadResult } from '../services/leads';
@@ -86,7 +87,7 @@ export const ServiceOrderPage: React.FC = () => {
   if (result) {
     return (
       <div className="bg-[#F5F2EB] pt-[76px] flex items-center justify-center p-6">
-        <div className="max-w-xl w-full bg-white border border-primary p-12 text-center animate-fade-up">
+        <div className="max-w-xl w-full plate bg-white p-8 text-center md:p-12 animate-fade-up">
           <div className={`w-20 h-20 mx-auto flex items-center justify-center rounded-full mb-8 ${result.delivered ? 'bg-primary text-white' : 'bg-amber-100 text-amber-700'}`}>
             {result.delivered ? <Check size={40} /> : <AlertTriangle size={36} />}
           </div>
@@ -102,17 +103,17 @@ export const ServiceOrderPage: React.FC = () => {
           {!result.delivered ? (
             <a
               href={result.mailtoUrl}
-              className="inline-flex items-center justify-center gap-3 bg-primary text-white px-8 py-4 uppercase font-bold text-xs tracking-widest hover:bg-accent transition-colors mb-4"
+              className="btn btn-dark mb-4"
             >
               <Mail size={16} /> {t('services.form.fallback_cta')}
             </a>
           ) : null}
 
-          <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-gray-400 mb-6">
+          <p className="font-mono text-[14.5px] text-primary/65 mb-6">
             {result.lead.id}
           </p>
 
-          <Link to="/" className="border border-primary px-8 py-3 uppercase font-bold text-xs tracking-widest hover:bg-primary hover:text-white transition-colors">
+          <Link to="/" className="btn btn-line">
             {t('services.form.back')}
           </Link>
         </div>
@@ -123,29 +124,24 @@ export const ServiceOrderPage: React.FC = () => {
   return (
     <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
 
-      {/* HEADER */}
-      <div className="bg-primary text-white py-20 px-6 border-b border-primary relative overflow-hidden">
-         <div className="container mx-auto relative z-10 max-w-4xl">
-            <h1 className="text-5xl md:text-7xl font-serif mb-6 leading-[0.9]">{t('services.title')}</h1>
-            <p className="text-xl font-light text-gray-300 max-w-2xl">{t('services.subtitle')}</p>
-            <Link to="/services" className="inline-block mt-8 font-mono text-[12px] uppercase tracking-[0.22em] text-accent hover:text-white transition-colors underline underline-offset-4">
-              ← {services?.title || t('nav.services')}
-            </Link>
-         </div>
-      </div>
+      <PageHead title={t('services.title')} subtitle={t('services.subtitle')} scene="desk-night">
+        <Link to="/services" className="mt-8 inline-flex items-center text-[15px] text-accent underline underline-offset-4 transition-colors hover:text-white">
+          ← {services?.title || t('nav.services')}
+        </Link>
+      </PageHead>
 
       {/* FORM GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[600px] border-b border-primary">
+      <div className="grid grid-cols-1 items-start gap-6 px-5 py-14 md:px-12 md:py-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-10">
 
          {/* LEFT: INFO & VISUAL */}
-         <div className="bg-[#E8EDF2] p-8 lg:p-20 border-b lg:border-b-0 lg:border-r border-primary flex flex-col justify-between relative overflow-hidden">
+         <div className="py-2 lg:sticky lg:top-[120px] lg:py-10 lg:pr-6">
             <div className="relative z-10">
-               <span className="block font-mono text-xs uppercase tracking-[0.2em] mb-8 text-primary/60">EST. 2026</span>
-               <h3 className="text-3xl font-serif mb-6">{t('services.protocol_title')}</h3>
-               <ul className="space-y-6 font-mono text-sm">
+               <span className="mb-4 block text-[14.5px] text-[#86611F]">EST. 2026</span>
+               <h3 className="mb-8 font-serif text-[2.4rem] leading-none md:text-[3rem]">{t('services.protocol_title')}</h3>
+               <ul className="space-y-6 text-[17px] leading-relaxed">
                   {[1, 2, 3].map(step => (
                      <li key={step} className="flex items-start gap-4">
-                        <span className="w-6 h-6 bg-primary text-white flex items-center justify-center text-[12px] shrink-0">0{step}</span>
+                        <span className="w-6 shrink-0 font-serif text-[1.7rem] leading-[1.05] text-[#8A6A36] [font-variant-numeric:lining-nums]">{step}</span>
                         <p>{t(`services.protocol_steps.${step}`)}</p>
                      </li>
                   ))}
@@ -153,66 +149,62 @@ export const ServiceOrderPage: React.FC = () => {
 
                {services?.orderChecklist?.filter(Boolean).length ? (
                  <div className="mt-12 border-t border-primary/20 pt-8">
-                   <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-primary/60 mb-4">
+                   <p className="font-mono text-[14px] text-primary/60 mb-4">
                      {services.orderTitle}
                    </p>
-                   <ul className="space-y-2 text-sm">
+                   <ul className="space-y-2 text-[15.5px] leading-relaxed">
                      {services.orderChecklist.filter(Boolean).map((line, i) => (
-                       <li key={i} className="flex gap-3"><span className="mt-2 w-1.5 h-1.5 bg-primary shrink-0" />{line}</li>
+                       <li key={i} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{line}</li>
                      ))}
                    </ul>
                  </div>
                ) : null}
             </div>
-
-            <div className="absolute inset-0 opacity-10 pointer-events-none"
-                 style={{ backgroundImage: 'linear-gradient(#040F1E 1px, transparent 1px), linear-gradient(90deg, #040F1E 1px, transparent 1px)', backgroundSize: '40px 40px' }}>
-            </div>
          </div>
 
          {/* RIGHT: FORM */}
-         <div className="bg-white p-8 lg:p-20">
+         <div className="plate bg-white p-6 md:p-12 lg:p-14">
             <form onSubmit={handleSubmit} className="space-y-12">
 
                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="group">
-                     <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.name')}</label>
+                     <label className="block text-[14.5px] text-primary/65 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.name')}</label>
                      <input
                        required
                        type="text"
                        value={form.name}
                        onChange={e => setForm({...form, name: e.target.value})}
-                       className="w-full bg-transparent border-b border-primary py-2 font-serif text-xl focus:outline-none focus:border-accent transition-colors rounded-none placeholder:opacity-0"
+                       className="w-full bg-transparent border-b border-primary/25 py-2 font-serif text-xl focus:outline-none focus:border-accent transition-colors rounded-none placeholder:opacity-0"
                      />
                   </div>
                   <div className="group">
-                     <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.email')}</label>
+                     <label className="block text-[14.5px] text-primary/65 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.email')}</label>
                      <input
                        required
                        type="email"
                        value={form.email}
                        onChange={e => setForm({...form, email: e.target.value})}
-                       className="w-full bg-transparent border-b border-primary py-2 font-mono text-sm focus:outline-none focus:border-accent transition-colors rounded-none"
+                       className="w-full bg-transparent border-b border-primary/25 py-2 font-mono text-sm focus:outline-none focus:border-accent transition-colors rounded-none"
                      />
                   </div>
                </div>
 
                <div className="group">
-                  <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.phone')}</label>
+                  <label className="block text-[14.5px] text-primary/65 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.phone')}</label>
                   <input
                     type="tel"
                     value={form.phone}
                     onChange={e => setForm({...form, phone: e.target.value})}
-                    className="w-full bg-transparent border-b border-primary py-2 font-mono text-sm focus:outline-none focus:border-accent transition-colors rounded-none"
+                    className="w-full bg-transparent border-b border-primary/25 py-2 font-mono text-sm focus:outline-none focus:border-accent transition-colors rounded-none"
                   />
                </div>
 
                <div className="group">
-                  <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-4 group-focus-within:text-accent transition-colors">{t('services.form.type')}</label>
+                  <label className="block text-[14.5px] text-primary/65 mb-4 group-focus-within:text-accent transition-colors">{t('services.form.type')}</label>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                      {serviceOptions.map(option => (
                         <label key={option.id} className="flex items-center gap-3 cursor-pointer group/radio">
-                           <div className={`w-5 h-5 border border-primary flex items-center justify-center transition-colors ${form.type === option.id ? 'bg-primary' : 'bg-transparent'}`}>
+                           <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-primary/60 transition-colors ${form.type === option.id ? 'bg-primary' : 'bg-transparent'}`}>
                               <input
                                 type="radio"
                                 name="type"
@@ -221,7 +213,7 @@ export const ServiceOrderPage: React.FC = () => {
                                 onChange={e => setForm({...form, type: e.target.value})}
                                 className="hidden"
                               />
-                              {form.type === option.id && <div className="w-2 h-2 bg-white"></div>}
+                              {form.type === option.id && <div className="h-2 w-2 rounded-full bg-white"></div>}
                            </div>
                            <span className={`text-sm font-mono ${form.type === option.id ? 'text-primary font-bold' : 'text-gray-500'}`}>
                               {option.title}
@@ -232,14 +224,14 @@ export const ServiceOrderPage: React.FC = () => {
                </div>
 
                <div className="group">
-                   <label className="block text-[12px] uppercase tracking-widest text-gray-400 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.description')}</label>
+                   <label className="block text-[14.5px] text-primary/65 mb-2 group-focus-within:text-accent transition-colors">{t('services.form.description')}</label>
                    <textarea
                      rows={5}
                      required
                      value={form.description}
                      onChange={e => setForm({...form, description: e.target.value})}
                      placeholder={t('services.form.description_placeholder')}
-                     className="w-full bg-gray-50 border border-primary/20 p-4 font-serif text-lg focus:outline-none focus:border-primary focus:bg-white transition-all rounded-none resize-none"
+                     className="rx w-full resize-none border border-primary/15 bg-[#FBF9F4] p-4 font-serif text-lg transition-colors [--rx:16px] focus:border-accent focus:outline-none"
                    ></textarea>
                </div>
 
@@ -275,13 +267,13 @@ export const ServiceOrderPage: React.FC = () => {
                  <p className="border border-amber-300 bg-amber-50 text-amber-800 p-4 text-sm">{error}</p>
                ) : null}
 
-               <button type="submit" disabled={sending || !form.consent} className="w-full bg-primary text-white py-5 text-sm uppercase font-bold tracking-[0.2em] hover:bg-accent hover:text-white transition-all flex items-center justify-center gap-4 group disabled:opacity-60">
+               <button type="submit" disabled={sending || !form.consent} className="btn btn-dark group w-full disabled:opacity-60">
                   {sending ? <Loader2 size={16} className="animate-spin" /> : null}
                   {t('services.form.submit')}
                   {!sending ? <Send size={16} className="group-hover:translate-x-1 transition-transform" /> : null}
                </button>
 
-               <p className="text-[12px] font-mono uppercase tracking-[0.18em] text-gray-400 text-center">
+               <p className="text-[14px] font-mono text-gray-400 text-center">
                  {services?.contactEmail
                    ? <>{t('services.form.or_email')} <a href={`mailto:${services.contactEmail}`} className="underline hover:text-primary">{services.contactEmail}</a></>
                    : null}

@@ -44,15 +44,15 @@ export const StickyBuyBar: React.FC<{
   return createPortal(
     <div
       aria-hidden={!show}
-      className={`fixed inset-x-0 bottom-0 z-30 border-t border-primary bg-white px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-primary/10 bg-[#FBF9F4] px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] transition-transform duration-300 lg:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}
     >
       <div className="flex items-center gap-4">
-        {price ? <span className="min-w-0 truncate font-serif text-lg text-primary">{price}</span> : null}
+        {price ? <span className="min-w-0 truncate font-serif text-[1.5rem] font-semibold leading-none text-primary">{price}</span> : null}
         <a
           href={href}
           onClick={onClick}
           tabIndex={show ? 0 : -1}
-          className={`flex min-h-[48px] items-center justify-center gap-2 bg-primary px-5 font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${price ? 'ml-auto shrink-0' : 'w-full'}`}
+          className={`btn btn-dark ${price ? 'ml-auto shrink-0' : 'w-full'}`}
         >
           {label}
           <ExternalLink size={15} aria-hidden="true" />

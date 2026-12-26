@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Truck, ArrowRight, AlertTriangle } from 'lucide-react';
+import { ArrowRight, AlertTriangle } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { buildDhlTrackingUrl } from '../utils/dhl';
@@ -29,11 +29,13 @@ export const TrackingPage: React.FC = () => {
 
   return (
     <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
-      <header className="bg-primary text-white py-20 md:py-24 px-6">
-        <div className="container mx-auto max-w-4xl">
-          <Truck size={32} className="text-accent mb-6" />
-          <h1 className="text-5xl md:text-6xl font-serif mb-4 leading-[0.95]">{t('tracking.title')}</h1>
-          <p className="text-lg font-light text-gray-300 max-w-2xl">{t('tracking.subtitle')}</p>
+      <header className="relative overflow-hidden bg-primary text-white">
+        <div className="container mx-auto grid max-w-6xl items-center gap-4 px-6 py-14 md:grid-cols-[1.1fr_.9fr] md:py-20">
+          <div>
+            <h1 className="mb-5 font-serif text-[2.9rem] leading-[0.95] tracking-[-0.015em] md:text-[4.4rem]">{t('tracking.title')}</h1>
+            <p className="max-w-xl text-[17px] leading-relaxed text-white/75 md:text-[18.5px]">{t('tracking.subtitle')}</p>
+          </div>
+          <img src={`${import.meta.env.BASE_URL}images/scenes/letter.webp`} alt="" width={840} height={620} decoding="async" className="-order-1 mx-auto w-[260px] md:order-none md:w-full md:max-w-[440px]" />
         </div>
       </header>
 
@@ -46,10 +48,10 @@ export const TrackingPage: React.FC = () => {
             analytics.track('dhl_tracking_click', { source: 'tracking_page' });
             window.open(url, '_blank', 'noopener');
           }}
-          className="bg-white border border-primary p-8 md:p-12 space-y-6"
+          className="plate space-y-6 bg-white p-7 md:p-12"
         >
           <label className="block">
-            <span className="block text-[12px] uppercase tracking-widest text-gray-400 mb-3">
+            <span className="block mb-3 text-[14.5px] text-primary/65">
               {t('tracking.field')}
             </span>
             <input
@@ -69,12 +71,12 @@ export const TrackingPage: React.FC = () => {
           <button
             type="submit"
             disabled={!trimmed}
-            className="w-full bg-primary text-white py-5 text-xs uppercase font-bold tracking-[0.2em] hover:bg-accent transition-colors flex items-center justify-center gap-3 disabled:opacity-50"
+            className="btn btn-dark w-full disabled:opacity-50"
           >
             {t('tracking.submit')}
           </button>
 
-          <p className="text-xs text-gray-500 leading-relaxed">
+          <p className="text-[14px] leading-relaxed text-primary/65">
             {t('tracking.help')}{' '}
             <a href={`mailto:${email}`} className="underline hover:text-primary">{email}</a>
           </p>

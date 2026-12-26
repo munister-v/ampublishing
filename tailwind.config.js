@@ -22,7 +22,7 @@ export default {
       fontFamily: {
         sans: ['Manrope', 'sans-serif'],
         serif: ['Cormorant Garamond', 'serif'],
-        // Подписи и метки набираются тем же Manrope капсом: системный моноширинный выглядел как код.
+        // Подписи и метки набираются тем же Manrope, обычными буквами: капс кричал, а моноширинный выглядел как код.
         mono: ['Manrope', 'sans-serif'],
       },
       spacing: {

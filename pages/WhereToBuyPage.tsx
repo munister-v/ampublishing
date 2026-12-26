@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { PageHead } from '../components/PageHead';
 import { useApp } from '../AppContext';
 import { analytics } from '../services/analytics';
 import { countryLabel, Store, useStores, visibleCountries } from '../services/stores';
@@ -56,9 +57,7 @@ export const WhereToBuyPage: React.FC = () => {
 
   return (
     <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
-      <header className="border-b border-primary/10 px-5 pb-12 pt-14 md:px-12 md:pb-20 md:pt-24">
-        <h1 className="font-serif text-[2.8rem] leading-[0.95] tracking-[-0.015em] md:text-[5rem]">{t('stores.title')}</h1>
-        <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-primary/70 md:text-xl">{t('stores.lead')}</p>
+      <PageHead title={t('stores.title')} subtitle={t('stores.lead')} scene="shelf-day">
         {countries.length > 1 ? (
           <nav className="mt-8 flex flex-wrap gap-2" aria-label={t('stores.countries')}>
             {countries.map(c => (
@@ -72,11 +71,11 @@ export const WhereToBuyPage: React.FC = () => {
             ))}
           </nav>
         ) : null}
-      </header>
+      </PageHead>
 
       <div>
         {data === null ? (
-          <p className="min-h-[30vh] px-5 py-12 font-mono text-xs uppercase tracking-[0.18em] text-primary/50 md:px-12" aria-busy="true">…</p>
+          <p className="min-h-[30vh] px-5 py-12 font-mono text-[14px] text-primary/50 md:px-12" aria-busy="true">…</p>
         ) : countries.length === 0 ? (
           <p className="px-5 py-12 font-serif text-2xl md:px-12">{t('stores.empty')}</p>
         ) : (

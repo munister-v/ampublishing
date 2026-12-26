@@ -2,43 +2,22 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../AppContext';
-import { ArrowLeft } from 'lucide-react';
 
 export const NotFoundPage: React.FC = () => {
   const { t } = useApp();
 
   return (
-    <div className="bg-primary text-white min-h-[calc(100vh-80px)] flex flex-col items-center justify-center relative overflow-hidden">
-        {/* Background Texture */}
-        <div className="absolute inset-0 opacity-[0.1] bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
-        
-        {/* Abstract shape */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[100px] animate-pulse pointer-events-none"></div>
-
-        <div className="relative z-10 text-center px-6">
-            <h1 className="text-[12rem] md:text-[20rem] font-serif leading-none opacity-20 select-none animate-fade-up">
-                {t('error.not_found.title')}
-            </h1>
-            
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full">
-                 <h2 className="text-4xl md:text-6xl font-serif mb-6 text-white animate-fade-up delay-100">
-                    {t('error.not_found.subtitle')}
-                 </h2>
-                 <p className="font-mono text-sm md:text-base text-gray-400 max-w-md mx-auto mb-10 animate-fade-up delay-200">
-                    {t('error.not_found.desc')}
-                 </p>
-                 <Link 
-                   to="/" 
-                   className="inline-flex items-center gap-2 border border-white px-8 py-3 uppercase text-xs font-bold tracking-widest hover:bg-white hover:text-primary transition-colors animate-fade-up delay-300"
-                 >
- {t('error.not_found.back')}
-                 </Link>
-            </div>
-        </div>
-        
-        <div className="absolute bottom-10 left-0 w-full text-center">
-            <span className="font-mono text-[12px] uppercase tracking-[0.3em] opacity-30">System Error / Void Detected</span>
-        </div>
+    <div className="relative isolate flex min-h-[calc(100vh-80px)] items-end overflow-hidden bg-primary pt-[58px] text-white md:items-center md:pt-[76px]">
+      <picture aria-hidden="true">
+        <source media="(max-width: 767px)" srcSet={`${import.meta.env.BASE_URL}images/scenes/desk-night-m.webp`} />
+        <img src={`${import.meta.env.BASE_URL}images/scenes/desk-night.webp`} alt="" className="absolute inset-x-0 top-[58px] -z-10 h-[46%] w-full object-cover object-[80%_50%] md:inset-0 md:h-full md:object-right" />
+      </picture>
+      <div className="animate-fade-up px-5 pb-20 md:px-12 md:pb-0 xl:pl-20">
+        <h1 className="font-serif text-[6rem] leading-none text-accent [font-variant-numeric:lining-nums] md:text-[10rem]">{t('error.not_found.title')}</h1>
+        <h2 className="mt-2 max-w-[10em] font-serif text-[2.4rem] md:max-w-[7em] leading-[1.02] md:text-[3.6rem]">{t('error.not_found.subtitle')}</h2>
+        <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/75">{t('error.not_found.desc')}</p>
+        <Link to="/" className="btn mt-9 bg-accent text-primary hover:bg-white">{t('error.not_found.back')}</Link>
+      </div>
     </div>
   );
 };

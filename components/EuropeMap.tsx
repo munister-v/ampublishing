@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { EUROPE_CITIES, EUROPE_COUNTRIES, EUROPE_VIEWBOX } from './europeMapData';
 
 /**
  * Карта Европы по данным Natural Earth (components/europeMapData.ts собирает
- * scripts/build-europe-map.py). Страны ЕС залиты золотом, Беларусь подсвечена
- * светлым золотом со свечением, остальные приглушены. Книги уходят из Берлина:
+ * scripts/build-europe-map.py). Страны ЕС – золотой рельеф, Беларусь выше и светлее
+ * остальных, прочие страны приглушены. Книги уходят из Берлина:
  * пунктирные дуги к городам (среди них Минск), по дугам летят «посылки» и
  * пульсирует точка отправки. Движение только без `prefers-reduced-motion`.
  */
@@ -24,6 +24,8 @@ const STYLE = `
 .em-hl{filter:drop-shadow(0 0 10px rgba(244,226,176,.55))}
 .em-eu{transition:fill .35s}
 .em-eu:hover{fill:#e3c690}
+.em-plate{transition:fill .35s}
+.em-plate:hover{fill:rgba(255,243,210,.26)}
 `;
 
 const arc = (a: [number, number], b: [number, number]) => {
@@ -44,8 +46,19 @@ export const EuropeMap: React.FC<{ className?: string; label: string; mini?: boo
     setMotion(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   }, []);
 
+  // Рельеф весит четверть мегабайта: грузим его, когда до карты осталось недалеко.
+  const ref = useRef<SVGSVGElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (mini || !ref.current || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: '900px 0px' });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [mini]);
+
   return (
     <svg
+      ref={ref}
       viewBox={EUROPE_VIEWBOX}
       className={className}
       role="img"
@@ -55,14 +68,16 @@ export const EuropeMap: React.FC<{ className?: string; label: string; mini?: boo
       style={mini ? undefined : { WebkitMaskImage: 'radial-gradient(ellipse 62% 66% at 46% 52%, #000 58%, transparent 100%)', maskImage: 'radial-gradient(ellipse 62% 66% at 46% 52%, #000 58%, transparent 100%)' }}
     >
       <style>{STYLE}</style>
+      {/* сами страны – золотой рельеф, снятый строго сверху (design/scenes, europe): контуры ниже нужны для подписей и подсветки */}
+      {mini || !near ? null : <image href={`${import.meta.env.BASE_URL}images/scenes/europe.webp`} x="0" y="0" width="1000" height="780" />}
       <g>
         {EUROPE_COUNTRIES.filter(c => !mini || c.eu || c.hl).map(c => (
           <path
             key={c.name}
             d={c.d}
-            className={c.hl ? 'em-hl' : c.eu ? 'em-eu' : undefined}
-            fill={c.hl ? '#f4e2b0' : c.eu ? '#c9a66b' : 'rgba(255,255,255,0.075)'}
-            stroke={c.hl ? '#fff7e0' : c.eu ? '#0a1b36' : 'rgba(255,255,255,0.13)'}
+            className={mini ? (c.hl ? 'em-hl' : c.eu ? 'em-eu' : undefined) : c.hl || c.eu ? 'em-plate' : undefined}
+            fill={!mini ? 'transparent' : c.hl ? '#f4e2b0' : c.eu ? '#c9a66b' : 'rgba(255,255,255,0.075)'}
+            stroke={!mini ? 'none' : c.hl ? '#fff7e0' : c.eu ? '#0a1b36' : 'rgba(255,255,255,0.13)'}
             strokeWidth={c.hl ? 1.6 : c.eu ? 1.1 : 0.8}
             strokeLinejoin="round"
           >

@@ -152,7 +152,7 @@ export const Header: React.FC = () => {
                 key={item.id}
                 to={item.path}
                 className={({ isActive }) =>
-                  `relative whitespace-nowrap py-2 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-accent after:transition-transform after:duration-500 ${
+                  `relative whitespace-nowrap py-2 text-[15px] font-medium transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-accent after:transition-transform after:duration-500 ${
                     isActive ? 'text-primary after:scale-x-100' : 'text-primary/60 after:scale-x-0 hover:text-primary hover:after:scale-x-100'
                   }`
                 }
@@ -178,7 +178,7 @@ export const Header: React.FC = () => {
               href={SHOPIFY_STORE_URL}
               onClick={() => analytics.track('shopify_buy_click', { source: 'header', destination: SHOPIFY_STORE_URL })}
               aria-label={t('nav.shop')}
-              className="ml-1 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:bg-accent hover:text-primary md:h-11 md:px-5"
+              className="ml-1 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-[14.5px] font-semibold text-white transition-colors duration-300 hover:bg-accent hover:text-primary md:h-11 md:px-5"
             >
               {t('nav.shop')}
             </a>
@@ -210,7 +210,7 @@ export const Header: React.FC = () => {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t('nav.search')}
-                    className="w-full bg-transparent text-5xl md:text-7xl font-serif uppercase text-white placeholder:text-white/20 outline-none pb-4 border-b border-white/30 focus:border-accent transition-colors"
+                    className="w-full bg-transparent text-5xl md:text-7xl font-serif text-white placeholder:text-white/20 outline-none pb-4 border-b border-white/30 focus:border-accent transition-colors"
                   />
                   <button type="submit" aria-label={t('nav.search') as string} className="absolute right-0 bottom-6 text-accent hover:text-white transition-colors">
                      <ArrowRight size={48} />
@@ -218,7 +218,7 @@ export const Header: React.FC = () => {
                 </div>
               </form>
               <div className="mt-12">
-                 <p className="text-xs uppercase tracking-widest text-white/40 mb-4">{t('nav.recent_searches')}</p>
+                 <p className="text-[14px] text-white/40 mb-4">{t('nav.recent_searches')}</p>
                  <div className="flex flex-wrap gap-3">
                     {searchHistory.length > 0 ? searchHistory.map((term, i) => (
                       <button 
@@ -242,7 +242,7 @@ export const Header: React.FC = () => {
 
             {/* Quick Links / Featured */}
             <div className="md:col-span-4 p-8 md:p-12 bg-white/5">
-               <h3 className="font-bold text-xs uppercase tracking-widest mb-8 text-accent">{t('nav.trending')}</h3>
+               <h3 className="font-bold text-[14px] mb-8 text-accent">{t('nav.trending')}</h3>
                <ul className="space-y-4">
                   {searchCollections.map((c, i) => (
                     <li key={c.to}>

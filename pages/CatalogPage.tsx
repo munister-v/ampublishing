@@ -12,7 +12,7 @@ const FilterAccordion: React.FC<{ title: string; children: React.ReactNode; isOp
   return (
     <details className="group border-b border-primary/20" open={isOpen}>
       <summary className="flex justify-between items-center py-4 cursor-pointer list-none outline-none group-focus:text-accent">
-        <span className="font-bold uppercase text-xs tracking-widest">{title}</span>
+        <span className="font-bold text-[14px]">{title}</span>
         <span className="transition-transform group-open:rotate-180">
            <ChevronDown size={14} />
         </span>
@@ -25,7 +25,7 @@ const FilterAccordion: React.FC<{ title: string; children: React.ReactNode; isOp
 };
 
 const ProductSkeleton = () => (
-    <div className="border-r border-b border-primary h-full">
+    <div className="plate h-full overflow-hidden bg-white">
         <div className="h-[300px] bg-gray-200 animate-pulse"></div>
         <div className="p-5 space-y-4">
             <div className="h-6 bg-gray-200 w-3/4 animate-pulse"></div>
@@ -181,11 +181,11 @@ export const CatalogPage: React.FC = () => {
                 {searchQuery ? t('catalog.title_search') : t('catalog.title_all')}
             </h1>
             <div className="flex items-center gap-4 mt-6">
-               <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-primary/65">
+               <span className="font-mono text-[14px] text-primary/65">
                   {t('catalog.items_count', { count: filteredBooks.length })}
                </span>
                {(activeGenres.length > 0 || activeAuthors.length > 0 || minPrice || maxPrice) && (
-                   <button onClick={clearAllFilters} className="text-xs uppercase underline text-red-500 hover:no-underline">
+                   <button onClick={clearAllFilters} className="text-[14px] underline text-red-500 hover:no-underline">
                       {t('catalog.filters.clear_all')}
                    </button>
                )}
@@ -195,18 +195,17 @@ export const CatalogPage: React.FC = () => {
         {/* Sort & View Tools (Desktop) */}
         <div className="flex gap-4 hidden md:flex">
             {/* View Toggle */}
-            <div className="flex border border-primary/25 bg-white">
+            <div style={{ ['--rx' as string]: '999px' }} className="rx flex overflow-hidden bg-white p-1">
                 <button 
                     onClick={() => setViewMode('grid')}
-                    className={`p-3 transition-colors ${viewMode === 'grid' ? 'bg-primary text-white' : 'text-primary hover:bg-gray-100'}`}
+                    className={`rounded-full p-3 transition-colors ${viewMode === 'grid' ? 'bg-primary text-white' : 'text-primary hover:bg-gray-100'}`}
                     title={t('catalog.view_grid')}
                 >
                     <LayoutGrid size={16} />
                 </button>
-                <div className="w-[1px] bg-primary"></div>
                 <button 
                     onClick={() => setViewMode('list')}
-                    className={`p-3 transition-colors ${viewMode === 'list' ? 'bg-primary text-white' : 'text-primary hover:bg-gray-100'}`}
+                    className={`rounded-full p-3 transition-colors ${viewMode === 'list' ? 'bg-primary text-white' : 'text-primary hover:bg-gray-100'}`}
                     title={t('catalog.view_list')}
                 >
                     <List size={16} />
@@ -217,14 +216,14 @@ export const CatalogPage: React.FC = () => {
             <div className="relative">
                 <button 
                     onClick={() => setSortOpen(!sortOpen)}
-                    className="flex items-center gap-4 font-mono text-xs uppercase tracking-widest border border-primary/25 px-6 py-3 hover:bg-primary hover:text-white transition-colors bg-white min-w-[220px] justify-between h-full"
+                    className="flex h-full min-w-[220px] items-center justify-between gap-4 rounded-full bg-white px-6 py-3 text-[14.5px] transition-colors hover:bg-primary hover:text-white"
                 >
                     <span>{t('catalog.sort_by')}: <span className="font-bold ml-1">{t(`catalog.sort_options.${activeSort}`)}</span></span>
                     <ChevronDown size={14} className={`transition-transform ${sortOpen ? 'rotate-180' : ''}`} />
                 </button>
                 
                 {sortOpen && (
-                    <div className="absolute right-0 top-full mt-[-1px] w-full bg-white border border-primary shadow-xl z-20 animate-fade-in">
+                    <div className="plate absolute right-0 top-full z-20 mt-2 w-full overflow-hidden bg-white py-2 shadow-[0_24px_50px_-28px_rgba(14,23,38,.55)] animate-fade-in">
                         {sortOptions.map(opt => (
                             <button
                                 key={opt}
@@ -232,7 +231,7 @@ export const CatalogPage: React.FC = () => {
                                     updateParams('sort', opt, 'set');
                                     setSortOpen(false);
                                 }}
-                                className={`block w-full text-left px-6 py-3 font-mono text-xs uppercase hover:bg-bg transition-colors ${activeSort === opt ? 'bg-primary text-white hover:bg-primary hover:text-white' : ''}`}
+                                className={`block w-full text-left px-6 py-3 font-mono text-[14px] hover:bg-bg transition-colors ${activeSort === opt ? 'bg-primary text-white hover:bg-primary hover:text-white' : ''}`}
                             >
                                 {t(`catalog.sort_options.${opt}`)}
                             </button>
@@ -243,10 +242,10 @@ export const CatalogPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row border-b border-primary md:min-h-[calc(100vh-80px)] relative">
+      <div className="flex flex-col md:flex-row md:min-h-[calc(100vh-80px)] relative">
         
         {/* 2. SIDEBAR FILTERS (Sticky) */}
-        {showFilters && <aside className="hidden md:block w-[300px] xl:w-[360px] border-r border-primary bg-[#F5F2EB] flex-shrink-0 relative z-10">
+        {showFilters && <aside className="hidden md:block w-[300px] xl:w-[360px] border-r border-primary/12 bg-[#F5F2EB] flex-shrink-0 relative z-10">
            <div className="sticky top-[76px] h-[calc(100vh-76px)] overflow-y-auto custom-scrollbar p-8">
               
               {/* Removed Active Filters Block as requested */}
@@ -259,7 +258,7 @@ export const CatalogPage: React.FC = () => {
                        placeholder="Min"
                        value={minPriceInput}
                        onChange={e => setMinPriceInput(e.target.value)}
-                       className="w-full bg-white border border-primary p-2 text-sm font-mono focus:bg-accent/10 outline-none"
+                       className="w-full rounded-full border border-primary/20 bg-white px-4 py-2 text-[14.5px] outline-none focus:border-accent"
                     />
                     <span className="text-gray-400">-</span>
                     <input 
@@ -267,10 +266,10 @@ export const CatalogPage: React.FC = () => {
                        placeholder="Max"
                        value={maxPriceInput}
                        onChange={e => setMaxPriceInput(e.target.value)}
-                       className="w-full bg-white border border-primary p-2 text-sm font-mono focus:bg-accent/10 outline-none"
+                       className="w-full rounded-full border border-primary/20 bg-white px-4 py-2 text-[14.5px] outline-none focus:border-accent"
                     />
                  </div>
-                 <button onClick={applyPriceFilter} className="w-full bg-primary text-white py-2 text-[12px] uppercase font-bold tracking-widest hover:bg-accent transition-colors">{t('catalog.filters.apply')}</button>
+                 <button onClick={applyPriceFilter} className="w-full bg-primary text-white py-2 text-[14px] font-bold hover:bg-accent transition-colors">{t('catalog.filters.apply')}</button>
               </FilterAccordion>
 
               {/* Availability */}
@@ -279,14 +278,14 @@ export const CatalogPage: React.FC = () => {
                     <div className={`w-4 h-4 border border-primary flex items-center justify-center transition-colors ${showInStock ? 'bg-primary' : 'bg-white'}`}>
                         {showInStock && <Check size={10} className="text-white" />}
                     </div>
-                    <span className="text-sm font-mono uppercase text-gray-600 group-hover:text-primary">{t('catalog.filters.in_stock')}</span>
+                    <span className="text-sm font-mono text-gray-600 group-hover:text-primary">{t('catalog.filters.in_stock')}</span>
                     <input type="checkbox" className="hidden" checked={showInStock} onChange={() => updateParams('instock', showInStock ? 'false' : 'true', 'set')} />
                  </label>
                  {hasPreorders && <label className="flex items-center gap-3 cursor-pointer group">
                     <div className={`w-4 h-4 border border-primary flex items-center justify-center transition-colors ${showPreorders ? 'bg-primary' : 'bg-white'}`}>
                         {showPreorders && <Check size={10} className="text-white" />}
                     </div>
-                    <span className="text-sm font-mono uppercase text-gray-600 group-hover:text-primary">{t('nav.preorder')}</span>
+                    <span className="text-sm font-mono text-gray-600 group-hover:text-primary">{t('nav.preorder')}</span>
                     <input type="checkbox" className="hidden" checked={showPreorders} onChange={() => updateParams('preorder', showPreorders ? 'false' : 'true', 'set')} />
                  </label>}
               </FilterAccordion>
@@ -299,7 +298,7 @@ export const CatalogPage: React.FC = () => {
                           <div className={`w-4 h-4 border border-primary flex items-center justify-center transition-colors ${activeFormats.includes(f) ? 'bg-primary' : 'bg-transparent'}`}>
                              {activeFormats.includes(f) && <div className="w-2 h-2 bg-white rounded-none" />}
                           </div>
-                          <span className={`text-sm font-mono uppercase ${activeFormats.includes(f) ? 'text-primary font-bold' : 'text-gray-500 group-hover:text-primary'}`}>{t(`catalog.formats.${f}`)}</span>
+                          <span className={`text-sm font-mono ${activeFormats.includes(f) ? 'text-primary font-bold' : 'text-gray-500 group-hover:text-primary'}`}>{t(`catalog.formats.${f}`)}</span>
                           <input type="checkbox" className="hidden" checked={activeFormats.includes(f)} onChange={() => updateParams('format', f)} />
                        </label>
                     ))}
@@ -327,9 +326,9 @@ export const CatalogPage: React.FC = () => {
         </aside>}
 
         {/* Mobile Filter Button */}
-        {showFilters && <div className="md:hidden border-b border-primary p-4 sticky top-[58px] bg-white z-30 flex justify-between items-center shadow-md">
+        {showFilters && <div className="md:hidden sticky top-[58px] z-30 flex items-center justify-between border-b border-primary/10 bg-[#F5F2EB] px-5 py-3">
             <span className="font-mono text-xs font-bold">{t('catalog.results_count', { count: filteredBooks.length })}</span>
-            <button onClick={() => setMobileFiltersOpen(true)} className="flex items-center gap-2 text-xs uppercase font-bold border border-primary px-4 py-3 bg-primary text-white">
+            <button onClick={() => setMobileFiltersOpen(true)} className="btn btn-sm btn-dark">
                 {t('catalog.filters.title')} <Filter size={14}/>
             </button>
         </div>}
@@ -342,7 +341,7 @@ export const CatalogPage: React.FC = () => {
                </div>
            ) : visibleBooks.length > 0 ? (
                <>
-                   <div className={`${viewMode === 'grid' ? 'grid grid-cols-2 gap-x-5 gap-y-12 px-5 py-10 sm:gap-x-8 md:px-12 md:py-14 lg:grid-cols-3 xl:grid-cols-4' : 'flex flex-col'}`}>
+                   <div className={`${viewMode === 'grid' ? 'grid grid-cols-2 gap-x-5 gap-y-12 px-5 py-10 [--shelf-gap:1.25rem] sm:gap-x-8 sm:[--shelf-gap:2rem] md:px-12 md:py-14 lg:grid-cols-3 xl:grid-cols-4' : 'flex flex-col gap-4 px-5 py-8 md:gap-5 md:px-12 md:py-12'}`}>
                       {visibleBooks.map(book => (
                          <ProductCard key={book.id} book={book} viewMode={viewMode} />
                       ))}
@@ -350,10 +349,10 @@ export const CatalogPage: React.FC = () => {
                    
                    {/* Load More / Pagination */}
                    {filteredBooks.length > visibleBooks.length && (
-                       <div className="p-12 border-t border-primary flex justify-center bg-[#F5F2EB]">
+                       <div className="flex justify-center px-5 pb-16 pt-4">
                            <button 
                              onClick={handleLoadMore}
-                             className="flex items-center gap-3 border border-primary px-8 py-4 uppercase font-bold text-xs tracking-[0.2em] hover:bg-primary hover:text-white transition-all group"
+                             className="btn btn-line group"
                            >
                               <RefreshCw size={14} className="group-hover:rotate-180 transition-transform duration-500" />
                               {t('catalog.load_more')} ({filteredBooks.length - visibleBooks.length})
@@ -369,7 +368,7 @@ export const CatalogPage: React.FC = () => {
                   <p className="mb-6 max-w-sm font-serif text-2xl leading-snug text-primary">
                     {searchQuery ? t('catalog.no_results_for', { query: searchQuery }) : t('catalog.filters.no_results')}
                   </p>
-                  <button onClick={clearAllFilters} className="min-h-[48px] border border-primary bg-primary px-8 font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-accent hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                  <button onClick={clearAllFilters} className="btn btn-dark">
                       {t('catalog.show_all')}
                   </button>
                </div>
@@ -380,22 +379,22 @@ export const CatalogPage: React.FC = () => {
        {/* 4. MOBILE FILTERS OVERLAY */}
        {mobileFiltersOpen && (
          <div className="fixed inset-0 z-50 bg-[#F5F2EB] flex flex-col animate-fade-in">
-            <div className="flex justify-between items-center p-6 border-b border-primary bg-white">
+            <div className="flex items-center justify-between border-b border-primary/10 px-5 py-4">
                <h2 className="text-3xl font-serif">{t('catalog.filters.title')}</h2>
-               <button onClick={() => setMobileFiltersOpen(false)} className="p-2 border border-transparent hover:border-primary"><X size={24}/></button>
+               <button onClick={() => setMobileFiltersOpen(false)} className="flex w-11 items-center justify-center"><X size={24}/></button>
             </div>
             
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
                 
                 {/* Mobile Sort */}
                 <div>
-                    <h3 className="font-bold mb-4 uppercase border-b border-primary/20 pb-2">{t('catalog.sort_by')}</h3>
+                    <h3 className="font-bold mb-4 border-b border-primary/20 pb-2">{t('catalog.sort_by')}</h3>
                     <div className="flex flex-wrap gap-2">
                         {sortOptions.map(opt => (
                             <button
                                 key={opt}
                                 onClick={() => updateParams('sort', opt, 'set')}
-                                className={`px-4 py-2 border text-xs font-mono uppercase ${activeSort === opt ? 'bg-primary text-white border-primary' : 'bg-white border-gray-300'}`}
+                                className={`rounded-full border px-5 py-2 text-[14.5px] ${activeSort === opt ? 'bg-primary text-white border-primary' : 'border-transparent bg-white'}`}
                             >
                                 {t(`catalog.sort_options.${opt}`)}
                             </button>
@@ -406,7 +405,7 @@ export const CatalogPage: React.FC = () => {
                 {/* Mobile Authors */}
                 {authors.length > 0 && (
                   <div>
-                    <h3 className="font-bold mb-4 uppercase border-b border-primary/20 pb-2">{t('catalog.filters.authors')}</h3>
+                    <h3 className="font-bold mb-4 border-b border-primary/20 pb-2">{t('catalog.filters.authors')}</h3>
                     <div className="flex flex-col gap-3">
                       {authors.map(a => (
                         <label key={a} className="flex items-center gap-3 cursor-pointer group">
@@ -423,14 +422,14 @@ export const CatalogPage: React.FC = () => {
 
                 {/* Mobile Availability */}
                 <div>
-                  <h3 className="font-bold mb-4 uppercase border-b border-primary/20 pb-2">{t('catalog.filters.availability')}</h3>
+                  <h3 className="font-bold mb-4 border-b border-primary/20 pb-2">{t('catalog.filters.availability')}</h3>
                   <div className="flex flex-wrap gap-2">
                     {['instock', ...(hasPreorders ? ['preorder'] : [])].map(opt => {
                       const paramKey = opt === 'instock' ? 'instock' : 'preorder';
                       const active = searchParams.get(paramKey) === 'true';
                       return (
                         <button key={opt} onClick={() => updateParams(paramKey, active ? null : 'true', 'set')}
-                          className={`px-4 py-2 border text-xs font-mono uppercase ${active ? 'bg-primary text-white border-primary' : 'bg-white border-gray-300'}`}>
+                          className={`rounded-full border px-5 py-2 text-[14.5px] ${active ? 'bg-primary text-white border-primary' : 'border-transparent bg-white'}`}>
                           {t(`catalog.filters.${opt}`)}
                         </button>
                       );
@@ -439,8 +438,8 @@ export const CatalogPage: React.FC = () => {
                 </div>
             </div>
 
-            <div className="p-6 border-t border-primary bg-white">
-               <button onClick={() => setMobileFiltersOpen(false)} className="w-full bg-primary text-white py-5 uppercase font-bold tracking-widest text-lg shadow-lg">
+            <div className="border-t border-primary/10 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+               <button onClick={() => setMobileFiltersOpen(false)} className="btn btn-dark w-full">
                    {t('catalog.filters.view_results', { count: filteredBooks.length })}
                </button>
             </div>

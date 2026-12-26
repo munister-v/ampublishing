@@ -117,7 +117,7 @@ export const CommandPalette: React.FC<{
             lastGroup = command.group;
             return (
               <React.Fragment key={command.id}>
-                {header ? <p className="px-5 pb-1 pt-3 font-mono text-[12px] font-bold uppercase tracking-[0.22em] text-gray-400">{header}</p> : null}
+                {header ? <p className="px-5 pb-1 pt-3 font-mono text-[14px] font-bold text-gray-400">{header}</p> : null}
                 <button
                   id={`cmd-${command.id}`}
                   data-index={index}

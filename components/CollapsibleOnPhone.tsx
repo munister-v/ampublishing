@@ -23,7 +23,7 @@ export const CollapsibleOnPhone: React.FC<{
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(v => !v)}
-        className="mt-4 flex min-h-[48px] w-full items-center justify-center border border-primary bg-white font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+        className="btn btn-line mt-4 w-full lg:hidden"
       >
         {open ? less : more}
       </button>

@@ -46,12 +46,12 @@ const ToastItem: React.FC<{ toast: ToastMessage; onRemove: () => void }> = ({ to
        <div className="p-5 flex items-start gap-4">
           <div className="flex-1">
              <div className="flex items-center gap-2 mb-2">
-                <span className={`text-[12px] uppercase font-bold tracking-widest ${isError ? 'text-red-600' : 'text-primary'}`}>
+                <span className={`text-[14px] font-bold ${isError ? 'text-red-600' : 'text-primary'}`}>
                     {isError ? 'System Alert' : 'Notification'}
                 </span>
                 <span className="h-[1px] flex-1 bg-gray-200"></span>
              </div>
-             <p className="font-mono text-xs leading-relaxed uppercase">
+             <p className="font-mono text-[14px] leading-relaxed">
                 {toast.message}
              </p>
           </div>

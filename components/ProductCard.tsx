@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, AlertCircle } from 'lucide-react';
 import { Book } from '../types';
 import { useApp } from '../AppContext';
-import { FadeImage } from './FadeImage';
+import { Book3D } from './Book3D';
 import { analytics } from '../services/analytics';
 import { formatLabel } from '../utils/formatLabel';
 import { getShopifyPurchaseLink } from '../utils/purchaseLinks';
@@ -46,58 +46,50 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
 
   if (viewMode === 'list') {
     return (
-      <article className="group relative w-full bg-white border-b border-primary hover:bg-gray-50 transition-colors">
+      <article className="plate group relative flex w-full flex-col overflow-hidden bg-white md:flex-row md:items-center">
         <Link
           to={getBookPath(book)}
           onClick={handleCardClick}
-          className="flex items-stretch min-h-[180px] pressable focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
+          className="pressable flex min-w-0 flex-1 items-center gap-5 p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent md:gap-8 md:p-6"
         >
-          <div className="w-[120px] md:w-[150px] flex-shrink-0 border-r border-primary relative overflow-hidden bg-[#F5F2EB]">
-            <FadeImage
+          <div style={{ ['--rx' as string]: '14px' }} className="rx relative flex w-[112px] shrink-0 items-center justify-center self-stretch bg-[#EFEAE0] px-4 py-5 md:w-[148px] md:self-auto md:px-6">
+            <img
               src={book.coverUrl}
               alt={book.title}
-              className={`w-full h-full object-cover transition-all duration-[700ms] ${isSoldOut ? 'opacity-50 saturate-50' : 'saturate-100 group-hover:saturate-110'}`}
+              loading="lazy"
+              decoding="async"
+              className={`block h-auto w-full rounded-[2px] shadow-[0_14px_20px_-10px_rgba(14,23,38,.5),0_2px_5px_rgba(14,23,38,.16)] transition-transform duration-[700ms] ease-out group-hover:-translate-y-1 ${isSoldOut ? 'opacity-50' : ''}`}
             />
             {book.isPreorder && (
-              <span className="absolute top-2 left-2 bg-accent text-white px-2 py-1 text-[12px] font-bold uppercase tracking-widest">
+              <span className="absolute left-2 top-2 rounded-full bg-accent px-2.5 py-1 text-[13px] font-semibold text-primary">
                 {t('common.preorder_badge')}
               </span>
             )}
           </div>
 
-          <div className="min-w-0 flex-1 p-5 md:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-2">
-                <div className="min-w-0">
-                  <h3 className="text-2xl font-serif text-primary group-hover:text-accent transition-colors">{book.title}</h3>
-                  <p className="font-mono text-xs text-gray-500 uppercase tracking-wider">{book.author}</p>
-                </div>
-                {priceLabel ? <span className={`shrink-0 ${hasLocalPrice ? 'font-serif text-xl' : 'font-mono text-[12px] uppercase tracking-wider text-primary/60'}`}>
-                  {priceLabel}
-                </span> : null}
-              </div>
-              <p className="text-sm text-gray-600 line-clamp-2 max-w-2xl font-light leading-relaxed mt-2">
-                {book.description}
-              </p>
-            </div>
-
-            <div className="flex gap-4 text-[12px] uppercase text-gray-500 font-mono mt-4">
+          <div className="min-w-0 flex-1 py-1">
+            <h3 className="font-serif text-[1.6rem] leading-[1.06] text-primary transition-colors [text-wrap:balance] group-hover:text-[#86611F] md:text-[2rem]">{book.title}</h3>
+            <p className="mt-1.5 text-[14.5px] text-primary/65">{book.author}</p>
+            {priceLabel ? <p className={`mt-3 ${hasLocalPrice ? 'font-serif text-[1.45rem] font-semibold leading-none' : 'text-[14px] text-primary/60'}`}>
+              {priceLabel}
+            </p> : null}
+            <p className="mt-3 line-clamp-2 max-w-2xl text-[14.5px] leading-relaxed text-primary/70">
+              {book.description}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-primary/60">
               {mainVariant && <span>{formatLabel(mainVariant.format, language)}</span>}
-              {mainVariant?.isbn && <span className="hidden sm:inline">| {mainVariant.isbn}</span>}
-              <span className="hidden sm:inline">{mainVariant ? '| ' : ''}{book.details.year}</span>
+              {mainVariant?.isbn && <span className="hidden sm:inline">{mainVariant.isbn}</span>}
+              <span className="hidden sm:inline">{book.details.year}</span>
             </div>
           </div>
         </Link>
 
         {shopifyLink && (
-          <a
-            href={shopifyLink.url}
-            onClick={handleShopClick}
-            aria-label={`${actionLabel}: ${book.title}`}
-            className="flex min-h-[48px] w-full items-center gap-2 border-t border-primary/10 px-5 py-3 font-mono text-[12px] uppercase tracking-[0.16em] text-primary/60 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
-          >
-            {actionLabel}
-          </a>
+          <div className="px-4 pb-4 md:p-6 md:pl-0">
+            <a href={shopifyLink.url} onClick={handleShopClick} aria-label={`${actionLabel}: ${book.title}`} className="btn btn-sm btn-line w-full md:w-auto">
+              {actionLabel}
+            </a>
+          </div>
         )}
       </article>
     );
@@ -110,33 +102,26 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
         onClick={handleCardClick}
         className="pressable flex flex-1 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        <div className="relative flex aspect-[4/5] items-end justify-center bg-[#EBE6DB] px-[14%] pb-[10%] pt-[12%] transition-colors duration-500 group-hover:bg-[#E5DFD2]">
-          <div className="relative aspect-[2/3] h-full max-w-full transition-transform duration-700 ease-out group-hover:-translate-y-1.5">
-            <FadeImage
-              src={book.coverUrl}
-              alt={book.title}
-              className={`h-full w-full object-cover shadow-[0_26px_36px_-22px_rgba(14,23,38,.7),0_2px_6px_-2px_rgba(14,23,38,.2)] ${isSoldOut ? 'opacity-50 saturate-50' : ''}`}
-            />
-            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[7%] bg-[linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.14)_50%,rgba(0,0,0,0))]" />
-          </div>
+        <div className="shelf">
+          <Book3D src={book.coverUrl} alt={book.title} dim={isSoldOut} />
           <div className="pointer-events-none absolute left-3 top-3 z-20 flex flex-col items-start gap-2">
             {book.isPreorder && (
-              <span className="rounded-full bg-accent px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-primary">{t('common.preorder_badge')}</span>
+              <span className="rounded-full bg-accent px-3 py-1 font-mono text-[14px] text-primary">{t('common.preorder_badge')}</span>
             )}
             {book.badges.includes('bestseller') && (
-              <span className="rounded-full bg-white/90 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-primary">{t('common.badge_hit')}</span>
+              <span className="rounded-full bg-white/90 px-3 py-1 font-mono text-[14px] text-primary">{t('common.badge_hit')}</span>
             )}
           </div>
           {isSoldOut && (
-            <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white">{t('common.sold_out')}</span>
+            <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 font-mono text-[14px] text-white">{t('common.sold_out')}</span>
           )}
         </div>
 
         <div className="flex flex-1 flex-col pt-5">
-          <h3 className="font-serif text-[1.5rem] leading-[1.1]">{book.title}</h3>
-          <p className="mt-1.5 truncate font-mono text-[11.5px] uppercase tracking-[0.14em] text-primary/60">{book.author}</p>
+          <h3 className="font-serif text-[1.6rem] leading-[1.08] [text-wrap:balance]">{book.title}</h3>
+          <p className="mt-1.5 truncate text-[14.5px] text-primary/65">{book.author}</p>
           {isLowStock ? (
-            <span className="mt-2 flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-red-700">
+            <span className="mt-2 flex items-center gap-1 font-mono text-[14px] text-red-700">
               <AlertCircle size={11} aria-hidden="true" />
               {t('common.last_stock', { count: book.stock })}
             </span>
@@ -146,7 +131,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ book, viewMode = 'grid
 
       <div className="mt-4 flex min-h-[40px] items-center justify-between gap-3">
         {hasLocalPrice && priceLabel ? (
-          <span className="font-serif text-[1.35rem] leading-none">
+          <span className="font-serif text-[1.45rem] font-semibold leading-none">
             {book.oldPrice ? <span className="mr-2 text-base text-primary/40 line-through">{book.oldPrice.toFixed(2)}</span> : null}
             {priceLabel}
           </span>

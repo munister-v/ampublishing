@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Mail, Check, Copy, ArrowRight, FileText, Printer } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PageHead } from '../components/PageHead';
 import { useApp } from '../AppContext';
 import { analytics } from '../services/analytics';
 import type { ServiceItem } from '../types';
@@ -19,20 +20,18 @@ const ServiceBlock: React.FC<{
   ctaLabel: string;
   formLabel: string;
 }> = ({ item, index, email, subjectTemplate, ctaLabel, formLabel }) => (
-  <article id={item.id} className="scroll-mt-24 bg-white border border-primary/15 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+  <article id={item.id} className="plate scroll-mt-24 grid grid-cols-1 overflow-hidden bg-white md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
     {/* Левая колонка: номер + название */}
-    <div className="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-primary/15 bg-[#F8F8F5] flex flex-col justify-between gap-8">
+    <div className="flex flex-col justify-between gap-8 bg-[#FBF9F4] p-7 lg:p-12">
       <div>
-        <span className="eyebrow mb-7">
-          {String(index + 1).padStart(2, '0')}
-        </span>
+        <span className="mb-5 block font-serif text-[2.4rem] leading-none text-[#8A6A36] [font-variant-numeric:lining-nums]">{index + 1}</span>
         <h2 className="font-serif text-3xl lg:text-4xl leading-tight">{item.title}</h2>
         {item.summary ? (
           <p className="mt-4 text-gray-600 leading-relaxed">{item.summary}</p>
         ) : null}
       </div>
       {item.priceNote ? (
-        <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-primary border-t border-primary/15 pt-4">
+        <p className="border-t border-primary/12 pt-5 text-[15px] font-semibold leading-snug text-primary">
           {item.priceNote}
         </p>
       ) : null}
@@ -44,7 +43,7 @@ const ServiceBlock: React.FC<{
         <ul className="space-y-4">
           {item.includes.filter(Boolean).map((line, i) => (
             <li key={i} className="flex items-start gap-4">
-              <span className="mt-[7px] w-2 h-2 bg-accent shrink-0" />
+              <span className="mt-[9px] h-[7px] w-[7px] shrink-0 rounded-full bg-accent" />
               <span className="text-[17px] leading-relaxed">{line}</span>
             </li>
           ))}
@@ -59,14 +58,14 @@ const ServiceBlock: React.FC<{
         <a
           href={buildMailto(email, subjectTemplate, item.title)}
           onClick={() => analytics.serviceEnquiryClick(item.id, item.title)}
-          className="inline-flex items-center gap-3 border border-primary px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-primary hover:text-white transition-colors group"
+          className="btn btn-sm btn-dark"
         >
           {ctaLabel}
         </a>
         <Link
           to={`/services/order?service=${encodeURIComponent(item.id)}`}
           onClick={() => analytics.serviceEnquiryClick(item.id, item.title)}
-          className="print-hide inline-flex items-center gap-2 px-4 py-3 text-[12px] uppercase tracking-[0.22em] text-gray-500 hover:text-primary transition-colors"
+          className="print-hide inline-flex items-center gap-2 px-4 py-3 text-[14px] text-gray-500 hover:text-primary transition-colors"
           title="Заполнить форму вместо письма"
         >
           <FileText size={13} /> {formLabel}
@@ -162,7 +161,7 @@ export const ServicesPage: React.FC = () => {
   if (!services) {
     return (
       <div className="bg-[#F5F2EB] pt-[58px] md:pt-[76px] min-h-[60vh] flex items-center justify-center">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-gray-400">
+        <p className="font-mono text-[14px] text-gray-400">
           {isLoadingData ? '…' : ''}
         </p>
       </div>
@@ -174,16 +173,7 @@ export const ServicesPage: React.FC = () => {
 
   return (
     <div className="print-page bg-[#F5F2EB] pt-[58px] md:pt-[76px]">
-      {/* HERO */}
-      <header className="print-invert bg-primary text-white py-20 md:py-28 px-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[100px] translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-        <div className="container mx-auto relative z-10 max-w-5xl">
-          <h1 className="text-5xl md:text-7xl font-serif mb-6 leading-[0.95]">{services.title}</h1>
-          {services.subtitle ? (
-            <p className="text-xl font-light text-gray-300 max-w-2xl">{services.subtitle}</p>
-          ) : null}
-        </div>
-      </header>
+      <PageHead title={services.title} subtitle={services.subtitle || undefined} scene="desk-night" className="print-invert" />
 
       <div className="container mx-auto px-6 py-16 md:py-24 max-w-5xl space-y-12">
         {services.intro ? (
@@ -206,8 +196,8 @@ export const ServicesPage: React.FC = () => {
 
         {/* ЧАСТЫЕ ВОПРОСЫ */}
         {services.faq?.filter(item => item.question && item.answer).length ? (
-          <section className="bg-white border border-primary/15">
-            <h2 className="font-serif text-3xl p-8 lg:p-12 pb-0">{services.faqTitle}</h2>
+          <section className="plate bg-white">
+            <h2 className="p-7 pb-0 font-serif text-[2.2rem] leading-none lg:p-12 lg:pb-0 lg:text-[2.8rem]">{services.faqTitle}</h2>
             <div className="divide-y divide-primary/10 mt-6">
               {services.faq.filter(item => item.question && item.answer).map(item => (
                 <details key={item.id} open={printing} className="group p-8 lg:px-12">
@@ -223,7 +213,7 @@ export const ServicesPage: React.FC = () => {
         ) : null}
 
         {/* КАК ЗАКАЗАТЬ */}
-        <section className="print-invert bg-primary text-white border border-primary grid grid-cols-1 lg:grid-cols-2">
+        <section className="print-invert plate grid grid-cols-1 overflow-hidden bg-primary text-white lg:grid-cols-2">
           <div className="p-8 lg:p-14 border-b lg:border-b-0 lg:border-r border-white/15">
             <span className="eyebrow eyebrow-light mb-7">
               {services.orderTitle}
@@ -236,8 +226,8 @@ export const ServicesPage: React.FC = () => {
               <ol className="space-y-4">
                 {checklist.map((line, i) => (
                   <li key={i} className="flex items-start gap-4 text-gray-200">
-                    <span className="w-6 h-6 border border-white/30 flex items-center justify-center text-[12px] font-mono shrink-0">
-                      {String(i + 1).padStart(2, '0')}
+                    <span className="w-6 shrink-0 font-serif text-[1.5rem] leading-[1.1] text-accent [font-variant-numeric:lining-nums]">
+                      {i + 1}
                     </span>
                     <span className="leading-relaxed">{line}</span>
                   </li>
@@ -257,25 +247,25 @@ export const ServicesPage: React.FC = () => {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => window.print()}
-                className="print-hide inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
+                className="print-hide btn btn-sm btn-ghost"
               >
                 <Printer size={14} /> {t('services.print')}
               </button>
               <a
                 href={`mailto:${services.contactEmail}`}
-                className="inline-flex items-center gap-3 bg-accent text-primary px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white transition-colors"
+                className="btn btn-sm bg-accent text-primary hover:bg-white"
               >
                 {services.ctaLabel}
               </a>
               <Link
                 to="/services/order"
-                className="inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
+                className="btn btn-sm btn-ghost"
               >
                 <FileText size={14} /> {t('services.form_link')}
               </Link>
               <button
                 onClick={copyEmail}
-                className="inline-flex items-center gap-3 border border-white/30 px-6 py-3 text-[12px] uppercase tracking-[0.22em] font-bold hover:bg-white hover:text-primary transition-colors"
+                className="btn btn-sm btn-ghost"
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
                 {copied ? 'OK' : 'Copy'}

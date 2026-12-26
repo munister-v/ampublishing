@@ -336,7 +336,7 @@
 @keyframes bauble-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .bauble { animation: none; } }
 
-/* Типографика концепта: заголовки плотнее, текст без «волосяного» начертания, подписи капсом Manrope */
+/* Типографика: заголовки плотнее, текст без «волосяного» начертания, подписи обычными буквами */
 @layer utilities {
   .font-serif { font-weight: 500; letter-spacing: -0.01em; }
   .font-light { font-weight: 400; }
@@ -346,12 +346,12 @@
 /* Кнопки концепта: тёмная, контурная, светлая; маленькая для карточек */
 @layer components {
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-[15px] font-semibold transition-colors duration-300;
   }
   .btn { border-radius: 9999px !important; }
   /* Метка над заголовком: тихая пилюля, без черты и капители */
   .eyebrow {
-    @apply inline-flex items-center rounded-full border border-primary/20 px-3 py-1.5 text-[11px] font-semibold uppercase leading-none tracking-[0.12em] text-primary/70;
+    @apply inline-flex items-center rounded-full border border-primary/20 px-3 py-1.5 text-[13px] font-semibold leading-none text-primary/70;
     border-radius: 9999px !important; white-space: nowrap;
   }
   .eyebrow-light { @apply border-white/25 text-white/80; }
@@ -379,20 +379,53 @@
   @keyframes heroSheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
   @media (prefers-reduced-motion: reduce) { .hero-line > span, .hero-gold { animation: none; } }
 
-  /* Сцена с книгой: кадр 1383×1176 стоит на нижнем крае и закрывает блок целиком, на широком экране края снега растворяются */
-  .hero-scene { container-type: size; }
+  /* Первый экран: кадр 1383×1176 стоит на нижнем крае. Передняя книга, дальние книги и лес
+     лежат на разной глубине: --mx, --my – курсор, --sy – прокрутка (см. HeroScene.tsx) */
+  .hero-stage { position: absolute; inset: 0; container-type: size; }
+  @media (min-width: 1024px) { .hero-stage { left: 36%; } }
   .hero-scene-frame {
     position: absolute; bottom: -1.5%; left: 50%; aspect-ratio: 1383 / 1176;
     width: max(101.5cqw, 121cqh); margin-left: calc(max(101.5cqw, 121cqh) / -2);
-    translate: calc(var(--mx, 0) * -7px) calc(var(--my, 0) * -4px); transition: translate .5s cubic-bezier(.16,1,.3,1);
   }
-  .hero-scene-back { scale: 1.02; translate: calc(var(--mx, 0) * -2.5px) calc(var(--my, 0) * -1.5px); transition: translate .7s cubic-bezier(.16,1,.3,1); }
-  @media (min-width: 1024px) { .hero-scene-frame { -webkit-mask-image: linear-gradient(90deg, transparent 1%, #000 17%); mask-image: linear-gradient(90deg, transparent 1%, #000 17%); } }
+  .hero-scene-back { scale: 1.05; translate: calc(var(--mx, 0) * -3px) calc(var(--my, 0) * -2px + var(--sy, 0) * .16px); transition: translate .7s cubic-bezier(.16,1,.3,1); }
+  .hero-haze { background: linear-gradient(90deg, #F5F2EB 0%, rgba(245,242,235,.97) 26%, rgba(245,242,235,.8) 37%, rgba(245,242,235,.32) 48%, rgba(245,242,235,0) 60%); }
+  .hero-front { position: absolute; inset: 0; pointer-events: none; translate: calc(var(--mx, 0) * -9px) calc(var(--my, 0) * -5px); transition: translate .5s cubic-bezier(.16,1,.3,1); }
+  .hero-front > img {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; scale: .965; transform-origin: 40% 90%;
+    transition: opacity .45s ease-out, scale .9s cubic-bezier(.16,1,.3,1);
+  }
+  .hero-front > img[data-on] { opacity: 1; scale: 1; transition: opacity .7s ease-in .22s, scale 1.1s cubic-bezier(.16,1,.3,1) .1s; }
+  @media (min-width: 1024px) { .hero-front { -webkit-mask-image: linear-gradient(90deg, transparent 1%, #000 17%); mask-image: linear-gradient(90deg, transparent 1%, #000 17%); } }
+  /* дальняя книга: вырезка 60% × 67% кадра (design/hero-blender/far.py), основание в точке 52% 84,5% */
+  .hero-far {
+    position: absolute; left: 5%; top: 33%; width: 60%; height: 67%; min-height: 0; padding: 0; transform-origin: 52% 84.5%;
+    transform: translate(var(--fx, 0%), var(--fy, 0%)) scale(var(--fs, 1));
+    translate: calc(var(--mx, 0) * -4px) calc(var(--my, 0) * -2px + var(--sy, 0) * .07px);
+    transition: transform 1.1s cubic-bezier(.45,.05,.2,1), opacity .5s ease-out .15s, translate .6s cubic-bezier(.16,1,.3,1), filter .4s;
+  }
+  .hero-far > img { animation: farIn 1s ease-out .5s both; }
+  @keyframes farIn { from { opacity: 0; } to { opacity: 1; } }
+  .hero-far:not(:disabled):hover, .hero-far:focus-visible { filter: brightness(1.06) saturate(1.1); }
+  .hero-far:focus-visible { outline: none; }
+  .hero-far[data-slot='front'] { opacity: 0; pointer-events: none; }
+  .hero-far[data-slot='0'] { --fx: -34%; --fy: -41%; --fs: .32; }
+  .hero-far[data-slot='1'] { --fx: 52%; --fy: -39.5%; --fs: .39; }
+  .hero-far[data-slot='2'] { --fx: 79.5%; --fy: -44%; --fs: .3; }
+  /* имя дальней книги появляется под курсором, размер текста не зависит от масштаба книги */
+  .hero-far-name {
+    position: absolute; left: 62%; bottom: 103%; translate: -50% 0; scale: calc(1 / var(--fs, 1)); transform-origin: 50% 100%; white-space: nowrap;
+    padding: 6px 12px; border-radius: 999px !important; background: #0E1726; color: #fff; font: 500 13px/1.2 Manrope, sans-serif; opacity: 0; transition: opacity .25s;
+  }
+  .hero-far:hover .hero-far-name, .hero-far:focus-visible .hero-far-name { opacity: 1; }
+  @media (hover: none) { .hero-far-name { display: none; } }
   @container (max-aspect-ratio: 1.17) { .hero-scene-frame { left: 0; margin-left: calc((100cqw - 121cqh) * .32); } }
-  @container (max-aspect-ratio: .95) { .hero-scene-frame { width: 128cqh; margin-left: calc((100cqw - 128cqh) * .17); } }
-  @container (min-aspect-ratio: 1.42) {
-    .hero-scene-frame { width: 144cqh; left: 0; margin-left: 4cqw; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent); }
+  @container (max-aspect-ratio: .95) {
+    .hero-scene-frame { width: 128cqh; margin-left: calc((100cqw - 128cqh) * .17); }
+    .hero-far[data-slot='0'] { --fx: -41%; --fy: -48%; --fs: .28; }
+    .hero-far[data-slot='1'] { --fx: -23.5%; --fy: -61%; --fs: .22; }
+    .hero-far[data-slot='2'] { --fx: 46%; --fy: -53%; --fs: .24; }
   }
+  @container (min-aspect-ratio: 1.42) { .hero-scene-frame { width: 144cqh; left: 0; margin-left: 4cqw; } }
   /* Огонь спички: снимок неподвижен, дышит только свет вокруг него */
   .hero-flame {
     position: absolute; width: 30%; aspect-ratio: 1; margin: -15% 0 0 -15%; pointer-events: none; mix-blend-mode: screen;
@@ -403,16 +436,78 @@
     0%, 100% { opacity: .82; scale: 1; } 11% { opacity: .96; scale: 1.04; } 19% { opacity: .74; scale: .97; } 34% { opacity: 1; scale: 1.05; }
     47% { opacity: .84; scale: .99; } 58% { opacity: .93; scale: 1.03; } 66% { opacity: .72; scale: .96; } 82% { opacity: .98; scale: 1.03; }
   }
-  @media (prefers-reduced-motion: reduce) { .hero-flame { animation: none; } .hero-scene-frame, .hero-scene-back { translate: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-flame, .hero-far > img { animation: none; } .hero-front, .hero-front > img, .hero-far, .hero-scene-back { translate: none; transition: none; } }
+
+  /* табличка книги на первом экране: сплошная, поднимается вместе с новой книгой */
+  .hero-plate { box-shadow: 0 24px 50px -28px rgba(14,23,38,.55); animation: plateIn .8s cubic-bezier(.16,1,.3,1) .15s both; }
+  @keyframes plateIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-plate { animation: none; } }
+
+  /* Золотой знак над подвалом: кадр 2400×960, блики складываются со снимком (EmblemBand.tsx) */
+  .emblem-band { overflow: hidden; pointer-events: none; }
+  .emblem-band:not(.absolute) { position: relative; }
+  .emblem-band { container-type: size; isolation: isolate; }
+  .emblem-band-in { position: absolute; right: 0; bottom: 0; aspect-ratio: 2400 / 960; width: max(100cqw, 250cqh); }
+  .emblem-band-in > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .emblem-glint { mix-blend-mode: plus-lighter; opacity: calc((1 - max(var(--g, 1.4) - var(--k), var(--k) - var(--g, 1.4))) * .62); }
+  @container (max-aspect-ratio: 1.7) { .emblem-band-in { right: auto; left: 50%; margin-left: calc(250cqh * -.71); width: 250cqh; } }
+
+  /* Сцены едут чуть медленнее страницы */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .drift { animation: drift linear both; animation-timeline: view(); }
+      @keyframes drift { from { transform: translateY(-2.6%) scale(1.055); } to { transform: translateY(2.6%) scale(1.055); } }
+    }
+  }
+  /* Рельеф Европы чуть поворачивается за курсором */
+  .relief { transform: perspective(1400px) rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 6deg)); transition: transform .9s cubic-bezier(.16,1,.3,1); }
+  @media (prefers-reduced-motion: reduce) { .relief { transform: none; transition: none; } }
+
+  /* Полка: доска с золотой кромкой снята в Blender (images/scenes/ledge.webp), книга стоит на ней вполоборота */
+  .shelf { --board: 62px; position: relative; display: flex; aspect-ratio: 4 / 5; align-items: flex-end; justify-content: center; margin-bottom: calc(var(--board) - 26px); }
+  .shelf::after, .shelf-board {
+    content: ""; position: absolute; left: calc(var(--shelf-gap, 0px) / -2); right: calc(var(--shelf-gap, 0px) / -2); top: calc(100% - 26px); height: var(--board, 62px); z-index: -1;
+    background: url('/images/scenes/ledge.webp') 50% 0 / 100% 100% no-repeat; box-shadow: 0 22px 26px -20px rgba(80,58,24,.42);
+  }
+  .shelf { isolation: isolate; }
+  .book3d { position: relative; display: block; width: min(66%, 250px); aspect-ratio: 2 / 3; perspective: 1500px; perspective-origin: 50% 38%; }
+  .book3d-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-25deg); transition: transform .8s cubic-bezier(.16,1,.3,1); }
+  .book3d-body > * { position: absolute; backface-visibility: visible; perspective: none; will-change: auto; }
+  .book3d-front { inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .book3d-hinge { inset: 0 auto 0 0; width: 9%; background: linear-gradient(90deg, rgba(14,23,38,.16), rgba(255,255,255,.22) 45%, rgba(14,23,38,.14) 62%, rgba(14,23,38,0)); }
+  .book3d-pages { left: 100%; top: 1.2%; width: 13%; height: 97.6%; transform-origin: 0 50%; transform: rotateY(90deg); background: linear-gradient(90deg, #fff 0 5%, rgba(90,66,30,.28) 7%, rgba(90,66,30,0) 24%, rgba(90,66,30,0) 78%, rgba(90,66,30,.34) 94%, #fff 95%), repeating-linear-gradient(90deg, #F2E9D6 0 1px, #DDD0B4 1px 2px); }
+  .book3d-back { inset: 0; background: #E9E4DA; transform: translateZ(calc(-1 * var(--depth, 28px))); }
+  .book3d-shade { position: absolute; left: 0; right: -14%; bottom: -5%; height: 9%; background: radial-gradient(50% 50% at 50% 50%, rgba(56,38,12,.55), rgba(56,38,12,0)); transition: opacity .6s, scale .8s cubic-bezier(.16,1,.3,1); }
+  .book3d[data-dim] .book3d-front { opacity: .55; filter: saturate(.5); }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .book3d-body { transform: translateY(-3%) rotateY(-7deg) scale(1.035); }
+    .group:hover .book3d-shade { opacity: .55; scale: 1.08 1; }
+  }
+  .book3d-big { width: min(74%, 370px, 50svh); perspective: 2200px; }
+  .book3d-big .book3d-shade { height: 7%; background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.8), rgba(0,0,0,0)); }
+  @media (max-width: 640px) { .shelf { --board: 48px; margin-bottom: 26px; } .shelf::after { top: calc(100% - 20px); } .book3d { width: 74%; } .book3d-big { width: 58%; } }
+  @media (prefers-reduced-motion: reduce) { .book3d-body, .book3d-shade { transition: none; } }
+  /* Полка новинок: доска одна на весь экран, книги листаются над ней */
+  .shelf-row { container-type: inline-size; position: relative; --card: calc((100cqw - 2.5rem) * .72); }
+  @media (min-width: 640px) { .shelf-row { --card: calc((100cqw - 2.5rem) * .44); } }
+  @media (min-width: 768px) { .shelf-row { --card: calc((100cqw - 6rem) * .38); } }
+  @media (min-width: 1024px) { .shelf-row { --card: calc((100cqw - 12rem) / 4); } }
+  .shelf-row .shelf::after { display: none; }
+  .shelf-row-in { position: relative; isolation: isolate; }
+  .shelf-row .shelf-board { left: 0; right: 0; top: calc(var(--card) * 1.25 + var(--shelf-top, 0px) - 26px); }
 
   /* Оттиск: строки ложатся на бумагу одна за другой, как с валика */
   .press-line { animation: pressIn 1s cubic-bezier(.16,1,.3,1) both; }
   .press-line-2 { animation-delay: .28s; }
   @keyframes pressIn { from { opacity: 0; transform: translateY(14px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
   @media (prefers-reduced-motion: reduce) { .press-line { animation: none; } }
-  .btn-sm { @apply min-h-[40px] gap-2 px-5 text-[11.5px]; }
+  .btn-sm { @apply min-h-[42px] gap-2 px-5 text-[14px]; }
   .btn-dark { @apply bg-primary text-white hover:bg-accent hover:text-primary; }
   .btn-line { @apply border border-primary/30 text-primary hover:border-primary hover:bg-primary hover:text-white; }
+  .btn-ghost { @apply border border-white/30 text-white hover:border-white hover:bg-white hover:text-primary; }
+  /* сплошная скруглённая плита: карточки, фото, формы */
+  .plate { border-radius: 26px !important; }
+  @media (max-width: 640px) { .plate { border-radius: 20px !important; } }
   .btn-light { @apply bg-white text-primary hover:bg-accent; }
 }
 
