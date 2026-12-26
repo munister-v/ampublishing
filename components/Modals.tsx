@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
-import { X, Check, Loader2, Globe } from 'lucide-react';
+import { X, Check, Loader2 } from 'lucide-react';
 import { REGIONS } from '../constants';
 import { useApp } from '../AppContext';
 import { analytics, readConsent } from '../services/analytics';
@@ -46,31 +46,12 @@ export const CookieConsent: React.FC = () => {
     <div
       role="region"
       aria-label={t('modal.accept')}
-      className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-primary px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-6 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] animate-slide-in-right"
+      className="plate animate-fade-up fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 bg-[#FBF9F4] p-4 shadow-[0_24px_60px_-24px_rgba(14,23,38,.6)] md:inset-x-auto md:bottom-5 md:left-12 md:flex md:max-w-[640px] md:items-center md:gap-6 md:py-4 md:pl-6 md:pr-4"
     >
-      <div className="container mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 md:gap-4">
-        <div className="flex items-start gap-4">
-            <div className="hidden md:block p-2 bg-primary text-white rounded-full">
-                <Globe size={16} />
-            </div>
-            <p className="text-[12px] leading-snug md:text-sm text-primary font-mono max-w-2xl">
-              {t('modal.cookies')}
-            </p>
-        </div>
-        <div className="grid grid-cols-[1fr_auto] gap-2 md:flex md:gap-3 shrink-0">
-          <button
-            onClick={handleDecline}
-            className="min-h-[44px] border border-primary px-2 md:px-6 py-2 md:py-3 text-[14px] md:text-[14px] font-bold hover:bg-primary hover:text-white transition-colors md:whitespace-nowrap"
-          >
-            {t('modal.decline')}
-          </button>
-          <button
-            onClick={handleAccept}
-            className="min-h-[44px] bg-primary text-white px-6 md:px-8 py-2 md:py-3 text-[14px] md:text-[14px] font-bold hover:bg-accent transition-colors md:whitespace-nowrap"
-          >
-            {t('modal.accept')}
-          </button>
-        </div>
+      <p className="text-[14px] leading-snug text-primary/80">{t('modal.cookies')}</p>
+      <div className="mt-3 grid shrink-0 grid-cols-[1fr_auto] gap-2 md:mt-0 md:flex">
+        <button onClick={handleDecline} className="btn btn-sm btn-line md:whitespace-nowrap">{t('modal.decline')}</button>
+        <button onClick={handleAccept} className="btn btn-sm btn-dark md:whitespace-nowrap">{t('modal.accept')}</button>
       </div>
     </div>
   );
